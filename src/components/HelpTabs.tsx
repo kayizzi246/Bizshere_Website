@@ -66,16 +66,16 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
               style={vars(x.id)}
               /* The picked tab wears its own colour; the rest stay the quiet stone, so one tab is
                  clearly chosen and the panel below opens in the colour the pill just showed. */
-              className={`shrink-0 whitespace-nowrap rounded-full border-2 px-4 py-1.5 font-display text-[13px] font-bold transition-colors duration-200 ${on ? "border-[var(--tab-ink)] bg-[var(--tab-soft)] text-[var(--tab-ink)]" : "border-transparent bg-line text-heading hover:bg-[#D8D6CD]"}`}>
+              className={`shrink-0 whitespace-nowrap rounded-full border-2 px-5 py-2 font-display text-[14px] font-bold sm:px-6 sm:py-2.5 sm:text-[15px] transition-colors duration-200 ${on ? "border-[var(--tab-ink)] bg-[var(--tab-soft)] text-[var(--tab-ink)]" : "border-transparent bg-line text-heading hover:bg-[#D8D6CD]"}`}>
               {x.label}
             </button>
           );
         })}
       </div>
 
-      <div key={t.id} role="tabpanel" id="help-panel" aria-labelledby={`help-tab-${t.id}`} style={vars(t.id)} className="help-fade help-panel grid w-full max-w-[1040px] overflow-hidden rounded-md md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div key={t.id} role="tabpanel" id="help-panel" aria-labelledby={`help-tab-${t.id}`} style={vars(t.id)} className="help-fade help-panel grid w-full max-w-[1240px] overflow-hidden rounded-lg md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* The preview */}
-        <div className="help-preview relative flex min-h-[320px] items-end overflow-hidden px-5 pt-[112px] sm:px-8 lg:pt-10">
+        <div className="help-preview relative flex min-h-[340px] items-end md:min-h-[440px] overflow-hidden px-5 pt-[112px] sm:px-8 lg:pt-10">
           {t.stat ? (
             <div className="absolute left-4 top-4 z-10 flex flex-col gap-1 rounded-md bg-white p-3 sm:left-6 sm:top-6">
               <span className="text-[11px] font-semibold text-ink-muted">{t.stat.label}</span>
@@ -83,7 +83,7 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
               <span aria-hidden className="mt-1 h-1.5 w-16 rounded-full bg-[var(--tab-soft)]" />
             </div>
           ) : null}
-          <div className="help-rise relative z-[2] ml-auto w-full max-w-[420px] translate-y-2 overflow-hidden rounded-t-md bg-white">
+          <div className="help-rise relative z-[2] ml-auto w-full max-w-[500px] translate-y-2 overflow-hidden rounded-t-md bg-white">
             <div className="flex items-center gap-1.5 border-b border-[#EEECE6] px-3 py-2">
               <span aria-hidden className="h-2 w-2 rounded-full bg-line" /><span aria-hidden className="h-2 w-2 rounded-full bg-line" /><span aria-hidden className="h-2 w-2 rounded-full bg-line" />
               <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] text-ink-muted"><Icon name={t.icon} className="h-3.5 w-3.5 text-[var(--tab-ink)]" />{t.window}</span>
@@ -93,15 +93,16 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
         </div>
 
         {/* The words */}
-        <div className="relative z-[2] flex flex-col gap-4 p-6 sm:p-9">
-          <h3 className="font-display text-[19px] font-extrabold leading-tight text-heading sm:text-[23px]">{t.title}</h3>
-          <p className="text-[14px] leading-relaxed text-ink-soft">{t.text}</p>
+        {/* Bigger (client, 30 Nov 2026: "make this bigger"): wider panel, taller preview, larger words and tabs. */}
+        <div className="relative z-[2] flex flex-col justify-center gap-5 p-6 sm:p-10 lg:p-12">
+          <h3 className="help-title font-display font-extrabold leading-tight text-heading">{t.title}</h3>
+          <p data-size="" className="text-[15px] leading-relaxed text-ink-soft sm:text-[17px]">{t.text}</p>
           {/* Like the hero buttons: solid, bold, small corners (client, 12 Nov 2026) */}
           <Link href={t.href} className="inline-flex h-14 w-fit items-center justify-center rounded-md bg-accent px-8 font-display text-[15px] font-extrabold text-ink transition-colors hover:bg-[#FFA54A] hover:text-ink">{t.action}</Link>
           <span aria-hidden className="help-rule my-2 h-px w-full" />
-          {t.stat ? <p className="font-display text-[14px] font-bold text-[var(--tab-ink)]">{t.stat.value} {t.stat.label.toLowerCase()} on BizSphere-Ug</p> : null}
-          <ul className="flex flex-col gap-2">
-            {t.points.map((p) => <li key={p} className="flex items-start gap-2 text-[13px] text-ink-soft"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tab-ink)]" />{p}</li>)}
+          {t.stat ? <p className="font-display text-[15px] font-bold text-[var(--tab-ink)]">{t.stat.value} {t.stat.label.toLowerCase()} on BizSphere-Ug</p> : null}
+          <ul className="flex flex-col gap-2.5">
+            {t.points.map((p) => <li key={p} className="flex items-start gap-2.5 text-[14px] text-ink-soft sm:text-[15px]"><Check aria-hidden className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--tab-ink)]" />{p}</li>)}
           </ul>
         </div>
       </div>

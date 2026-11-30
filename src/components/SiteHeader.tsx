@@ -7,6 +7,7 @@ import { Icon } from "./Icon";
 import { Button } from "./ui/button";
 import { MobileMenu } from "./MobileMenu";
 import { WishlistLink } from "./Wishlist";
+import { MoreSummary, NavLink } from "./NavLink";
 
 // Four plain links, and nothing opens on hover (client, 18 Nov 2026: "make the all site very
 // simple"). There were six menus, each dropping a card, plus a floating "All services" button that
@@ -38,7 +39,8 @@ const JOIN = [
 // Sizes brought back down a step (client, 27 Nov 2026: "reduce the font sizes"): 11.5 / 12 / 12.5px, was 12.5 / 13 / 14px.
 // Half a pixel up again (client, 30 Nov 2026: "slightly increase font sizes of the all site"): 12 / 12.5 / 13px.
 // Semibold instead of bold (client, 30 Nov 2026: "make semi bold").
-const link = "whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-[12px] font-semibold text-ink transition-colors hover:bg-page hover:text-brand min-[1360px]:px-2.5 min-[1360px]:text-[12.5px] min-[1600px]:px-3 min-[1600px]:text-[13px]";
+// The page you are on (client, 30 Nov 2026): blue on a light blue tint with a short orange line under it (NavLink sets data-active).
+const link = "relative whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-[12px] font-semibold text-ink transition-colors hover:bg-page hover:text-brand after:absolute after:inset-x-3 after:bottom-0.5 after:h-[2px] after:rounded-full after:bg-accent after:opacity-0 data-[active]:bg-brand-tint data-[active]:text-brand data-[active]:after:opacity-100 min-[1360px]:px-2.5 min-[1360px]:text-[12.5px] min-[1600px]:px-3 min-[1600px]:text-[13px]";
 const round = "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink hover:border-brand hover:text-brand";
 
 /**
@@ -69,37 +71,37 @@ export async function SiteHeader() {
         <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
           <ul className="flex items-center gap-0.5">
             {/* Home first (client, 23 Nov 2026): the logo goes home too, but not everyone knows that. */}
-            <li><Link href="/" className={link}>Home</Link></li>
+            <li><NavLink href="/" className={link}>Home</NavLink></li>
             {NAV.map((n) => (
-              <li key={n.href}><Link href={n.href} className={link}>{n.title}</Link></li>
+              <li key={n.href}><NavLink href={n.href} className={link}>{n.title}</NavLink></li>
             ))}
             {WIDE.map(([href, label]) => (
-              <li key={href} className="hidden min-[1536px]:block"><Link href={href} className={link}>{label}</Link></li>
+              <li key={href} className="hidden min-[1536px]:block"><NavLink href={href} className={link}>{label}</NavLink></li>
             ))}
-            <li><Link href="/membership" className={link}>Pricing</Link></li>
+            <li><NavLink href="/membership" className={link}>Pricing</NavLink></li>
             <li>
               <MobileMenu className="" summary={
-                <summary className={`${link} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}>
+                <MoreSummary hrefs={[...MORE.map((m) => m.href), ...PAGES.map(([h]) => h)]} className={`${link} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}>
                   More<ChevronDown aria-hidden className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
-                </summary>
+                </MoreSummary>
               }>
                 <div className="absolute right-0 top-11 z-50 flex w-[560px] flex-col gap-1 rounded-2xl border border-line bg-white p-3">
                   <ul className="grid grid-cols-2 gap-1">
                     {MORE.map((m) => (
                       <li key={m.href} className={WIDE.some(([h]) => h === m.href) ? "min-[1536px]:hidden" : undefined}>
-                        <Link href={m.href} className="group/item flex items-start gap-3 rounded-xl p-2.5 text-ink hover:bg-page hover:text-ink">
+                        <NavLink href={m.href} className="group/item flex items-start gap-3 rounded-xl p-2.5 text-ink hover:bg-page hover:text-ink data-[active]:bg-brand-tint">
                           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand"><Icon name={m.icon} className="h-4 w-4" /></span>
                           <span className="flex min-w-0 flex-col gap-0.5">
                             <span className="text-[12.5px] font-bold leading-tight text-heading group-hover/item:text-brand">{m.title}</span>
                             <span className="line-clamp-2 text-[11.5px] leading-snug text-ink-muted">{m.text}</span>
                           </span>
-                        </Link>
+                        </NavLink>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-1 flex items-center gap-1 rounded-xl bg-page p-1.5">
                     {PAGES.map(([href, label]) => (
-                      <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-[12.5px] font-semibold text-ink-soft hover:bg-white hover:text-heading">{label}</Link>
+                      <NavLink key={href} href={href} className="rounded-lg px-3 py-1.5 text-[12.5px] font-semibold text-ink-soft hover:bg-white hover:text-heading data-[active]:bg-white data-[active]:text-brand">{label}</NavLink>
                     ))}
                     {!viewer.userId ? <Link href="/login" className="ml-auto rounded-lg px-3 py-1.5 text-[12.5px] font-semibold text-brand hover:bg-white">Log in</Link> : null}
                   </div>
@@ -130,24 +132,24 @@ export async function SiteHeader() {
           }>
             <div className="absolute right-0 top-12 flex max-h-[calc(100dvh-6rem)] w-80 max-w-[calc(100vw-2rem)] flex-col gap-1 overflow-y-auto rounded-2xl border border-line bg-white p-3 shadow-[0_12px_32px_rgba(7,26,51,0.12)] xl:hidden">
               <AccessButton viewer={viewer} mobile />
-              <Link href="/" className="mt-1 flex items-center gap-3 rounded-lg px-3 py-2 font-display text-[14px] font-semibold text-ink hover:bg-page">Home</Link>
+              <NavLink href="/" className="mt-1 flex items-center gap-3 rounded-lg px-3 py-2 font-display text-[14px] font-semibold text-ink hover:bg-page data-[active]:bg-brand-tint data-[active]:text-brand">Home</NavLink>
               <span className="px-3 pb-1 pt-3 text-[11px] font-bold uppercase tracking-widest text-ink-muted">Directories</span>
               {DIRECTORIES.map((d) => (
-                <Link key={d.href} href={d.href} className="flex items-center gap-3 rounded-lg px-3 py-2 font-display text-[14px] font-semibold text-ink hover:bg-page">
+                <NavLink key={d.href} href={d.href} className="flex items-center gap-3 rounded-lg px-3 py-2 font-display text-[14px] font-semibold text-ink hover:bg-page data-[active]:bg-brand-tint data-[active]:text-brand">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand"><Icon name={d.icon} className="h-4 w-4" /></span>
                   {d.title}
-                </Link>
+                </NavLink>
               ))}
               <Link href="/search" className="flex items-center gap-3 rounded-lg px-3 py-2 font-display text-[14px] font-semibold text-brand hover:bg-page"><Icon name="search" className="h-4 w-4" />Search everything</Link>
               <div className="my-1 border-t border-line" />
-              <Link href="/membership" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page">Pricing</Link>
+              <NavLink href="/membership" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page data-[active]:bg-brand-tint data-[active]:text-brand">Pricing</NavLink>
               <div className="flex flex-col gap-2 py-1.5">
                 {JOIN.map(([href, label, icon, variant, tone]) => (
                   <Button key={href} asChild variant={variant} size="lg" className={`w-full ${tone}`}><Link href={href}><Icon name={icon} className="h-4 w-4" />{label}</Link></Button>
                 ))}
               </div>
-              <Link href="/about" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page">About</Link>
-              <Link href="/contact" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page">Contact</Link>
+              <NavLink href="/about" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page data-[active]:bg-brand-tint data-[active]:text-brand">About</NavLink>
+              <NavLink href="/contact" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page data-[active]:bg-brand-tint data-[active]:text-brand">Contact</NavLink>
               {!viewer.userId ? <Link href="/login" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page">Log in</Link> : null}
               {staff ? <Link href="/admin" className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink hover:bg-page">Admin</Link> : null}
             </div>

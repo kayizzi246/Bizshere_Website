@@ -998,3 +998,8 @@ main :is(h1, h2, h3).head-mixed:not([data-soft]) {
   line-height: 1.1 !important;
 }
 .head-mixed .head-serif { color: #F28C28; } /* the logo orange; same font, weight and size as the rest of the heading */
+
+/* The homepage tabs panel title (HelpTabs), bigger than the site's h3 (client, 30 Nov 2026: "make this bigger"). */
+main .help-panel h3.help-title { font-size: 22px !important; line-height: 1.15 !important; }
+@media (min-width: 640px) { main .help-panel h3.help-title { font-size: 28px !important; } }
+@media (min-width: 1024px) { main .help-panel h3.help-title { font-size: 32px !important; } }
