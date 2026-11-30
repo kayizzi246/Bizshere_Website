@@ -54,7 +54,7 @@ export default async function HomePage() {
         </div>
         {/* Wider on big screens (client, 26 Nov 2026: "increase width, make it responsive on all screens"): up to 1680px like the
             navbar, 24px side margins from 1536px so it lines up with the bar (26 Nov 2026; 48px before). The right panel stays compact (340px, 380px from 1536px) and sits level with the middle of the left side. Below 1280px it stacks as before. */}
-        <div className="container-site relative grid grid-cols-[minmax(0,1fr)] gap-6 pb-10 pt-8 sm:pb-10 sm:pt-10 xl:my-auto xl:py-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,340px)] xl:items-center xl:gap-x-10 2xl:max-w-[1680px] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)] 2xl:gap-x-10 2xl:px-6">
+        <div className="container-site relative grid grid-cols-[minmax(0,1fr)] gap-6 pb-10 pt-8 sm:pb-10 sm:pt-10 xl:my-auto xl:py-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)] xl:items-center xl:gap-x-10 2xl:max-w-[1680px] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)] 2xl:gap-x-10 2xl:px-6">
           <div className="relative flex min-w-0 flex-col items-start">
             {/* The soft light from the section pages (client, 9 Nov 2026): blue shining down from the top onto the
                 headline, faded on every side so it blends into the navy. Behind the text, never takes a click. */}

@@ -24,13 +24,15 @@ const KIND: Record<CollagePhoto["kind"], { label: string; tone: string; dot: str
  * are now still. On top the three latest wholesale prices as a short list; in the middle the four newest listings
  * take turns as the featured photo (.feature-slide in globals.css; still for reduced motion); under it the next three
  * as a row of small pictures. One padding (16px) and one gap (12px) all through.
+ * No fill of its own (client, 30 Nov 2026: "make it bigger, make the background blend in"): the hero blue shows
+ * through; wider too, 400px from 1280px and 460px from 1536px (was 340 / 380px).
  */
 export function HeroCollage({ photos, prices = [], updated = null }: { photos: CollagePhoto[]; /** Latest wholesale prices (what this viewer may see) */ prices?: ShowcasePrice[]; updated?: string | null }) {
   const top = prices.slice(0, 3);
   const slides = photos.slice(0, 4);
   const more = (photos.length >= 7 ? photos.slice(4, 7) : photos.slice(1, 4));
   return (
-    <div aria-label="Latest on BizSphere-Ug" className="collage relative flex w-full flex-col gap-3 rounded-2xl bg-[#081A3C]/55 p-4 text-white">
+    <div aria-label="Latest on BizSphere-Ug" className="collage relative flex w-full flex-col gap-3 rounded-2xl p-4 text-white">
       <BorderSnake />
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[13px] font-semibold text-white">
@@ -42,7 +44,7 @@ export function HeroCollage({ photos, prices = [], updated = null }: { photos: C
 
       {/* Market prices: three rows, still */}
       {top.length ? (
-        <div className="rounded-xl bg-[#04112A]/70 px-4 py-3">
+        <div className="rounded-xl border border-white/15 px-4 py-3">
           <div className="flex items-center justify-between gap-2 pb-1.5">
             <span className="flex min-w-0 items-center gap-2">
               <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent/20 text-accent"><TrendingUp className="h-4 w-4" /></span>
@@ -73,7 +75,7 @@ export function HeroCollage({ photos, prices = [], updated = null }: { photos: C
       ) : null}
 
       {/* The featured listings, taking turns: the one moving part */}
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-[#04112A]">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl">
         {slides.map((p, i) => {
           const k = KIND[p.kind];
           return (
