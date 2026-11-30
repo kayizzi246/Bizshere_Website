@@ -36,7 +36,8 @@ const JOIN = [
 // Navigation links and buttons in Inter, the one font on the site (client, 13 Nov 2026).
 // Bold (client, 26 Nov 2026: "increase the font size and also font weight"; semibold 11.5px from 25 Nov 2026).
 // Sizes brought back down a step (client, 27 Nov 2026: "reduce the font sizes"): 11.5 / 12 / 12.5px, was 12.5 / 13 / 14px.
-const link = "whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-[11.5px] font-bold text-ink transition-colors hover:bg-page hover:text-brand min-[1360px]:px-2.5 min-[1360px]:text-[12px] min-[1600px]:px-3 min-[1600px]:text-[12.5px]";
+// Half a pixel up again (client, 30 Nov 2026: "slightly increase font sizes of the all site"): 12 / 12.5 / 13px.
+const link = "whitespace-nowrap rounded-lg px-2 py-1.5 font-display text-[12px] font-bold text-ink transition-colors hover:bg-page hover:text-brand min-[1360px]:px-2.5 min-[1360px]:text-[12.5px] min-[1600px]:px-3 min-[1600px]:text-[13px]";
 const round = "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink hover:border-brand hover:text-brand";
 
 /**
@@ -44,8 +45,7 @@ const round = "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bord
  * inside the edges of the page rather than spanning it, so the hero's colour shows around it, and
  * sticks to the top on scroll. Its height plus the gap above it must equal --hh in globals.css,
  * which is what every dark hero pulls up by to run behind it. Logo on the
- * left; the main links in the middle; on the right the sign-in link, a hairline divider and the
- * solid call to action. Phones: logo, wishlist and a menu button; everything else is in the menu.
+ * left; the main links in the middle; on the right the supplier and expert sign-up buttons. Phones: logo, wishlist and a menu button; everything else is in the menu.
  */
 export async function SiteHeader() {
   const viewer = await getViewer();
@@ -98,8 +98,9 @@ export async function SiteHeader() {
                   </ul>
                   <div className="mt-1 flex items-center gap-1 rounded-xl bg-page p-1.5">
                     {PAGES.map(([href, label]) => (
-                      <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-[12px] font-semibold text-ink-soft hover:bg-white hover:text-heading">{label}</Link>
+                      <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-[12.5px] font-semibold text-ink-soft hover:bg-white hover:text-heading">{label}</Link>
                     ))}
+                    {!viewer.userId ? <Link href="/login" className="ml-auto rounded-lg px-3 py-1.5 text-[12.5px] font-semibold text-brand hover:bg-white">Log in</Link> : null}
                   </div>
                 </div>
               </MobileMenu>
@@ -116,15 +117,8 @@ export async function SiteHeader() {
             </Button>
           ))}
           <WishlistLink className="rounded-lg" />
-          {!viewer.userId ? (
-            <>
-              <Link href="/login" className="hidden h-9 items-center whitespace-nowrap rounded-lg px-3 text-[12px] font-semibold text-heading hover:bg-page hover:text-brand xl:inline-flex">Log in</Link>
-              {/* The hairline between the quiet link and the solid button, as in the reference. */}
-              <span aria-hidden className="hidden h-5 w-px bg-line xl:block" />
-            </>
-          ) : null}
-          {/* Right side like the reference: the quiet sign-in link, then the solid call to action. In the menu on phones. */}
-          <span className="hidden xl:contents"><AccessButton viewer={viewer} /></span>
+          {/* "Log in", the hairline and "Get started" taken off the bar (client, 30 Nov 2026). Log in is now under
+              More on laptops; on phones and tablets the menu still has Get started and Log in. */}
 
           {/* Below 1280px: everything else in one menu. Opens without JavaScript; MobileMenu closes it on
               an outside tap, Escape or navigation. */}

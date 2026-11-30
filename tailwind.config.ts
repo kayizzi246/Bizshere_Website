@@ -13,12 +13,13 @@ const config: Config = {
   theme: {
     // One step smaller than Tailwind's defaults (client, 27 Nov 2026: "reduce the font sizes of the all site").
     fontSize: {
-      xs: ["0.719rem", { lineHeight: "1rem" }], // 11.5px
-      sm: ["0.8125rem", { lineHeight: "1.25rem" }], // 13px
-      base: ["0.9375rem", { lineHeight: "1.5rem" }], // 15px
-      lg: ["1.0625rem", { lineHeight: "1.6rem" }], // 17px
-      xl: ["1.1875rem", { lineHeight: "1.7rem" }], // 19px
-      "2xl": ["1.375rem", { lineHeight: "1.9rem" }], // 22px
+      // A step up on 30 Nov 2026 (client: "slightly increase font sizes of the all site"): was 11.5 / 13 / 15 / 17 / 19 / 22px.
+      xs: ["0.75rem", { lineHeight: "1.05rem" }], // 12px
+      sm: ["0.875rem", { lineHeight: "1.3rem" }], // 14px
+      base: ["1rem", { lineHeight: "1.55rem" }], // 16px
+      lg: ["1.125rem", { lineHeight: "1.65rem" }], // 18px
+      xl: ["1.25rem", { lineHeight: "1.75rem" }], // 20px
+      "2xl": ["1.4375rem", { lineHeight: "1.95rem" }], // 23px
       "3xl": ["1.625rem", { lineHeight: "2.1rem" }], // 26px
       "4xl": ["2rem", { lineHeight: "2.4rem" }], // 32px
       "5xl": ["2.5rem", { lineHeight: "1.1" }], // 40px

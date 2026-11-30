@@ -64,7 +64,7 @@
      line height 1.6, reading text 16–18px. Headings are only slightly tightened, with room between their lines. */
   body {
     @apply bg-white text-ink antialiased font-sans;
-    font-size: 15px; /* 16px before 27 Nov 2026 (client: "reduce the font sizes of the all site") */
+    font-size: 16px; /* 15px 27–30 Nov 2026; back to 16px on 30 Nov 2026 (client: "slightly increase font sizes of the all site") */
     line-height: 1.6;
     letter-spacing: normal;
     word-spacing: normal;
@@ -681,16 +681,16 @@ body:has([data-list-bar]) [data-quick-services] { bottom: 92px; }
    tighter letter-spacing (client, 16 Nov 2026, from an example they sent; were 20, 22, 25). A sub-heading
    now carries nearly as much weight as a section heading, which is the intent. Page titles (h1) stay the biggest. A paragraph
    marked data-size keeps the size it was given. */
-main p:is(.text-base, .text-lg, .text-\[16px\], .text-\[17px\], .text-\[18px\], [class*="sm:text-base"], [class*="sm:text-lg"], [class*="sm:text-[16px]"], [class*="sm:text-[17px]"], [class*="sm:text-[18px]"]):not([data-size]) { font-size: 14px !important; line-height: 1.6; }
-main h2:is([class*="text-[2"], [class*="text-[3"], .text-xl, .text-2xl, .text-3xl, .text-4xl, [class*="sm:text-[2"], [class*="sm:text-2xl"], [class*="sm:text-3xl"]) { font-size: 21px !important; line-height: 1.15 !important; }
+main p:is(.text-base, .text-lg, .text-\[16px\], .text-\[17px\], .text-\[18px\], [class*="sm:text-base"], [class*="sm:text-lg"], [class*="sm:text-[16px]"], [class*="sm:text-[17px]"], [class*="sm:text-[18px]"]):not([data-size]) { font-size: 15px !important; line-height: 1.6; }
+main h2:is([class*="text-[2"], [class*="text-[3"], .text-xl, .text-2xl, .text-3xl, .text-4xl, [class*="sm:text-[2"], [class*="sm:text-2xl"], [class*="sm:text-3xl"]) { font-size: 22px !important; line-height: 1.15 !important; }
 @media (min-width: 640px) {
-  main h2:is([class*="text-[2"], [class*="text-[3"], .text-xl, .text-2xl, .text-3xl, .text-4xl, [class*="sm:text-[2"], [class*="sm:text-2xl"], [class*="sm:text-3xl"]) { font-size: 23px !important; }
+  main h2:is([class*="text-[2"], [class*="text-[3"], .text-xl, .text-2xl, .text-3xl, .text-4xl, [class*="sm:text-[2"], [class*="sm:text-2xl"], [class*="sm:text-3xl"]) { font-size: 24px !important; }
 }
 @media (min-width: 1024px) {
-  main h2:is([class*="text-[2"], [class*="text-[3"], .text-xl, .text-2xl, .text-3xl, .text-4xl, [class*="sm:text-[2"], [class*="sm:text-2xl"], [class*="sm:text-3xl"]) { font-size: 26px !important; }
+  main h2:is([class*="text-[2"], [class*="text-[3"], .text-xl, .text-2xl, .text-3xl, .text-4xl, [class*="sm:text-[2"], [class*="sm:text-2xl"], [class*="sm:text-3xl"]) { font-size: 28px !important; }
 }
-main h3:is([class*="text-[19px]"], [class*="text-[2"], .text-xl, .text-2xl, [class*="sm:text-[2"], [class*="sm:text-xl"], [class*="sm:text-2xl"]) { font-size: 19px !important; line-height: 1.18 !important; letter-spacing: -0.02em; }
-@media (min-width: 640px) { main h3:is([class*="text-[19px]"], [class*="text-[2"], .text-xl, .text-2xl, [class*="sm:text-[2"], [class*="sm:text-xl"], [class*="sm:text-2xl"]) { font-size: 21px !important; } }@media (min-width: 1024px) { main h3:is([class*="text-[19px]"], [class*="text-[2"], .text-xl, .text-2xl, [class*="sm:text-[2"], [class*="sm:text-xl"], [class*="sm:text-2xl"]) { font-size: 23px !important; } }
+main h3:is([class*="text-[19px]"], [class*="text-[2"], .text-xl, .text-2xl, [class*="sm:text-[2"], [class*="sm:text-xl"], [class*="sm:text-2xl"]) { font-size: 20px !important; line-height: 1.18 !important; letter-spacing: -0.02em; }
+@media (min-width: 640px) { main h3:is([class*="text-[19px]"], [class*="text-[2"], .text-xl, .text-2xl, [class*="sm:text-[2"], [class*="sm:text-xl"], [class*="sm:text-2xl"]) { font-size: 22px !important; } }@media (min-width: 1024px) { main h3:is([class*="text-[19px]"], [class*="text-[2"], .text-xl, .text-2xl, [class*="sm:text-[2"], [class*="sm:text-xl"], [class*="sm:text-2xl"]) { font-size: 24px !important; } }
 
 /* How pictures sit in their frames (client, 12 Nov 2026; set by src/components/ImageFit.tsx): photos with their own
    background fill the frame; cut-outs with no background are shown whole on a soft colour. */
@@ -705,9 +705,9 @@ img[data-fit="contain"] { object-fit: contain !important; background-color: #EEF
 
 /* Every page's main title one size (client, 13 Nov 2026; raised again with the headings): 28px on
    phones, 34px from 640px, 40px from 1280px, whatever size the page set. The homepage headline (data-home) keeps its own. */
-main h1.text-hero:not([data-home]) { font-size: 23px !important; line-height: 1.1 !important; }
-@media (min-width: 640px) { main h1.text-hero:not([data-home]) { font-size: 27px !important; } }
-@media (min-width: 1280px) { main h1.text-hero:not([data-home]) { font-size: 31px !important; } }
+main h1.text-hero:not([data-home]) { font-size: 24px !important; line-height: 1.1 !important; }
+@media (min-width: 640px) { main h1.text-hero:not([data-home]) { font-size: 29px !important; } }
+@media (min-width: 1280px) { main h1.text-hero:not([data-home]) { font-size: 33px !important; } }
 /* Page titles and big section titles on every page: Inter Bold, tight (client, 13 Nov 2026). */
 /* Every heading the same (client, 13 Nov 2026, after a "Success Stories" example), and since
    24 Nov 2026 Manrope: ExtraBold (800) titles and Bold (700) sub-headings, from the client's typography sheet. !important so a heading's own

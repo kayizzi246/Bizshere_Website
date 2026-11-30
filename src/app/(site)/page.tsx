@@ -66,8 +66,10 @@ export default async function HomePage() {
                 The one line is the ceiling either way — the words run about 13.5× the font size
                 wide — and every size here is below it, so nothing can wrap.
                 23 Nov 2026 (client): bigger again. 24 Nov 2026 (client): smaller, and Bold instead of Black; bigger
-                again on phones the same day, as wide as one line allows. */}
-            <h1 data-home="" className="text-hero hero-title mb-4 whitespace-nowrap text-[clamp(22px,7.8vw,34px)] text-white sm:text-[30px] xl:text-[33px] 2xl:text-[37px]">
+                again on phones the same day, as wide as one line allows.
+                30 Nov 2026 (client): bigger on tablets and laptops, about a fifth up (30/33/37 → 36/40/44px).
+                Phones unchanged, they are already as wide as one line allows. */}
+            <h1 data-home="" className="text-hero hero-title mb-4 whitespace-nowrap text-[clamp(22px,7.8vw,34px)] text-white sm:text-[36px] xl:text-[40px] 2xl:text-[44px]">
               <span className="sr-only">Bizsphere-UG: </span>
               <span className="text-accent">B2B</span> Information Portal<span className="text-accent">.</span>
             </h1>
