@@ -1014,3 +1014,42 @@ main .help-panel h3.help-title { font-size: 22px !important; line-height: 1.15 !
 @media (min-width: 1024px) { :is(#admin-shell, main) h1.dash-title { font-size: 32px !important; } }
 :is(#admin-shell, main) h2.dash-h2 { font-size: 17px !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
 :is(#admin-shell, main) h2.dash-h2-lg { font-size: 21px !important; line-height: 1.2 !important; letter-spacing: -0.015em !important; }
+
+/* ── Inner admin pages in the dashboard style (client, 7 Dec 2026: "redesign the inner admin pages too") ──
+   One layer for every page under /admin, so they match the redesigned dashboard without each page changing:
+   - Panels (a .card, or a rounded box with an edge, that is not inside another one) become warm rounded cards
+     on the warm canvas, with no outline; boxes inside them go white, like the white pills in the reference.
+   - Tables lose the grey uppercase header: plain dark column names and soft lines between rows.
+   - Buttons, button-like links of a fixed height and one-line fields become pills.
+   - Page titles get bigger.
+   Form fields keep their edges, so it stays clear where to type. Primary colours are unchanged. */
+#admin-shell main :is(.card, [class*="rounded"][class~="border"]):not(input, select, textarea, button, a, span, summary, label, img, .input, [class*="btn"], [class~="rounded-full"], [class~="border-dashed"]):not([class*="h-6"], [class*="h-7"], [class*="h-8"], [class*="h-9"], [class*="h-10"], [class*="h-11"], [class*="h-12"]):not(:is(.card, [class*="rounded"][class~="border"]) *) {
+  background-color: rgb(var(--panel));
+  border-color: transparent !important;
+  border-radius: 20px;
+}
+#admin-shell main :is(.card, [class*="rounded"][class~="border"]) :is([class*="rounded"][class~="border"]):not(input, select, textarea, button, a, span, summary, label, img, .input, [class*="btn"], [class~="rounded-full"]):not([class*="h-6"], [class*="h-7"], [class*="h-8"], [class*="h-9"], [class*="h-10"], [class*="h-11"], [class*="h-12"]) {
+  background-color: rgb(var(--surface));
+  border-radius: 16px;
+}
+#admin-shell main [class~="border-dashed"][class*="rounded"] { border-radius: 20px; background-color: rgb(var(--panel)); }
+
+/* Tables */
+#admin-shell main .table-base th {
+  background-color: transparent; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600;
+  color: rgb(var(--heading)); border-bottom-color: rgb(var(--heading) / 0.1); padding-top: 14px; padding-bottom: 12px;
+}
+#admin-shell main .table-base td { border-top-color: rgb(var(--heading) / 0.07); }
+#admin-shell main .table-base tbody tr:hover { background-color: rgb(var(--surface) / 0.6); }
+#admin-shell main :is(table) :is(thead) :is(th) { text-transform: none; letter-spacing: 0; }
+
+/* Pills: buttons, small button-like links and one-line fields */
+#admin-shell main :is(.btn, .btn-primary, .btn-outline, .btn-danger) { border-radius: 9999px; padding-left: 18px; padding-right: 18px; }
+#admin-shell main :is(a, button):is([class~="rounded-md"], [class~="rounded-lg"], [class~="rounded-xl"]):is([class*="h-7"], [class*="h-8"], [class*="h-9"], [class*="h-10"], [class*="h-11"], [class*="min-h-["]) { border-radius: 9999px; }
+#admin-shell main :is(input, select).input, #admin-shell main :is(input, select)[class*="rounded"]:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]) { border-radius: 9999px; padding-left: 16px; padding-right: 16px; }
+#admin-shell main textarea.input { border-radius: 16px; }
+
+/* Page titles */
+#admin-shell main h1:not(.dash-title) { font-size: 24px !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; }
+@media (min-width: 1024px) { #admin-shell main h1:not(.dash-title) { font-size: 28px !important; } }
+#admin-shell main select[class*="rounded"], #admin-shell main select.input { background-position: right 16px center; padding-right: 42px !important; }
