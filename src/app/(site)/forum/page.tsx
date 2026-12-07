@@ -58,7 +58,7 @@ export default async function ForumPage({ searchParams }: { searchParams: SP }) 
             <h1 className="text-hero text-[25px] sm:text-[32px] xl:text-[37px]">Talk business with others</h1>
             <p className="text-[14px] leading-relaxed text-white/80 sm:text-base">{d.text} Anyone can read. Members can start topics and reply.</p>
           </div>
-          <form action="/forum" role="search" className="flex w-full max-w-2xl items-center gap-2 rounded-2xl bg-white p-2 text-ink">
+          <form action="/forum" role="search" className="flex w-full max-w-2xl items-center gap-2 rounded-full bg-white p-1.5 pl-3 text-ink shadow-[0_20px_50px_-24px_rgba(0,0,0,0.6)]">
             {cat ? <input type="hidden" name="category" value={cat} /> : null}
             <Search aria-hidden className="ml-2 h-5 w-5 shrink-0 text-ink-muted" />
             <label htmlFor="forum-q" className="sr-only">Search topics</label>

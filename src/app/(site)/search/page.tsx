@@ -114,12 +114,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           <div className="group/adv flex flex-col">
             <input id="adv-toggle" type="checkbox" defaultChecked={advancedOpen} className="peer sr-only" />
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <span className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl border border-line-strong bg-white px-4 focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10">
+              <span className="flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-full border border-line-strong bg-white px-5 focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10">
                 <Icon name="search" className="h-5 w-5 shrink-0 text-ink-muted" />
                 <input name="q" type="search" defaultValue={p.q} aria-label="Search" placeholder="Search ideas, machines, suppliers, funding, experts…" className="w-full min-w-0 bg-transparent text-base outline-none placeholder:text-ink-muted" />
               </span>
               <div className="flex gap-2.5">
-                <button className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-[10px] bg-accent px-7 text-[14px] font-bold text-ink transition-colors hover:bg-white sm:flex-none">Search</button>
+                <button className="btn-primary min-h-[52px] flex-1 rounded-full px-7 text-[14px] font-bold sm:flex-none">Search</button>
                 <label htmlFor="adv-toggle" className="btn-outline min-h-[52px] min-w-0 flex-1 cursor-pointer whitespace-nowrap bg-white px-3 text-[13px] sm:px-5 sm:text-[14px] peer-focus-visible:ring-4 sm:flex-none">
                   <SlidersHorizontal aria-hidden className="h-4 w-4" />
                   <span className="group-has-[#adv-toggle:checked]/adv:hidden">Advanced<span className="hidden min-[360px]:inline"> search</span></span>

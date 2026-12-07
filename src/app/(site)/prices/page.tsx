@@ -167,7 +167,7 @@ export default async function PricesPage({ searchParams }: { searchParams: { q?:
       }))]))
     : null;
 
-  const select = "h-11 rounded-xl px-3 text-[13px] font-semibold text-white";
+  const select = "h-11 rounded-full px-4 text-[13px] font-semibold text-white";
   const pdfButton = "inline-flex h-11 w-fit items-center gap-2 rounded-xl bg-accent px-5 text-[13px] font-bold text-ink hover:bg-white hover:text-ink";
   const tab = (on: boolean) => `whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-semibold ${on ? "bg-white text-[#0A0B0D] hover:text-[#0A0B0D]" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white"}`;
 
@@ -182,25 +182,25 @@ export default async function PricesPage({ searchParams }: { searchParams: { q?:
         </div>
 
         {/* Advanced search: product words, category, market and sort in one bar (a plain GET form) */}
-        <form action="/prices" role="search" className="grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.06] p-1.5 lg:flex lg:items-center">
+        <form action="/prices" role="search" className="grid grid-cols-2 gap-1 rounded-[26px] bg-white/[0.06] p-1.5 ring-1 ring-white/10 lg:flex lg:items-center lg:rounded-full">
           <label className="relative col-span-2 min-w-0 lg:flex-1">
             <span className="sr-only">Search products</span>
             <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
-            <input name="q" type="search" defaultValue={q} placeholder="Search products, e.g. maize, matooke, sugar" className="h-11 w-full rounded-xl bg-transparent pl-10 pr-3 text-[14px] text-white outline-none placeholder:text-white/40" />
+            <input name="q" type="search" defaultValue={q} placeholder="Search products, e.g. maize, matooke, sugar" className="h-11 w-full rounded-full bg-transparent pl-10 pr-3 text-[14px] text-white outline-none placeholder:text-white/40" />
           </label>
-          <div className="col-span-2 rounded-xl bg-white/[0.06] lg:w-52 lg:rounded-none lg:border-l lg:border-white/10 lg:bg-transparent">
+          <div className="col-span-2 rounded-full bg-white/[0.06] lg:w-52 lg:rounded-none lg:border-l lg:border-white/10 lg:bg-transparent">
             <GlassSelect dark name="category" label="Category" defaultValue={category} className={select} icon={<LayoutGrid className="h-4 w-4 text-accent" />}
               options={[{ value: "", label: "All categories" }, ...categories.map(([id, name]) => ({ value: id, label: name }))]} />
           </div>
-          <div className="rounded-xl bg-white/[0.06] lg:w-60 lg:rounded-none lg:border-l lg:border-white/10 lg:bg-transparent">
+          <div className="rounded-full bg-white/[0.06] lg:w-60 lg:rounded-none lg:border-l lg:border-white/10 lg:bg-transparent">
             <GlassSelect dark name="market" label="Market" defaultValue={market} className={select} icon={<Store className="h-4 w-4 text-accent" />}
               options={[{ value: "", label: "All markets" }, ...markets.map(([id, m]) => ({ value: id, label: m.label }))]} />
           </div>
-          <div className="rounded-xl bg-white/[0.06] lg:w-48 lg:rounded-none lg:border-l lg:border-white/10 lg:bg-transparent">
+          <div className="rounded-full bg-white/[0.06] lg:w-48 lg:rounded-none lg:border-l lg:border-white/10 lg:bg-transparent">
             <GlassSelect dark name="sort" label="Sort by" defaultValue={sort} className={select} icon={<ArrowUpDown className="h-4 w-4 text-accent" />} panelClassName="right-0 left-auto"
               options={SORTS.map(([k, l]) => ({ value: k, label: l }))} />
           </div>
-          <button className="col-span-2 h-11 rounded-xl bg-accent px-5 text-[14px] font-bold text-ink hover:bg-white lg:ml-1">Search</button>
+          <button className="btn-primary col-span-2 h-11 rounded-full px-6 text-[14px] font-bold lg:ml-1">Search</button>
         </form>
         {q || marketLabel || categoryLabel ? (
           <p className="-mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-white/60">

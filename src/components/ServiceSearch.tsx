@@ -56,19 +56,19 @@ export function ServiceSearch({ path, label, q, filters, values, count, adv, adv
     <form action={path} role="search" className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-3 text-ink sm:p-4">
       <AutoSubmit />
       <div className="flex items-center gap-2">
-        <label className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-page px-4 focus-within:border-brand focus-within:bg-white sm:px-5">
+        <label className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-full border border-line bg-page px-5 focus-within:border-brand focus-within:bg-white sm:px-5">
           <Icon name="search" className="h-5 w-5 shrink-0 text-ink-muted" />
           <span className="sr-only">Search {label.toLowerCase()}</span>
           <input name="q" type="search" enterKeyHint="search" defaultValue={q} placeholder={`Search ${label.toLowerCase()}`} className="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted" />
         </label>
         {basic.length ? (
-          <label htmlFor={`filters-${id}`} className="flex min-h-[56px] cursor-pointer items-center gap-2 rounded-xl border border-line px-4 text-sm font-semibold text-heading lg:hidden">
+          <label htmlFor={`filters-${id}`} className="flex min-h-[56px] cursor-pointer items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-heading lg:hidden">
             <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
             Filters{active.length ? <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] text-white">{active.length}</span> : null}
           </label>
         ) : null}
         {/* Phones: Enter (the keyboard's search key) submits, so the box keeps the room */}
-        <button className="btn-primary hidden min-h-[56px] rounded-xl px-7 text-base sm:inline-flex">Search</button>
+        <button className="btn-primary hidden min-h-[56px] rounded-full px-7 text-base sm:inline-flex">Search</button>
       </div>
 
       {/* Main filters: always shown on desktop, behind "Filters" on phones */}

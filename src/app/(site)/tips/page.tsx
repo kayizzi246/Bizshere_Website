@@ -69,7 +69,7 @@ export default async function TipsPage({ searchParams }: { searchParams: { q?: s
                 </ul>
               </nav>
             ) : <span className="order-2 lg:order-1" />}
-            <form action="/tips" role="search" className="order-1 mb-0 flex w-full items-center gap-2 rounded-xl border border-line bg-page px-3 lg:order-2 lg:mb-3 lg:max-w-xs">
+            <form action="/tips" role="search" className="order-1 mb-0 flex w-full items-center gap-2 rounded-full border border-line bg-page px-4 lg:order-2 lg:mb-3 lg:max-w-xs">
               {topic ? <input type="hidden" name="topic" value={topic} /> : null}
               <Search aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />
               <input name="q" type="search" defaultValue={q} placeholder="Search the tips" aria-label="Search business tips" className="h-11 w-full min-w-0 bg-transparent text-[13px] text-ink outline-none" />

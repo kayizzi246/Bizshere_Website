@@ -18,10 +18,10 @@ export default function NotFound() {
           <p className="text-[14px] leading-relaxed text-ink-soft">The link may be old, or the page may not be on the website yet. Search for what you need, or pick a section below.</p>
         </div>
 
-        <form action="/search" role="search" className="flex w-full max-w-xl items-center gap-2 rounded-2xl border-2 border-brand bg-white p-1.5">
+        <form action="/search" role="search" className="flex w-full max-w-xl items-center gap-2 rounded-full border-2 border-brand bg-white p-1.5">
           <Icon name="search" className="ml-3 h-5 w-5 shrink-0 text-ink-muted" />
           <input name="q" type="search" placeholder="What are you looking for? e.g. bakery, loan, flour" aria-label="Search the website" className="h-12 w-full min-w-0 bg-transparent text-[15px] text-ink outline-none" />
-          <button className="btn-primary min-h-[48px] shrink-0 rounded-xl px-5 text-[14px]">Search</button>
+          <button className="btn-primary min-h-[48px] shrink-0 rounded-full px-6 text-[14px]">Search</button>
         </form>
 
         <ul className="grid w-full max-w-4xl grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
