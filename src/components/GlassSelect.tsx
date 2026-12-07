@@ -34,6 +34,7 @@ export function GlassSelect({ options, value, defaultValue, onChange, name, labe
   const [own, setOwn] = useState(defaultValue ?? options[0]?.value ?? "");
   const current = value ?? own;
   const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const hidden = useRef<HTMLInputElement>(null);
@@ -62,7 +63,11 @@ export function GlassSelect({ options, value, defaultValue, onChange, name, labe
     if (value === undefined) { changed.current = true; setOwn(v); }
     onChange?.(v);
   };
-  const show = () => { setActive(Math.max(0, options.findIndex((o) => o.value === current))); setOpen(true); };
+  const show = () => {
+    // Open upwards when the list would run off the bottom of the window and there is more room above (7 Dec 2026).
+    const r = root.current?.getBoundingClientRect();
+    if (r) setUp(window.innerHeight - r.bottom < 300 && r.top > window.innerHeight - r.bottom);
+    setActive(Math.max(0, options.findIndex((o) => o.value === current))); setOpen(true); };
 
   const onKey = (e: React.KeyboardEvent) => {
     if (!open) {
@@ -92,7 +97,7 @@ export function GlassSelect({ options, value, defaultValue, onChange, name, labe
 
       {open ? (
         <ul id={listId} role="listbox" aria-label={label}
-          className={`glass-drop absolute left-0 top-[calc(100%+6px)] z-50 max-h-72 min-w-full overflow-y-auto overscroll-contain rounded-2xl border p-1.5 [scrollbar-width:thin] ${tone} ${panelClassName}`}>
+          className={`${up ? "glass-drop-up bottom-[calc(100%+8px)]" : "glass-drop top-[calc(100%+8px)]"} absolute left-0 z-50 max-h-72 min-w-full overflow-y-auto overscroll-contain rounded-[20px] border p-1.5 ${tone} ${panelClassName}`}>
           {options.map((o, n) => {
             const on = o.value === current;
             return (
@@ -100,7 +105,7 @@ export function GlassSelect({ options, value, defaultValue, onChange, name, labe
                 onPointerEnter={() => setActive(n)} onClick={() => pick(o.value)}
                 className={`flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] transition-colors ${n === active ? (dark ? "bg-white/[0.12]" : "bg-brand/10") : ""} ${on ? "font-semibold" : ""}`}>
                 <span className="flex-1">{o.label}</span>
-                {on ? <Check aria-hidden className={`h-4 w-4 shrink-0 ${dark ? "text-accent" : "text-brand"}`} /> : null}
+                {on ? <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${dark ? "bg-accent text-ink" : "bg-brand text-white"}`}><Check aria-hidden className="h-3 w-3" /></span> : null}
               </li>
             );
           })}

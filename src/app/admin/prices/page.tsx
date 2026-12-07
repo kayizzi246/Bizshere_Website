@@ -285,7 +285,7 @@ function PriceForm({ o, fresh, opts, supplierOf }: { o: PriceObservation | null;
         <div className="label min-w-0">Product name
           <SearchSelect name="productId" label="Product" placeholder="Choose a product…" required defaultValue={o?.productId ?? ""} options={opts.products} emptyText="No product by that name. Add it under Add a product." />
         </div>
-        <div className="label min-w-0">Supplier <span className="font-normal text-ink-muted">(optional)</span>
+        <div className="label min-w-0"><span>Supplier <span className="font-normal text-ink-muted">(optional)</span></span>
           <SearchSelect name="supplierId" label="Supplier" placeholder="Choose a supplier…" defaultValue={supplierOf} options={opts.suppliers} clearable />
         </div>
         <div className="label min-w-0">Price type

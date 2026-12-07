@@ -322,6 +322,8 @@ select {
 /* Dropdowns (src/components/GlassSelect.tsx): the frosted list drops in from just above */
 .glass-drop { animation: glass-drop 0.18s var(--ease-out) both; transform-origin: top; }
 @keyframes glass-drop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+.glass-drop-up { animation: glass-drop-up 0.18s var(--ease-out) both; transform-origin: bottom; } /* the same, opening upwards */
+@keyframes glass-drop-up { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 
 /* Gallery (src/components/ProductGallery.tsx): each photo fades in as you move between them */
 .gallery-fade { animation: celebrate-fade 0.2s var(--ease-out) both; }
@@ -562,7 +564,7 @@ select {
   .marquee-dup { display: none; }
   .live-dot { animation: none; }
   .reveal-ready [data-reveal]:not([data-shown]) { opacity: 1; transform: none; }
-  .hero-rise > *, .rise-late, .float, .float-slow, .drift, .text-gradient, .onboard-pop, .onboard-backdrop, .onboard-stagger > *, .celebrate-in, .celebrate-rise, .drawer-in, .drawer-out, .drawer-fade, .drawer-fade-out, .gallery-fade, .glass-drop { animation: none; }
+  .hero-rise > *, .rise-late, .float, .float-slow, .drift, .text-gradient, .onboard-pop, .onboard-backdrop, .onboard-stagger > *, .celebrate-in, .celebrate-rise, .drawer-in, .drawer-out, .drawer-fade, .drawer-fade-out, .gallery-fade, .glass-drop, .glass-drop-up { animation: none; }
 }
 
 /* A page that opens on the light background carries it up behind the header, as the navy heroes do.
@@ -1053,3 +1055,49 @@ main .help-panel h3.help-title { font-size: 22px !important; line-height: 1.15 !
 #admin-shell main h1:not(.dash-title) { font-size: 24px !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; }
 @media (min-width: 1024px) { #admin-shell main h1:not(.dash-title) { font-size: 28px !important; } }
 #admin-shell main select[class*="rounded"], #admin-shell main select.input { background-position: right 16px center; padding-right: 42px !important; }
+
+/* ── Scrollbars (client, 7 Dec 2026: "advanced scrolling, simple") ──
+   Thin, rounded, no arrow buttons and no track: a soft bar that darkens when you reach for it. Chrome, Edge and
+   Safari draw it from ::-webkit-scrollbar; Firefox (which has no such pseudo-elements) gets the standard thin bar.
+   The standard properties are kept away from Chromium on purpose: once set, it ignores ::-webkit-scrollbar.
+   Strips that hide their bar ([scrollbar-width:none]) keep doing so. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--heading) / 0.18); border-radius: 9999px;
+  border: 3px solid transparent; background-clip: content-box; /* a 4px bar with air round it */
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--heading) / 0.35); }
+::-webkit-scrollbar-thumb:active { background-color: rgb(var(--brand-dark) / 0.6); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--heading) / 0.25) transparent; }
+}
+
+/* The admin sidebar: a white bar on the dark panel, only as wide as it needs to be; the links fade out at the
+   top and bottom edges instead of being cut off; and scrolling the menu never scrolls the page behind it. */
+.nav-scroll { overscroll-behavior: contain; scrollbar-gutter: stable; mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 22px), transparent); }
+.nav-scroll::-webkit-scrollbar { width: 8px; }
+.nav-scroll::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 0); border-width: 2px; }
+.nav-scroll:hover::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 0.22); }
+.nav-scroll::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / 0.4); }
+@supports not selector(::-webkit-scrollbar) { .nav-scroll { scrollbar-color: rgb(255 255 255 / 0.25) transparent; } }
+
+/* ── Dropdowns and form fields (client, 7 Dec 2026: "advanced drop down and form fields") ──
+   Admin: dropdown buttons (SearchSelect, GlassSelect) are pills like the text fields beside them, and labels
+   are one size and colour. Everywhere: a field that is wrong turns red only once someone has typed in it or
+   tried to send the form (:user-invalid), never on a fresh page; ticks and radio buttons are the brand blue;
+   and the browser's yellow autofill fill is replaced with the field's own colour. */
+#admin-shell main button[aria-haspopup="listbox"]:not([class*="rounded-full"]) { border-radius: 9999px; padding-left: 16px; padding-right: 10px; }
+#admin-shell main .label { gap: 6px; font-size: 12.5px; color: rgb(var(--heading)); }
+#admin-shell main .input:hover:not(:focus, :disabled) { border-color: rgb(var(--brand-dark) / 0.45); }
+#admin-shell main .input:disabled { opacity: 0.6; cursor: not-allowed; background-color: rgb(var(--page)); }
+.input:user-invalid, input:user-invalid[class*="rounded"], textarea:user-invalid { border-color: rgb(var(--bad-fg)) !important; box-shadow: 0 0 0 4px rgb(var(--bad-fg) / 0.12); }
+input[type="checkbox"], input[type="radio"] { accent-color: #0969da; }
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+  -webkit-text-fill-color: rgb(var(--ink)); box-shadow: 0 0 0 1000px rgb(var(--surface)) inset !important; transition: background-color 9999s;
+}
+/* Open dropdown panels keep their edge and solid fill inside cards (the "no lines in the admin" rules above would
+   strip them), and so do the little key badges in their footer. */
+#admin-shell main :is(.glass-drop, .glass-drop-up) { border-color: rgb(var(--line)) !important; background-color: rgb(var(--surface)); }
+#admin-shell main :is(.glass-drop, .glass-drop-up) span[class~="border"] { border-color: rgb(var(--line)) !important; }
