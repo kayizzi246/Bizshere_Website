@@ -146,13 +146,6 @@ export function ListingBrowser({ items: all, path, icon, title, intro, unit, tab
   const locked = all.some((i) => i.applyLocked || i.locked || i.cells?.some((c) => c.locked));
   // Machines as a photo grid, four a row (client, 13 Nov 2026); suppliers and the rest keep the row cards.
   const grid = path === "/machines";
-  // The funders under the funding hero: the most-listed first, six at most.
-  const funders = useMemo(() => {
-    if (variant !== "funding") return [];
-    const n = new Map<string, number>();
-    for (const i of all) { const by = i.cells?.find((c) => c.label === "By")?.value; if (by) n.set(by, (n.get(by) ?? 0) + 1); }
-    return [...n].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k);
-  }, [all, variant]);
 
   return (
     <>
@@ -174,8 +167,6 @@ export function ListingBrowser({ items: all, path, icon, title, intro, unit, tab
         sorts={SORTS}
         onSort={order}
         compact
-        warm={variant === "funding"}
-        trust={funders}
         filter={typeFilter ? { ...typeFilter, value: type, onChange: (v) => { setType(v); setPage(1); } } : undefined}
       />
       <DirectoryBoard crumb={title} heading={heading} count={items.length} note={board.note}

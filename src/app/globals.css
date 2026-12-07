@@ -1117,22 +1117,6 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 /* The partner join card (SplitShell card): the phone step's field and buttons as pills too. Radius only, so the phone icon's padding stays. */
 .join-card :is(input.input, .btn-primary, .btn-outline) { border-radius: 9999px; }
 
-/* The funding page's warm hero (BrowseParts WarmHero, client 7 Dec 2026): cream at the top, a soft peach
-   bloom on the left and the brand orange glowing in from the right and below, fading back to the page's
-   cream at the bottom so the funders' names sit on a quiet ground. Dark type: 7:1 or better everywhere. */
-.warm-hero {
-  background-color: #FCE3CB; background-repeat: no-repeat; background-origin: border-box;
-  background-image:
-    linear-gradient(to bottom, transparent 62%, rgb(var(--page) / 0.85) 90%, rgb(var(--page)) 100%),
-    radial-gradient(42% 55% at 12% 30%, rgba(255, 246, 236, 0.95) 0%, rgba(255, 233, 210, 0.5) 45%, transparent 75%),
-    radial-gradient(55% 75% at 82% 62%, rgba(242, 120, 30, 0.85) 0%, rgba(242, 140, 40, 0.45) 40%, transparent 72%),
-    radial-gradient(45% 55% at 30% 82%, rgba(250, 110, 40, 0.55) 0%, transparent 70%),
-    linear-gradient(160deg, #FFF1E4 0%, #FCD2AC 38%, #F9A764 64%, #FBD9BA 100%);
-}
-main h1.warm-title { font-size: 32px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
-@media (min-width: 640px) { main h1.warm-title { font-size: 46px; } }
-@media (min-width: 1280px) { main h1.warm-title { font-size: 58px; } }
-
 /* One button style on the whole site (client, 7 Dec 2026: "all buttons ... one site"): every .btn is a pill,
    whatever corner class a page gave it, with a soft glow on hover and a small press. Search bars are pills
    too (BrowseHero, HomeSearch, prices, search, forum, tips, ServiceSearch, 404). */
