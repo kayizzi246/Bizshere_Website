@@ -42,7 +42,7 @@ export default async function ReviewItem({ params, searchParams }: { params: { i
       </div>
 
       {org ? (
-        <section className="card flex flex-col gap-3 p-6">
+        <section className="card flex flex-col gap-3 p-5">
           <h2 className="text-lg font-extrabold">Business details</h2>
           <dl className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3 text-sm">
             <Item k="Account type" v={org.accountType.toLowerCase().replace("_", " ")} />
@@ -60,7 +60,7 @@ export default async function ReviewItem({ params, searchParams }: { params: { i
       ) : null}
 
       {s.supplierOffer ? (
-        <section className="card flex flex-col gap-2 p-6 text-sm">
+        <section className="card flex flex-col gap-2 p-5 text-sm">
           <h2 className="text-lg font-extrabold">Offer</h2>
           <span>{s.supplierOffer.supplier.organization.legalName} · {s.supplierOffer.condition.toLowerCase()}</span>
           <span className="font-bold">{moneyRange(s.supplierOffer.priceMin, s.supplierOffer.priceMax, s.supplierOffer.currency)}</span>
@@ -71,7 +71,7 @@ export default async function ReviewItem({ params, searchParams }: { params: { i
       <form action={decideSubmission} className="flex flex-col gap-5">
         <input type="hidden" name="id" value={s.id} />
         {checks.length ? (
-          <section className="card flex flex-col gap-3.5 p-6">
+          <section className="card flex flex-col gap-3.5 p-5">
             <div><h2 className="text-lg font-extrabold">Verification checks</h2><p className="text-sm text-ink-muted">Each result is saved with today&apos;s date, your name and the evidence. Only passed checks are shown publicly.</p></div>
             {checks.map((c) => (
               <fieldset key={c.type} className="flex flex-col gap-3 rounded-2xl border border-line p-4">
@@ -95,7 +95,7 @@ export default async function ReviewItem({ params, searchParams }: { params: { i
           </section>
         ) : null}
 
-        <section className="card flex flex-col gap-3.5 p-6">
+        <section className="card flex flex-col gap-3.5 p-5">
           <h2 className="text-lg font-extrabold">Decision</h2>
           <label className="label">Message to the business<textarea name="note" rows={3} placeholder="Required if you request changes or reject" className="input py-3" /></label>
           {searchParams.error === "note" ? <p role="alert" className="text-sm font-semibold text-bad-fg">Add a message so the business knows what to change.</p> : null}

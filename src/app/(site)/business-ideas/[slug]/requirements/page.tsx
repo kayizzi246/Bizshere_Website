@@ -57,14 +57,14 @@ export default async function RequirementsPage({ params, searchParams }: { param
           </div>
         </header>
 
-        <div className="container-site flex flex-col gap-6 pad-body">
+        <div className="container-site flex flex-col gap-5 pad-body">
           <section id="calculator" aria-label="Requirements and cost calculator" className="scroll-mt-24">
             {scenarios.length ? (
               <BudgetCalculator name={name} plans={plans} initial={scenario!.level} gated={gated} unlockHref={path}
                 hidden={Object.fromEntries(scenarios.map((s) => [s.level, gated ? Math.max(0, s.lines.length - FREE_PREVIEW.budgetLines) : 0]))}
                 pdfHref={`/business-ideas/${item.slug}/pdf`} />
             ) : (
-              <p className="rounded-2xl border border-dashed border-line-strong bg-white px-6 py-10 text-center text-sm text-ink-muted">The requirements for this idea are being prepared. <Link href={overview} className="font-semibold">See the overview</Link></p>
+              <p className="rounded-2xl border border-dashed border-line-strong bg-white px-5 py-8 text-center text-sm text-ink-muted">The requirements for this idea are being prepared. <Link href={overview} className="font-semibold">See the overview</Link></p>
             )}
           </section>
 

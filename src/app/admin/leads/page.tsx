@@ -44,7 +44,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: {
       </div>
 
       {leads.length === 0 ? (
-        <div className="card flex flex-col items-center gap-2 p-10 text-center">
+        <div className="card flex flex-col items-center gap-2 p-8 text-center">
           <p className="text-sm font-semibold text-heading">{status === "NEW" ? "No new leads waiting." : status === "SPAM" ? "No spam caught." : "Nothing here."}</p>
           <p className="text-[12.5px] text-ink-muted">{status === "SPAM" ? "Messages that looked like someone selling search listings. They are kept here and nobody is texted about them." : "Leads arrive from the Contact page and the ‘Call me back’ form under the pricing."}</p>
         </div>

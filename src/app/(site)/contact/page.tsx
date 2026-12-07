@@ -27,13 +27,13 @@ export default async function ContactPage({ searchParams }: { searchParams: { ab
 
   return (
     <div className="under-header-pad bg-page">
-      <div className="container-site flex flex-col gap-8 pad-body">
+      <div className="container-site flex flex-col gap-6 pad-body">
         <div className="flex max-w-2xl flex-col gap-3">
           <h1 className="text-page-title text-heading">Talk to us</h1>
           <p className="text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">Questions about membership, listing your business as a supplier or expert, or something you saw on the site. A person answers, in English or Luganda.</p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-7">
           <div className="flex flex-col gap-4">
             {ways.length ? (
               <div className="flex flex-col gap-2">

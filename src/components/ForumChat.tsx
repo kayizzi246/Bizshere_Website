@@ -113,7 +113,7 @@ export function ForumChat({ topicId, initial, more, closed: closedAtStart, write
         ref={list}
         onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; }}
         role="log" aria-live="polite" aria-label="Messages"
-        className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-6"
+        className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5"
       >
         {hasMore ? <div className="mb-3 flex justify-center"><button type="button" onClick={earlier} className="rounded-full bg-white/90 px-4 py-1.5 text-[12.5px] font-semibold text-brand shadow-sm hover:bg-white">Show earlier messages</button></div> : null}
         {!messages.length ? <p className="mt-10 text-center text-sm text-ink-muted">No messages yet. Say hello.</p> : null}

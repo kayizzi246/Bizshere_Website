@@ -131,9 +131,9 @@ export default async function SupplierPage({ params }: { params: { slug: string 
         </header>
 
         <div className="bg-page">
-          <div className="container-site grid grid-cols-[minmax(0,1fr)] items-start gap-6 pb-10 pt-4 sm:pb-10 sm:pt-5 lg:pb-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
+          <div className="container-site grid grid-cols-[minmax(0,1fr)] items-start gap-5 pb-8 pt-4 sm:pb-8 sm:pt-5 lg:pb-9 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
             {/* ── The shop ── */}
-            <div className="flex min-w-0 flex-col gap-6">
+            <div className="flex min-w-0 flex-col gap-5">
               {/* ── The profile: photo or logo on the left, the details on the right ── */}
               <ProfileCard big label="Supplier profile" photo={logo} name={name} sub={item.primaryCategory?.name} rows={profile} />
 

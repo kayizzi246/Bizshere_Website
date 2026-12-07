@@ -171,7 +171,7 @@ export default function HeroxGradientMesh() {
   const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-brand-deep px-5 py-16 text-white sm:px-8 sm:py-20 lg:py-36">
+    <section className="relative isolate w-full overflow-hidden bg-brand-deep px-5 py-12 text-white sm:px-6 sm:py-20 lg:py-36">
       <style>{`
         @keyframes heroxmesh-drift-1 {
           0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -231,7 +231,7 @@ export default function HeroxGradientMesh() {
         <div className="absolute inset-0 bg-gradient-to-b from-brand-deep/40 via-transparent to-brand-deep/70" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         {/* Left: copy + CTA */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -333,7 +333,7 @@ export default function HeroxGradientMesh() {
           transition={{ duration: 0.8, ease, delay: 0.1 }}
           className="relative"
         >
-          <div className="heroxmesh-card rounded-3xl border border-white/15 bg-white/10 p-5 shadow-xl shadow-black/20 backdrop-blur-xl sm:p-6">
+          <div className="heroxmesh-card rounded-3xl border border-white/15 bg-white/10 p-5 shadow-xl shadow-black/20 backdrop-blur-xl sm:p-5">
             {/* Window chrome */}
             <div className="mb-5 flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-rose-400" />

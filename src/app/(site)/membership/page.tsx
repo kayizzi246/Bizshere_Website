@@ -76,13 +76,13 @@ export default async function MembershipPage() {
     // A warm off-white page with no dark band (client, 24 Nov 2026, after a pricing page they sent): the heading,
     // then flat cards with the price large, a pill button, a dashed line and what it opens.
     <div className="under-header bg-[#F7F8F3]">
-      <header className="container-site flex flex-col items-center gap-4 pb-10 pt-10 text-center sm:pb-10 sm:pt-10">
+      <header className="container-site flex flex-col items-center gap-4 pb-8 pt-8 text-center sm:pb-8 sm:pt-8">
         <h1 className="text-hero max-w-3xl text-[25px] leading-[1.12] text-heading sm:text-[32px] lg:text-[37px]">One membership opens everything</h1>
         <p data-size="" className="max-w-xl text-[14px] leading-relaxed text-ink-muted sm:text-[15px]">Pick how long you need it. Pay with MoMo, Airtel Money or card, and it all opens straight away.</p>
         {sandbox ? <span className="text-[12px] font-semibold text-accent-dark">Test mode: test prices, no real money is taken</span> : null}
       </header>
 
-      <div className="container-site flex flex-col gap-14 pb-14">
+      <div className="container-site flex flex-col gap-9 pb-10">
         {/* Member status */}
         {viewer.isMember && !viewer.isStaff ? (
           <div className="-mb-6 flex w-full flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4">
@@ -99,7 +99,7 @@ export default async function MembershipPage() {
 
         {/* The plans. Phones: a row to swipe sideways, one card at a time with the next one peeking in, the recommended
             one first (client, 24 Nov 2026). It runs to the screen's edges: -mx-5 undoes the page's own margin. */}
-        <section aria-label="Plans" tabIndex={0} className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4 xl:gap-5 [&::-webkit-scrollbar]:hidden">
+        <section aria-label="Plans" tabIndex={0} className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-6 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-4 xl:gap-5 [&::-webkit-scrollbar]:hidden">
           {PLAN_PERIODS.map((p) => {
             const c = CARDS[p];
             const amount = plan.amounts[p];
@@ -107,7 +107,7 @@ export default async function MembershipPage() {
             const perDay = amount && c.days > 1 ? Math.round(amount / c.days) : null;
             const pill = "mt-6 inline-flex min-h-[46px] w-full items-center justify-center rounded-full border px-5 text-[14px] font-medium transition-colors";
             return (
-              <div key={p} className={`flex w-[82%] max-w-[320px] shrink-0 snap-start flex-col rounded-lg border bg-[#F0EFEA] p-6 md:w-auto md:max-w-none ${featured ? "order-first border-[#C9C7BD] md:order-none" : "border-line"}`}>
+              <div key={p} className={`flex w-[82%] max-w-[320px] shrink-0 snap-start flex-col rounded-lg border bg-[#F0EFEA] p-5 md:w-auto md:max-w-none ${featured ? "order-first border-[#C9C7BD] md:order-none" : "border-line"}`}>
                 <div className="flex min-h-[26px] flex-wrap items-center gap-2">
                   <h2 data-soft="" className="text-[17px] text-heading">{c.title}</h2>
                   {featured ? <span className="rounded-full bg-[#1F7A4D] px-2.5 py-0.5 text-[12px] font-medium text-white">Recommended</span> : null}
@@ -175,7 +175,7 @@ export default async function MembershipPage() {
           <h2 className="text-section-title text-center text-heading">Questions</h2>
           <div className="flex flex-col divide-y divide-line rounded-xl border border-line bg-surface">
             {FAQ.map(([q, a]) => (
-              <details key={q} className="group px-5 py-4 sm:px-6">
+              <details key={q} className="group px-5 py-4 sm:px-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[15px] font-bold text-heading [&::-webkit-details-marker]:hidden">
                   {q}<span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-page text-accent-dark transition group-open:rotate-45">+</span>
                 </summary>
@@ -188,7 +188,7 @@ export default async function MembershipPage() {
 
         {/* Not ready to pay online? A person calls them back: the lead lands in Admin > Leads. */}
         {!viewer.isMember ? (
-          <section className="mx-auto grid w-full max-w-5xl items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <section className="mx-auto grid w-full max-w-5xl items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
             <div className="flex flex-col gap-3">
               <h2 className="text-section-title text-heading">Rather talk to a person?</h2>
               <p className="text-[14px] leading-relaxed text-ink-muted">Not sure which plan, or want help paying by mobile money? Leave your number and we call you back, usually within the hour during working hours.{contact.whatsapp ? " Or WhatsApp us now." : ""}</p>

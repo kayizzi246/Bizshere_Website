@@ -22,7 +22,7 @@ export default async function CorrectionsAdminPage({ searchParams }: { searchPar
       <div className="flex gap-2">
         {[["open", "Open"], ["done", "Decided"]].map(([s, l]) => <Link key={s} href={`?status=${s}`} className={`rounded-full px-3.5 py-2 text-sm font-bold ${status === s ? "bg-ink text-white hover:text-white" : "border border-line-strong bg-surface text-ink-soft"}`}>{l}</Link>)}
       </div>
-      {reports.length === 0 ? <p className="card p-6 text-sm text-ink-muted">Nothing here.</p> : reports.map((r) => (
+      {reports.length === 0 ? <p className="card p-5 text-sm text-ink-muted">Nothing here.</p> : reports.map((r) => (
         <article key={r.id} className="card flex flex-col gap-3 p-5">
           <div className="flex flex-wrap justify-between gap-2">
             <span className="flex flex-col">

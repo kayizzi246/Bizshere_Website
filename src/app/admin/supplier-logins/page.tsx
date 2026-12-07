@@ -50,7 +50,7 @@ export default async function SupplierLoginsPage({ searchParams }: { searchParam
       <form className="flex gap-2"><input name="q" defaultValue={q} placeholder="Find a supplier" className="input min-h-[42px] w-full max-w-xs text-sm" /><button className="btn-outline min-h-[42px] px-4 text-sm">Search</button></form>
 
       <div className="flex flex-col gap-3">
-        {suppliers.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-8 text-center text-sm text-ink-muted">No suppliers{q ? " match" : " yet"}.</p> : null}
+        {suppliers.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-6 text-center text-sm text-ink-muted">No suppliers{q ? " match" : " yet"}.</p> : null}
         {suppliers.map((s) => {
           const name = s.contentItem.title.replace(/^Sample:\s*/i, "");
           return (

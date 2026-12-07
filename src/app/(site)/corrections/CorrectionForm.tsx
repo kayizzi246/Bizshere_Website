@@ -7,7 +7,7 @@ export function CorrectionForm({ item, signedIn }: { item: { id: string; title: 
   const [state, action] = useFormState<CorrectionState, FormData>(submitCorrection, {});
   if (state.ok) {
     return (
-      <div role="status" className="card flex flex-col gap-2 p-7">
+      <div role="status" className="card flex flex-col gap-2 p-5">
         <h2 className="text-lg font-extrabold">Thank you</h2>
         <p className="text-ink-soft">An editor will check your report against the source. If we change the page, the review date on it will update.</p>
       </div>
@@ -15,7 +15,7 @@ export function CorrectionForm({ item, signedIn }: { item: { id: string; title: 
   }
   const err = (k: string) => state.errors?.[k]?.[0];
   return (
-    <form action={action} className="card flex flex-col gap-4 p-7">
+    <form action={action} className="card flex flex-col gap-4 p-5">
       {/* Bot trap: hidden from people and screen readers; bots that fill every field get ignored (submitCorrection) */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
       {item ? (

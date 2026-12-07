@@ -6,7 +6,7 @@ export function ChoosePin({ back, error }: { back: "/supplier" | "/expert"; erro
   return (
     <div className="bg-page">
       <div className="container-site pad-body">
-        <form action={changeMyPin} className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+        <form action={changeMyPin} className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-5">
           <input type="hidden" name="back" value={back} />
           <div className="flex flex-col gap-1">
             <h1 className="font-display text-[23px] font-extrabold tracking-[-0.03em] text-heading">Choose your PIN</h1>

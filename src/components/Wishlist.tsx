@@ -147,14 +147,14 @@ function WishlistDrawer({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[65]" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
       <div aria-hidden onClick={close} className={`absolute inset-0 bg-ink/50 backdrop-blur-[2px] ${closing ? "drawer-fade-out" : "drawer-fade"}`} />
       <div ref={panel} tabIndex={-1} className={`absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col bg-surface shadow-[-12px_0_40px_rgba(7,26,51,0.18)] outline-none ${closing ? "drawer-out" : "drawer-in"}`}>
-        <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-5">
           <Heart aria-hidden className="h-5 w-5 fill-accent text-accent" />
           <h2 id="wishlist-title" className="font-display text-[16px] font-extrabold uppercase tracking-[0.06em] text-heading">Your wishlist</h2>
           <span className="text-[12.5px] font-medium text-ink-muted">({ids.size} {ids.size === 1 ? "item" : "items"})</span>
           <button type="button" onClick={close} aria-label="Close wishlist" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-ink-soft hover:bg-page hover:text-ink"><X className="h-5 w-5" /></button>
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-5">
           {items === null ? (
             <ul className="flex flex-col gap-4" aria-label="Loading">
               {[0, 1, 2].map((n) => (
@@ -162,7 +162,7 @@ function WishlistDrawer({ onClose }: { onClose: () => void }) {
               ))}
             </ul>
           ) : shown.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 py-12 text-center">
+            <div className="flex h-full flex-col items-center justify-center gap-3 py-9 text-center">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent-tint"><Heart aria-hidden className="h-7 w-7 text-accent" /></span>
               <p className="font-display text-[17px] font-extrabold text-heading">Nothing saved yet</p>
               <p className="max-w-[260px] text-[12.5px] text-ink-muted">Tap the heart on any business idea, machine, supplier or listing to keep it here.</p>
@@ -190,7 +190,7 @@ function WishlistDrawer({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
+        <div className="flex flex-col gap-2 border-t border-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-5">
           <Link href="/account#wishlist" onClick={close} className="btn-primary min-h-[50px] w-full rounded-xl text-[14px]">
             Organise in my account <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>

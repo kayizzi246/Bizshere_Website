@@ -43,13 +43,13 @@ export default async function RecipePage({ params }: { params: { slug: string } 
       gateTitle="Subscribe to see the full recipe"
     >
       {item.overview ? (
-        <section className="card flex flex-col gap-3 p-7">
+        <section className="card flex flex-col gap-3 p-5">
           <h2 className="text-lg font-extrabold">About this recipe</h2>
           <p className="whitespace-pre-line leading-relaxed text-ink-soft">{item.overview}</p>
         </section>
       ) : null}
 
-      <section className="card flex flex-col gap-3 p-7">
+      <section className="card flex flex-col gap-3 p-5">
         <h2 className="text-lg font-extrabold">Ingredients</h2>
         {r.ingredients.length === 0 ? <p className="text-sm text-ink-muted">Not added yet.</p> : (
           <ul className="flex flex-col">
@@ -63,7 +63,7 @@ export default async function RecipePage({ params }: { params: { slug: string } 
         )}
       </section>
 
-      <section className="card flex flex-col gap-3.5 p-7">
+      <section className="card flex flex-col gap-3.5 p-5">
         <h2 className="text-lg font-extrabold">Steps</h2>
         {r.steps.length === 0 ? <p className="text-sm text-ink-muted">Not added yet.</p> : null}
         <ol className="flex flex-col gap-3.5">
@@ -77,7 +77,7 @@ export default async function RecipePage({ params }: { params: { slug: string } 
         {gated && r.steps.length > steps.length ? <Gate compact button={`Show ${r.steps.length - steps.length} more step(s)`} modalTitle="Subscribe to see the full recipe" teaser={<FakeRows n={2} label="Step hidden" value="" />} /> : null}
       </section>
 
-      <section className="card flex flex-col gap-3 p-7">
+      <section className="card flex flex-col gap-3 p-5">
         <h2 className="text-lg font-extrabold">Remark</h2>
         {r.remarks ? <p className="whitespace-pre-line leading-relaxed text-ink-soft">{r.remarks}</p> : <p className="text-sm text-ink-muted">Not added yet.</p>}
       </section>

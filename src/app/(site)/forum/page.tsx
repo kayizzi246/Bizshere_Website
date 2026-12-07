@@ -68,7 +68,7 @@ export default async function ForumPage({ searchParams }: { searchParams: SP }) 
         </div>
       </header>
 
-      <div className="container-site flex flex-col gap-6 pad-body">
+      <div className="container-site flex flex-col gap-5 pad-body">
         {/* Start a topic */}
         <details id="start" open={Boolean(error)} className="group scroll-mt-28 rounded-2xl border border-line bg-surface [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-5">
@@ -93,7 +93,7 @@ export default async function ForumPage({ searchParams }: { searchParams: SP }) 
                 <label className="label">First message *
                   <textarea name="body" required maxLength={BODY_MAX} rows={4} placeholder="Ask your question or share what you know." className="input py-2.5" />
                 </label>
-                <button className="btn-primary self-end bg-[#0F5B3E] px-8 hover:bg-[#0B4630]">Start topic</button>
+                <button className="btn-primary self-end bg-[#0F5B3E] px-6 hover:bg-[#0B4630]">Start topic</button>
               </form>
             ) : (
               <p className="flex flex-wrap items-center gap-3 text-sm text-ink-soft">
@@ -143,7 +143,7 @@ export default async function ForumPage({ searchParams }: { searchParams: SP }) 
             })}
           </ul>
         ) : (
-          <p className="rounded-2xl border border-dashed border-line-strong p-8 text-center text-ink-muted">{q || chosen ? "No topics match. Try another word or category." : "No topics yet. Start the first one."}</p>
+          <p className="rounded-2xl border border-dashed border-line-strong p-6 text-center text-ink-muted">{q || chosen ? "No topics match. Try another word or category." : "No topics yet. Start the first one."}</p>
         )}
       </div>
     </>

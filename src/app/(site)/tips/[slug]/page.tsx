@@ -77,8 +77,8 @@ export default async function TipPage({ params, searchParams }: { params: { slug
         </div>
       </header>
 
-      <div className="container-site flex max-w-3xl flex-col gap-8 pad-body">
-      <article className="flex flex-col gap-5 rounded-3xl bg-white p-6 sm:p-10">
+      <div className="container-site flex max-w-3xl flex-col gap-6 pad-body">
+      <article className="flex flex-col gap-5 rounded-3xl bg-white p-5 sm:p-8">
         <RememberVisit tone="light" item={{ href: path, title: item.title, kind: "Business tip", icon: "tip" }} />
         {video ? (
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-black"><YouTubePlayer id={video} title={item.title} live={false} /></div>
@@ -163,7 +163,7 @@ export default async function TipPage({ params, searchParams }: { params: { slug
             <label className="label">Add your remark
               <textarea name="body" required maxLength={1000} rows={3} placeholder="Has this worked for you? Add what you have learned." className="input py-2.5" />
             </label>
-            <button className="btn-primary self-end bg-[#BE185D] px-6 hover:bg-[#9D174D]">Post remark</button>
+            <button className="btn-primary self-end bg-[#BE185D] px-5 hover:bg-[#9D174D]">Post remark</button>
           </form>
         ) : (
           <p className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-line-strong p-4 text-sm text-ink-soft">

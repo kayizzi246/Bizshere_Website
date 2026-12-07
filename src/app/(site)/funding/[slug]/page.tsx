@@ -168,10 +168,10 @@ export default async function FundingPage({ params }: { params: { slug: string }
   return (
     <OnboardingGate signedIn={Boolean(viewer.userId)} isMember={viewer.isMember} googleEnabled={googleEnabled} plan={plan}>
       <article className="under-header-pad bg-page">
-        <div className="container-site flex flex-col gap-7 pad-body">
+        <div className="container-site flex flex-col gap-5 pad-body">
           {/* ── Heading, like a job page (client example, 13 Nov 2026): where you are, who funds it, the name, the key facts
               with icons, tags; Apply now and Save on the right. Member detail stays locked. ── */}
-          <header className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+          <header className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-7">
             <div className="flex min-w-0 flex-col items-start gap-3">
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-ink-muted">
                 <Link href="/funding" className="text-ink-muted hover:text-brand">Funding Sources</Link>
@@ -200,7 +200,7 @@ export default async function FundingPage({ params }: { params: { slug: string }
               )}
             </div>
 
-            <div className="flex flex-col gap-2 lg:w-[290px] lg:pt-10">
+            <div className="flex flex-col gap-2 lg:w-[290px] lg:pt-8">
               <div className="flex gap-2">
                 {viewer.isMember && applyAt ? (
                   <a data-visit="" href={applyAt} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-bold text-white hover:bg-brand-dark hover:text-white">Apply now<ExternalLink aria-hidden className="h-4 w-4" /></a>
@@ -217,8 +217,8 @@ export default async function FundingPage({ params }: { params: { slug: string }
             </div>
           </header>
 
-          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
-            <div className="flex min-w-0 flex-col gap-6">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-7">
+            <div className="flex min-w-0 flex-col gap-5">
               {item.shortSummary ? (
                 <section aria-label="In short" className="flex flex-col gap-1.5 rounded-2xl border border-accent/20 bg-accent-tint/60 p-5">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-dark"><Sparkles aria-hidden className="h-3.5 w-3.5" />In short</span>

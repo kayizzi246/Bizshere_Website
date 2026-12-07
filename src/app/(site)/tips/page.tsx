@@ -56,12 +56,12 @@ export default async function TipsPage({ searchParams }: { searchParams: { q?: s
     <>
       <ListingHeader title={d.title} intro={d.text} tabs={GUIDE_TABS} active="/tips" />
       <div className="bg-white">
-        <div className="container-site flex flex-col gap-6 pad-body sm:gap-8">
+        <div className="container-site flex flex-col gap-5 pad-body sm:gap-6">
           {/* Topics as plain tabs, and the search box beside them */}
           <div className="flex flex-col gap-4 border-b border-line lg:flex-row lg:items-end lg:justify-between">
             {topics.length ? (
               <nav aria-label="Topics" className="-mx-4 order-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:order-1">
-                <ul className="flex gap-6">
+                <ul className="flex gap-5">
                   <li><Link href={link({ topic: "" })} aria-current={topic ? undefined : "page"} className={`${tab} inline-block ${topic ? "border-transparent text-ink-soft hover:text-heading" : "border-heading text-heading"}`}>All tips</Link></li>
                   {topics.map(([id, name]) => (
                     <li key={id}><Link href={link({ topic: id })} aria-current={topic === id ? "page" : undefined} className={`${tab} inline-block ${topic === id ? "border-heading text-heading" : "border-transparent text-ink-soft hover:text-heading"}`}>{name}</Link></li>
@@ -78,7 +78,7 @@ export default async function TipsPage({ searchParams }: { searchParams: { q?: s
           {q ? <p className="-mt-2 text-[13px] text-ink-soft" aria-live="polite"><strong className="font-semibold text-ink">{found.length} tip{found.length === 1 ? "" : "s"}</strong> for “{q}”. <Link href={link({})} className="font-semibold">Clear the search</Link></p> : null}
 
           {found.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 rounded-2xl border border-line px-6 py-10 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-line px-5 py-8 text-center">
               <p className="text-[14px] font-semibold text-heading">{all.length ? "No tips match that. Try other words or another topic." : "The first tips are being written. Come back soon."}</p>
               {all.length ? <Link href="/tips" className="btn-outline min-h-[44px] px-5 text-sm">Show all tips</Link> : null}
             </div>

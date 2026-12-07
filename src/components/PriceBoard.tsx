@@ -169,7 +169,7 @@ export function PriceBoard({ rows, details, watched }: { rows: BoardRow[]; detai
                   <span className="shrink-0 text-right font-display text-[14px] font-semibold tabular-nums">{m.range}</span>
                 </li>
               ))}
-              {!(details[open.id] ?? []).length ? <li className="px-3 py-8 text-center text-sm text-white/50">No published prices for this product yet.</li> : null}
+              {!(details[open.id] ?? []).length ? <li className="px-3 py-6 text-center text-sm text-white/50">No published prices for this product yet.</li> : null}
             </ul>
           </div>
         </div>

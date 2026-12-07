@@ -12,7 +12,7 @@ export function ReturnNotice({ status }: { status: Settled }) {
 
   const paid = status === "SUCCEEDED";
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-6 text-center">
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-5 text-center">
       {paid || status === "PENDING" ? (
         <span aria-hidden className="h-8 w-8 animate-spin rounded-full border-[3px] border-brand border-t-transparent" />
       ) : null}

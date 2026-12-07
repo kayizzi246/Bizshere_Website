@@ -26,7 +26,7 @@ export function DashPanel({ title, note, action, className = "", children, id }:
   title?: React.ReactNode; note?: React.ReactNode; action?: React.ReactNode; className?: string; children: React.ReactNode; id?: string;
 }) {
   return (
-    <section id={id} className={`flex min-w-0 scroll-mt-24 flex-col gap-4 rounded-[20px] bg-panel p-4 sm:p-5 lg:p-6 ${className}`}>
+    <section id={id} className={`flex min-w-0 scroll-mt-24 flex-col gap-4 rounded-[20px] bg-panel p-4 sm:p-5 lg:p-5 ${className}`}>
       {title || action ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-0.5">

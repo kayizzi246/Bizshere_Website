@@ -13,8 +13,8 @@ export function MemberValue({ back, unlocks, plan, wide = false }: { back: strin
   const lowest = plan.daily ? `${plan.daily} a day` : plan.weekly ? `${plan.weekly} a week` : plan.monthly ? `${plan.monthly} a month` : null;
 
   return (
-    <section data-member-value="" className="hero-glow flex flex-col gap-4 rounded-xl p-5 text-white sm:p-6">
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-5 ${wide ? "md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:items-center md:gap-10" : ""}`}>
+    <section data-member-value="" className="hero-glow flex flex-col gap-4 rounded-xl p-5 text-white sm:p-5">
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-5 ${wide ? "md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:items-center md:gap-7" : ""}`}>
         <div className="flex min-w-0 flex-col gap-3">
           <h2 className="font-display text-[18px] font-extrabold leading-tight sm:text-[19px]">See the rest of this page</h2>
           {here.length ? (

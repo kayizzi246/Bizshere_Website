@@ -44,7 +44,7 @@ export function Gate({
             <LockKeyhole aria-hidden className="h-4 w-4" /> {button}
           </Link>
         ) : (
-          <div className="flex max-w-sm flex-col items-center gap-2.5 rounded-2xl border border-line bg-white px-6 py-5 text-center">
+          <div className="flex max-w-sm flex-col items-center gap-2.5 rounded-2xl border border-line bg-white px-5 py-5 text-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-tint text-brand"><LockKeyhole aria-hidden className="h-[18px] w-[18px]" /></span>
             {title ? <span className="text-[16px] font-bold">{title}</span> : null}
             {text ? <span className="text-sm text-ink-muted">{text}</span> : null}

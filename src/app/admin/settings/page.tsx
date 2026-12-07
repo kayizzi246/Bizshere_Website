@@ -30,7 +30,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
       {searchParams.saved ? <Flash>Saved. The site is updated.</Flash> : null}
 
-      <form action={saveContactSettings} className="card flex flex-col gap-4 p-6">
+      <form action={saveContactSettings} className="card flex flex-col gap-4 p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           {field("whatsapp", "WhatsApp number", "The green button on every page opens a chat with this number. Most leads will come this way.", "e.g. 0772 123 456", "tel")}
           {field("phone", "Phone number", "For calls. Can be the same as WhatsApp.", "e.g. 0772 123 456", "tel")}

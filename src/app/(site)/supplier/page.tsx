@@ -103,14 +103,14 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
                 { label: "Not approved", value: count("ARCHIVED"), Icon: XCircle, tone: "violet" },
               ]} />
 
-            <div className="container-site flex flex-col gap-6 pad-body sm:gap-7">
+            <div className="container-site flex flex-col gap-5 pad-body sm:gap-5">
               <DashNotice ok={searchParams.saved ? NOTICE[searchParams.saved] : undefined} bad={searchParams.error ? ERROR[searchParams.error] : undefined} />
               {s.contentItem.publicationStatus !== "PUBLISHED" ? <p role="status" className="rounded-[20px] bg-accent-tint px-5 py-4 text-[14px] font-semibold text-accent-dark">Your page is not on the website yet: our team is checking your details. You can add your products now, and use &quot;See my page&quot; to see how it will look.</p> : null}
               <DashSteps steps={[["Add a product", "Its name, a few photos and the price."], ["We check it", "Our team looks at it, usually the same day."], ["Buyers see it", "It shows on your page and they call you."]]} />
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-5">
                 {/* ── The main job: products ── */}
-                <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+                <div className="flex min-w-0 flex-col gap-5 lg:gap-5">
                   {editing ? (
                     <DashCard id="edit-product" Icon={Pencil} strong title={`Change ${editing.productName}`} note="Save it and our team checks it again.">
                       <Link href="/supplier" className="-mt-2 w-fit text-[13px] font-semibold">← Cancel, go back</Link>
@@ -124,7 +124,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
 
                   <DashCard Icon={Package} title={`My products (${s.listings.length})`} note={s.listings.length ? "Tap Change to edit one, or Remove to take it off your page." : undefined}>
                     {s.listings.length === 0 ? (
-                      <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-6 text-center text-[13px] text-ink-muted">You have no products yet. Add your first one above: it takes a minute.</p>
+                      <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-5 text-center text-[13px] text-ink-muted">You have no products yet. Add your first one above: it takes a minute.</p>
                     ) : (
                       <ul className="flex flex-col gap-2.5">
                         {s.listings.map((p) => {
@@ -158,7 +158,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
                 </div>
 
                 {/* ── About the business: rarely changed, so it sits to the side ── */}
-                <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+                <div className="flex min-w-0 flex-col gap-5 lg:gap-5">
                   <DashCard Icon={Store} title="My business details" note="Shown at the top of your page. Phone and email are for members only.">
                     <form action={saveSupplierDetails} className="grid gap-3">
                       <input type="hidden" name="supplierId" value={s.id} />
@@ -247,7 +247,7 @@ function ProductForm({ supplierId, product, input, label }: {
       </details>
 
       <div className="flex flex-col gap-1.5">
-        <button className="btn-primary min-h-[52px] w-full px-6 text-[15px] sm:w-fit">{product ? "Save changes" : "Add this product"}</button>
+        <button className="btn-primary min-h-[52px] w-full px-5 text-[15px] sm:w-fit">{product ? "Save changes" : "Add this product"}</button>
         <span className="text-[12px] text-ink-muted">Our team checks it, then it shows on your page.</span>
       </div>
     </form>

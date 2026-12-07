@@ -163,7 +163,7 @@ function Panel({ href, title, text, action, tint, words, onColour, children }: {
   // Lifts a little under the pointer (16 Nov 2026), so the panel reads as one thing you can open
   // rather than a block of colour with a button somewhere in it. Held still for reduced motion.
   return (
-    <li data-reveal="" className={`rise-soft group/panel relative isolate flex flex-col gap-4 overflow-hidden rounded-xl p-5 transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0 sm:p-6 ${PANEL_H} ${tint}`}>
+    <li data-reveal="" className={`rise-soft group/panel relative isolate flex flex-col gap-4 overflow-hidden rounded-xl p-5 transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0 sm:p-5 ${PANEL_H} ${tint}`}>
       <div className={`flex items-start justify-between gap-4 ${words}`}>
         <div className="flex min-w-0 flex-col items-start gap-2">
           <h3 className="card-title font-display text-[19px] leading-[1.2] sm:text-[21px] lg:text-[23px]">{title}</h3>
@@ -286,7 +286,7 @@ export async function HomeFeatures() {
       {/* A greeting and the visitor's problem first: one tap from "I need…" to the answer (client, 10 Nov 2026) */}
       <div className={`relative isolate overflow-hidden ${BAND.need}`}>
       <NeedIcons />
-      <div className="container-site flex flex-col items-center gap-6 py-9 sm:gap-7 sm:py-10">
+      <div className="container-site flex flex-col items-center gap-5 py-7 sm:gap-5 sm:py-8">
         <div data-reveal="" className="rise-soft flex flex-col items-center gap-3 text-center">
           <Greeting name={viewer.name} />
           {/* The site's heading treatment (16 Nov 2026), as on "Help for every working day." and the
@@ -325,7 +325,7 @@ export async function HomeFeatures() {
           Polished on 12 Nov 2026 (client: keep these designs, make them better): an eyebrow and left-aligned
           heading like the other sections, smaller corners, no faint icons behind the words, bolder names. */}
       <div className={`${BAND.all} pb-4 sm:pb-5`}>
-      <div className="container-site flex flex-col gap-2 pt-9 sm:pt-10">
+      <div className="container-site flex flex-col gap-2 pt-7 sm:pt-8">
         <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-dark">The platform</span>
         {/* The site's heading treatment (16 Nov 2026). The word is "Everything", not "needs": the promise
             here is that the whole lot is in one place, and "need" is already the orange word in the heading
@@ -340,7 +340,7 @@ export async function HomeFeatures() {
           and the button on the left, the three newest plans as white photo cards on the right (rows on phones).
           Client, 11 Nov 2026: every colour box on the homepage has the same height (PANEL_H). */}
       <div className="container-site pb-4 pt-6 sm:pt-7">
-      <div data-reveal="" className={`rise-soft skin-ideas relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-6 overflow-hidden rounded-xl p-5 sm:p-7 ${PANEL_H} ${ideas.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10" : ""}`}>
+      <div data-reveal="" className={`rise-soft skin-ideas relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-5 overflow-hidden rounded-xl p-5 sm:p-5 ${PANEL_H} ${ideas.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-7" : ""}`}>
                 <div className="flex flex-col items-start gap-4">
           <h3 className="card-title font-display text-[19px] leading-[1.2] text-white sm:text-[21px] lg:text-[23px]">Business ideas</h3>
           <p data-size="" className="max-w-md text-[13px] leading-relaxed text-white/90 sm:text-[14px]">Ready plans with every cost, line by line.</p>
@@ -370,7 +370,7 @@ export async function HomeFeatures() {
 
       {/* Business Machines, Funding and Suppliers: one joined block. Machines sit on top, photos on the left. */}
       <div className="container-site">
-      <div data-machines="" data-reveal="" className={`rise-soft relative grid grid-cols-[minmax(0,1fr)] panel-drop panel-drop-left isolate items-center gap-6 overflow-hidden rounded-xl p-5 sm:p-7 ${PANEL_H} ${machines.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10" : ""}`}>
+      <div data-machines="" data-reveal="" className={`rise-soft relative grid grid-cols-[minmax(0,1fr)] panel-drop panel-drop-left isolate items-center gap-5 overflow-hidden rounded-xl p-5 sm:p-5 ${PANEL_H} ${machines.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-7" : ""}`}>
         <div data-reveal="" className="relative flex flex-col items-start gap-4">
           <h3 className="card-title font-display text-[19px] leading-[1.2] text-white sm:text-[21px] lg:text-[23px]">Business machines</h3>
           <p data-size="" className="max-w-md text-[13px] leading-relaxed text-white sm:text-[14px]">What each machine does and costs.</p>
@@ -479,7 +479,7 @@ export async function HomeFeatures() {
 
       {/* Business Experts: a panel of its own, in plum, with real experts (public details only) */}
       <div className="container-site pt-4">
-      <div data-experts="" data-reveal="" className={`rise-soft relative grid grid-cols-[minmax(0,1fr)] skin-experts isolate items-center gap-6 overflow-hidden rounded-xl p-5 sm:p-7 ${PANEL_H} ${experts.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10" : ""}`}>
+      <div data-experts="" data-reveal="" className={`rise-soft relative grid grid-cols-[minmax(0,1fr)] skin-experts isolate items-center gap-5 overflow-hidden rounded-xl p-5 sm:p-5 ${PANEL_H} ${experts.length ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-7" : ""}`}>
         <div data-reveal="" className="relative flex flex-col items-start gap-4">
           <Label href="/experts" pill={S.experts.onColour} />
           <h3 className="card-title font-display text-[19px] leading-[1.2] text-white sm:text-[21px] lg:text-[23px]">Find an expert</h3>
@@ -521,7 +521,7 @@ export async function HomeFeatures() {
           centred heading, pill tabs and one panel per part of the product (HelpTabs). Real content and real counts only.
           The "For businesses" banner taken off with it on 18 Nov stays off: the footer carries its links. */}
       <div data-everyday="" className="speckle">
-      <div className="container-site flex flex-col items-center gap-5 pb-8 pt-7 sm:gap-6 sm:pb-10 sm:pt-8">
+      <div className="container-site flex flex-col items-center gap-5 pb-6 pt-7 sm:gap-5 sm:pb-8 sm:pt-6">
         <div data-reveal="" className="rise-soft flex max-w-2xl flex-col items-center gap-3 text-center">
           <h2 className="head-mixed text-hero text-[21px] leading-[1.15] tracking-[-0.025em] text-heading sm:text-[25px] lg:text-[26px]">
             Help for <span className="head-serif">every working day</span>

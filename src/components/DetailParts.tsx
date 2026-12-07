@@ -45,7 +45,7 @@ export function Facts({ items }: { items: [string, React.ReactNode][] }) {
 
 export function Card({ title, children, className = "" }: { title?: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`card flex flex-col gap-3 p-7 ${className}`}>
+    <section className={`card flex flex-col gap-3 p-5 ${className}`}>
       {title ? <h2 className="w-fit text-lg font-extrabold">{title}</h2> : null}
       {children}
     </section>
@@ -74,7 +74,7 @@ export function Prose({ text }: { text?: string | null }) {
 
 export function TwoColumn({ main, aside }: { main: React.ReactNode; aside: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-start gap-7">
+    <div className="flex flex-wrap items-start gap-5">
       <div className="flex min-w-0 flex-[999_1_640px] flex-col gap-5">{main}</div>
       <aside className="flex flex-[1_1_320px] flex-col gap-5">{aside}</aside>
     </div>
@@ -93,7 +93,7 @@ export async function Evidence({ contentItemId, nextReviewDueAt, viewer, back, e
   const sources = await prisma.evidenceLink.findMany({ where: { contentItemId }, include: { source: true } });
   // One short line people can trust at a glance; the source list and dates are one tap away.
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 text-sm text-ink-muted sm:p-6">
+    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 text-sm text-ink-muted sm:p-5">
       {extra}
       {sources.length || nextReviewDueAt ? (
         <details className="group rounded-xl bg-page px-4 py-3 [&_summary::-webkit-details-marker]:hidden">

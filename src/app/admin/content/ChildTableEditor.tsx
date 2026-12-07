@@ -48,7 +48,7 @@ export async function ChildTableEditor({ contentItemId, type, only, except, edit
           </SaveNotice>
         ) : null;
         return (
-        <section key={table.key} id={`t-${table.key}`} className="flex scroll-mt-20 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+        <section key={table.key} id={`t-${table.key}`} className="flex scroll-mt-20 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex flex-col gap-0.5">
               <h2 className="text-base font-extrabold text-heading">{table.label}</h2>
@@ -159,11 +159,11 @@ function RowForm({ table, contentItemId, row, options, formKey }: { table: Child
         {isDraft ? (
           <>
             <button name="draft" value="1" className="btn-outline min-h-[44px] px-5">Save draft</button>
-            <button name="publish" value="1" className="btn-primary min-h-[44px] px-8">Publish</button>
+            <button name="publish" value="1" className="btn-primary min-h-[44px] px-6">Publish</button>
           </>
         ) : !row && table.key === "listings" ? (
           <>
-            <button className="btn-primary min-h-[44px] px-8">Save</button>
+            <button className="btn-primary min-h-[44px] px-6">Save</button>
             <button name="another" value="1" className="btn-outline min-h-[44px] px-5">Save and add another</button>
             <button name="draft" value="1" className="btn-outline order-first min-h-[44px] px-5">Save draft</button>
           </>

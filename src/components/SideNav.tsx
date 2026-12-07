@@ -92,7 +92,7 @@ export function MobileNav({ items, footer }: { items: NavItem[]; footer?: React.
         <Icon name={open ? "close" : "menu"} className="h-4 w-4" />
       </button>
       {open ? (
-        <div className="nav-scroll fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-navy px-3 pb-8 pt-3">
+        <div className="nav-scroll fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-navy px-3 pb-6 pt-3">
           <SideNav items={items} dark />
           {footer ? <div className="mt-6 border-t border-white/10 pt-4">{footer}</div> : null}
         </div>

@@ -273,7 +273,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
 
       {/* ── 2. Every part of the website, and how much of it is live ── */}
       {canContent || can("prices") ? (
-        <div className={`grid grid-cols-1 gap-4 lg:gap-6 ${canContent ? "xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" : ""}`}>
+        <div className={`grid grid-cols-1 gap-4 lg:gap-5 ${canContent ? "xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" : ""}`}>
           <DashPanel title="Your website" note="Each row is one part of the website: add to it, manage it, or see it as visitors do."
             action={canContent ? <Pill href="/admin/content">All content <span aria-hidden>→</span></Pill> : undefined}>
             {/* Phones: one card per part of the website, with everything the table row has */}
@@ -381,7 +381,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
       ) : null}
 
       {/* ── 3. Today: what is waiting, the latest payments and the directions; and the week's new content ── */}
-      <div className={`grid grid-cols-1 gap-4 lg:gap-6 ${canContent ? "xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" : ""}`}>
+      <div className={`grid grid-cols-1 gap-4 lg:gap-5 ${canContent ? "xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" : ""}`}>
         <DashPanel title="Today" note={attention.length ? "These are waiting for you. Work from the top." : undefined}>
           <DashTabs tabs={tabs} />
         </DashPanel>
@@ -399,7 +399,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
           {chartTotal > 0 ? (
             <div className="rounded-2xl bg-surface p-3 pt-4"><MoneyChart points={chart} /></div>
           ) : (
-            <p className="rounded-2xl bg-surface p-6 text-center text-[13px] text-ink-muted">No payments in the last 30 days yet. The chart fills in as members pay.</p>
+            <p className="rounded-2xl bg-surface p-5 text-center text-[13px] text-ink-muted">No payments in the last 30 days yet. The chart fills in as members pay.</p>
           )}
         </DashPanel>
       ) : null}

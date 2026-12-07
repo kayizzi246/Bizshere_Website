@@ -79,7 +79,7 @@ export default async function SellerProductsPage({ searchParams }: { searchParam
       {supplier ? <p className="-mt-2 flex flex-wrap gap-4 text-sm"><Link href={`/admin/content/${supplier.contentItem.id}#t-listings`} className="font-semibold">+ Add a product for this supplier</Link><Link href="/admin/seller-products" className="font-semibold">Show every supplier</Link></p> : null}
 
       {rows.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-10 text-center text-sm text-ink-muted">{q ? "No products match your search." : `No products under "${tab.label}".`}</p>
+        <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-8 text-center text-sm text-ink-muted">{q ? "No products match your search." : `No products under "${tab.label}".`}</p>
       ) : (
         <ProductTable rows={rows} statusLabels={STATUS_LABELS}
           supplier={(p) => <Link href={`/admin/seller-products?show=all&supplier=${p.supplierId}`} className="font-semibold">{p.supplier.contentItem.title.replace(/^Sample:\s*/i, "")}</Link>}

@@ -24,7 +24,7 @@ export default async function OpportunityPage({ params }: { params: { slug: stri
   const media = await loadChildSections("INVESTMENT_OPPORTUNITY", { record: o!.id, item: item.id, org: null });
 
   return (
-    <div className="container-site flex flex-col gap-8 pad-body">
+    <div className="container-site flex flex-col gap-6 pad-body">
       <Crumbs trail={[["/funding", "Funding Sources"], ["/opportunities", "Investment opportunities"]]} title={item.title} />
       <Identity eyebrow={`Investment opportunity${o.sector ? ` · ${o.sector}` : ""}`} title={item.title} summary={item.shortSummary}>
         <span className="text-ink-muted">Promoted by {o.promoterOrganization?.tradingName ?? o.promoterOrganization?.legalName ?? o.promoter ?? "—"}</span>
@@ -39,7 +39,7 @@ export default async function OpportunityPage({ params }: { params: { slug: stri
         ["Deadline", o.deadline ? date(o.deadline) : "—"],
       ]} />
 
-      <div className="rounded-2xl border border-[#E8C979] bg-warn-bg p-6 text-sm text-warn-fg">
+      <div className="rounded-2xl border border-[#E8C979] bg-warn-bg p-5 text-sm text-warn-fg">
         <strong>Read before you invest.</strong> Figures on this page come from the promoter unless marked otherwise.
         Projected returns are claims, not established outcomes. BizSphere-Ug does not give investment advice. Get independent
         legal and financial advice before committing money.
@@ -81,7 +81,7 @@ export default async function OpportunityPage({ params }: { params: { slug: stri
           </Card>
         </>}
         aside={<>
-          <Card title="How to apply" className="p-6">
+          <Card title="How to apply" className="p-5">
             <Rows rows={[["Opens", o.opensAt ? date(o.opensAt) : null], ["Deadline", o.deadline ? date(o.deadline) : null]]} />
             {gated ? <Gate compact button="Show process and contact" modalTitle="Subscribe to see full opportunity terms" /> : (
               <>

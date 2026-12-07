@@ -140,7 +140,7 @@ export default async function ContentPage({ searchParams }: { searchParams: { ty
                   </tr>
                 );
               })}
-              {items.length === 0 ? <tr><td colSpan={5} className="py-8 text-center text-ink-muted">Nothing here yet. <Link href={`/admin/content/new${type ? `?type=${type}` : ""}`} className="font-semibold">Add {addLabel}</Link></td></tr> : null}
+              {items.length === 0 ? <tr><td colSpan={5} className="py-6 text-center text-ink-muted">Nothing here yet. <Link href={`/admin/content/new${type ? `?type=${type}` : ""}`} className="font-semibold">Add {addLabel}</Link></td></tr> : null}
             </tbody>
           </table>
         </div>

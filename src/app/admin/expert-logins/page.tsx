@@ -50,7 +50,7 @@ export default async function ExpertLoginsPage({ searchParams }: { searchParams:
       <form className="flex gap-2"><input name="q" defaultValue={q} placeholder="Find an expert" className="input min-h-[42px] w-full max-w-xs text-sm" /><button className="btn-outline min-h-[42px] px-4 text-sm">Search</button></form>
 
       <div className="grid gap-3 xl:grid-cols-2">
-        {experts.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-8 text-center text-sm text-ink-muted xl:col-span-2">No experts{q ? " match" : " yet"}.</p> : null}
+        {experts.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-6 text-center text-sm text-ink-muted xl:col-span-2">No experts{q ? " match" : " yet"}.</p> : null}
         {experts.map((x) => (
           <section key={x.id} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

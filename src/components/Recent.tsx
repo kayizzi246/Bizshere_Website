@@ -186,14 +186,14 @@ export function Expand({ id, summary, count, children, defaultOpen = false }: { 
 
   return (
     <section id={id} className="flex scroll-mt-36 flex-col overflow-hidden rounded-2xl border border-line bg-white">
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-[64px] items-center justify-between gap-3 px-5 py-4 text-left sm:px-6">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-[64px] items-center justify-between gap-3 px-5 py-4 text-left sm:px-5">
         <span className="flex items-center gap-2.5">
           <span className="font-display text-lg font-bold text-heading">{summary}</span>
           {count ? <span className="rounded-full bg-brand-tint px-2 py-0.5 text-xs font-bold text-brand">{count}</span> : null}
         </span>
         <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-page text-heading transition-transform ${open ? "rotate-180" : ""}`}>↓</span>
       </button>
-      {open ? <div className="border-t border-line p-4 sm:p-6">{children}</div> : null}
+      {open ? <div className="border-t border-line p-4 sm:p-5">{children}</div> : null}
     </section>
   );
 }

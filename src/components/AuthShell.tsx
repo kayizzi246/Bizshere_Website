@@ -21,10 +21,10 @@ export function AuthShell({ title, text, children }: { title: string; text: stri
   ].filter(Boolean) as { icon: typeof Phone; label: string; href: string | null }[];
 
   return (
-    <div className="flex justify-center px-4 py-10 sm:py-12">
+    <div className="flex justify-center px-4 py-8 sm:py-9">
       <div className="grid w-full max-w-[920px] overflow-hidden rounded-[28px] bg-brand-deep md:grid-cols-[1fr_1.05fr]">
         {/* Welcome */}
-        <div className="relative isolate overflow-hidden px-6 py-7 text-white sm:px-10 md:py-10">
+        <div className="relative isolate overflow-hidden px-5 py-7 text-white sm:px-7 md:py-8">
           <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.06]" />
           <div aria-hidden className="absolute -bottom-20 -left-12 -z-10 h-64 w-64 rounded-full bg-brand/40 blur-2xl" />
           <h1 className="text-center font-display text-[23px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[26px]">{title}</h1>
@@ -54,7 +54,7 @@ export function AuthShell({ title, text, children }: { title: string; text: stri
         </div>
 
         {/* Form */}
-        <div className="flex flex-col justify-center rounded-t-[28px] bg-surface px-6 py-8 sm:px-10 md:rounded-l-none md:rounded-r-[28px] md:rounded-bl-[72px] md:py-10">
+        <div className="flex flex-col justify-center rounded-t-[28px] bg-surface px-5 py-6 sm:px-7 md:rounded-l-none md:rounded-r-[28px] md:rounded-bl-[72px] md:py-8">
           <Link href="/" aria-label="BizSphere-Ug home" className="mx-auto mb-6 block">
             {/* 40/48px, matching SplitShell (16 Nov 2026; was 64). */}
             <Image src="/brand/logo-full.png" alt="BizSphere-Ug" width={1018} height={696} data-nofit="" className="h-10 w-auto sm:h-12" priority />

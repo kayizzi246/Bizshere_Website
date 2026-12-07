@@ -65,7 +65,7 @@ export function Celebration({ until, renewed, onContinue }: { until: string | nu
             </li>
           ))}
         </ul>
-        <button ref={button} type="button" onClick={onContinue} className="celebrate-rise group mt-7 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-bold text-heading transition hover:bg-brand-tint">
+        <button ref={button} type="button" onClick={onContinue} className="celebrate-rise group mt-7 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-[15px] font-bold text-heading transition hover:bg-brand-tint">
           Start exploring <ArrowRight aria-hidden className="h-4 w-4 transition group-hover:translate-x-0.5" />
         </button>
       </div>

@@ -96,7 +96,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <Suspense fallback={null}><NavProgress /></Suspense>
       <AdminToaster />
       <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[264px] lg:shrink-0 lg:flex-col lg:bg-navy">
-        <div className="flex h-[76px] items-center gap-2 px-6">
+        <div className="flex h-[76px] items-center gap-2 px-5">
           <Logo href="/admin" light sub="Admin" />
         </div>
         {canContent ? (
@@ -124,7 +124,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Solid, not frosted: a backdrop filter would trap the phone menu panel inside this bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-heading/10 bg-canvas px-4 sm:px-6 lg:h-[76px] lg:gap-3 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-heading/10 bg-canvas px-4 sm:px-5 lg:h-[76px] lg:gap-3 lg:px-6">
           <Suspense fallback={null}><MobileNav items={items} footer={<>{userCard}<SignOutButton className="mt-3 rounded-full text-white/70 hover:bg-white/[0.07] hover:text-white" /></>} /></Suspense>
           <span className="lg:hidden"><Logo full href="/admin" /></span>
           <form action="/admin/content" role="search" className={`ml-auto hidden h-11 w-full max-w-md items-center gap-2.5 rounded-full bg-surface px-5 ring-brand focus-within:ring-2 ${canContent ? "sm:flex" : ""}`}>
@@ -146,7 +146,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </div>
         </header>
         {/* Left-aligned to the sidebar (no centring), so wide screens don't open a gap beside it */}
-        <main className="flex w-full min-w-0 max-w-[1600px] flex-col gap-4 px-3.5 pb-12 pt-5 sm:px-6 lg:gap-6 lg:px-8 lg:pt-7">{children}</main>
+        <main className="flex w-full min-w-0 max-w-[1600px] flex-col gap-3.5 px-3 pb-8 pt-4 sm:px-4 lg:gap-4 lg:px-6 lg:pt-5">{children}</main>
       </div>
     </div>
   );

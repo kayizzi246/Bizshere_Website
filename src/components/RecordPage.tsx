@@ -153,7 +153,7 @@ export async function RecordPage({
               <ArrowLeft aria-hidden className="h-4 w-4" />All {trail[1].toLowerCase()}
             </Link>
 
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-12">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-start md:gap-6 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-8">
               <div className="order-2 w-full md:order-none">
                 <ProductGallery images={images} videos={videos} icon={icon} tall />
               </div>
@@ -187,11 +187,11 @@ export async function RecordPage({
                 {/* One main action; the rest quiet */}
                 <div className="order-4 flex flex-col gap-2.5 md:order-none">
                   {locked ? (
-                    <Link href={back} data-onboard="" className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-accent px-6 text-center text-[15px] font-bold text-ink hover:bg-accent-dark hover:text-white">
+                    <Link href={back} data-onboard="" className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-accent px-5 text-center text-[15px] font-bold text-ink hover:bg-accent-dark hover:text-white">
                       <LockKeyhole aria-hidden className="h-4 w-4 shrink-0" />{planInfo.daily ? `Unlock the price and sellers · ${planInfo.daily} a day` : "Unlock the price and sellers"}
                     </Link>
                   ) : hasContact || (whereRow && !empty(whereRow.value)) ? (
-                    <a href="#contact" className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-brand px-6 text-[15px] font-bold text-white hover:bg-brand-dark hover:text-white"><Phone aria-hidden className="h-4 w-4" />Contact the seller</a>
+                    <a href="#contact" className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-bold text-white hover:bg-brand-dark hover:text-white"><Phone aria-hidden className="h-4 w-4" />Contact the seller</a>
                   ) : null}
                   <div className="flex flex-wrap gap-2">
                     <div className="min-w-[160px] flex-1 sm:flex-none"><WishlistButton id={item.id} small /></div>
@@ -318,7 +318,7 @@ export async function RecordPage({
       {/* ── 1–2. Identity and key facts: a deep deep brand blue band like the homepage hero. Title and
           access on the left; the photo (or, without one, the key facts) on the right. ── */}
       <header className="under-header hero-glow bg-navy text-white">
-        <div className="container-site flex flex-col gap-5 pad-body sm:gap-7">
+        <div className="container-site flex flex-col gap-5 pad-body sm:gap-5">
           {/* Phones: one clear way back. Wider screens: the full trail. */}
           <Link href={trail[0]} className="inline-flex min-h-[40px] w-fit items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white sm:hidden">
             <ArrowLeft aria-hidden className="h-4 w-4" />All {trail[1].toLowerCase()}
@@ -331,7 +331,7 @@ export async function RecordPage({
             <span className="max-w-[32ch] truncate text-white/90">{title}</span>
           </nav>
 
-          <div className={`grid grid-cols-[minmax(0,1fr)] gap-5 lg:items-center lg:gap-12 ${picture ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
+          <div className={`grid grid-cols-[minmax(0,1fr)] gap-5 lg:items-center lg:gap-8 ${picture ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"}`}>
             <div className="flex min-w-0 flex-col gap-3 sm:gap-5">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/[0.08] raised py-1 pl-1.5 pr-3 text-xs font-semibold text-white/90">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-ink"><Icon name={icon} className="h-3 w-3" /></span>
@@ -348,7 +348,7 @@ export async function RecordPage({
               </div>
               {locked ? (
                 <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  <Link href={back} data-onboard="" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-[14px] font-bold text-ink hover:bg-white hover:text-ink"><LockKeyhole aria-hidden className="h-4 w-4" />{unlockWhat(lockedLabels)}</Link>
+                  <Link href={back} data-onboard="" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-[14px] font-bold text-ink hover:bg-white hover:text-ink"><LockKeyhole aria-hidden className="h-4 w-4" />{unlockWhat(lockedLabels)}</Link>
                   <span className="text-center text-xs text-white/60 sm:text-left">{planInfo.monthly ? `${planInfo.monthly} a month · ` : ""}MoMo, Airtel Money or card</span>
                 </div>
               ) : null}
@@ -376,15 +376,15 @@ export async function RecordPage({
       </nav>
 
       {/* Full-width block under the tabs (a supplier's product catalog) */}
-      {catalog ? <div className="bg-page"><div id="catalog" className="container-site scroll-mt-36 pt-7 sm:pt-9">{catalog}</div></div> : null}
+      {catalog ? <div className="bg-page"><div id="catalog" className="container-site scroll-mt-36 pt-7 sm:pt-7">{catalog}</div></div> : null}
 
-      <div className="bg-page"><div className="container-site grid grid-cols-[minmax(0,1fr)] gap-6 pad-body lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8">
-        <div className="flex min-w-0 flex-col gap-6">
+      <div className="bg-page"><div className="container-site grid grid-cols-[minmax(0,1fr)] gap-5 pad-body lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-6">
+        <div className="flex min-w-0 flex-col gap-5">
           {/* ── 3. Practical detail ── */}
           {shownTexts.length || children ? (
             <section id="overview" className="flex scroll-mt-36 flex-col gap-4">
               {shownTexts.map((t) => (
-                <div key={t.label} className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-5 sm:p-6">
+                <div key={t.label} className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-5 sm:p-5">
                   <h2 className="w-fit font-display text-lg font-extrabold tracking-[-0.01em] text-heading sm:text-xl">{t.label}</h2>
                   {t.locked ? (
                     <div className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-line-strong bg-page p-4 text-sm text-ink-muted">
@@ -430,7 +430,7 @@ export async function RecordPage({
           {locked && !product ? <div className="hidden lg:block"><MemberValue back={back} unlocks={unlocks} plan={planInfo} /></div> : null}
 
           {contact !== undefined ? (
-            <section id="contact" className="flex scroll-mt-36 flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+            <section id="contact" className="flex scroll-mt-36 flex-col gap-4 rounded-2xl border border-line bg-white p-5">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="w-fit font-display text-lg font-extrabold text-heading">Contact</h2>
                 {contact === "locked" ? <span className="inline-flex items-center gap-1 rounded-full bg-accent-tint px-2.5 py-1 text-[11px] font-bold text-accent-dark"><LockKeyhole aria-hidden className="h-3 w-3" />Members</span> : null}
@@ -461,7 +461,7 @@ export async function RecordPage({
           ) : null}
 
           {shownLinks.length ? (
-            <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-6">
+            <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-5">
               <h2 className="w-fit mb-0.5 font-display text-sm font-extrabold text-heading">Useful links</h2>
               {/* Same pill buttons as the download card, full width and thumb-sized on phones */}
               {shownLinks.map((l) =>
@@ -487,7 +487,7 @@ export async function RecordPage({
         </aside>
       </div>
         {/* What they looked at before: easy to go back to, and the site feels like theirs */}
-        <div className="container-site pb-10 sm:pb-10"><RecentStrip exclude={back} title="You looked at these recently" /></div>
+        <div className="container-site pb-8 sm:pb-8"><RecentStrip exclude={back} title="You looked at these recently" /></div>
       </div>
       {/* Phones: Call always in reach when the record has a phone (these records have no WhatsApp number) */}
       {contact && contact !== "locked" ? <StickyContact phone={contact.phone} /> : null}

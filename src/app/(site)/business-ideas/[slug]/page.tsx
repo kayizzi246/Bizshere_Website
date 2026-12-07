@@ -176,7 +176,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { slu
   ].filter((x): x is string => Boolean(x));
 
   const dropHead = "flex cursor-pointer list-none items-center justify-between gap-3";
-  const card = "relative flex scroll-mt-36 flex-col gap-5 rounded-xl border border-line bg-white p-4 sm:p-7";
+  const card = "relative flex scroll-mt-36 flex-col gap-5 rounded-xl border border-line bg-white p-4 sm:p-5";
   const h2 = "font-display text-lg font-extrabold text-heading";
 
   return (
@@ -191,7 +191,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { slu
             <Link href="/business-ideas" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-brand">
               <ArrowLeft aria-hidden className="h-4 w-4" />All business ideas
             </Link>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-12">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:items-start md:gap-6 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-8">
               <div className="order-2 w-full md:order-none">
                 <ProductGallery images={images} videos={videos} icon="idea" wide tall />
               </div>
@@ -226,11 +226,11 @@ export default async function IdeaPage({ params, searchParams }: { params: { slu
                 {/* One main action; the rest quiet */}
                 <div className="order-4 flex flex-col gap-2.5 md:order-none">
                   {gated ? (
-                    <Link href={path} data-onboard="" className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-accent px-6 text-center text-[15px] font-bold text-ink hover:bg-accent-dark hover:text-white">
+                    <Link href={path} data-onboard="" className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-accent px-5 text-center text-[15px] font-bold text-ink hover:bg-accent-dark hover:text-white">
                       <LockKeyhole aria-hidden className="h-4 w-4 shrink-0" />{unlockFrom ? `Unlock the full plan · ${unlockFrom}` : "Unlock the full plan"}
                     </Link>
                   ) : scenarios.some((sc) => sc.lines.length) ? (
-                    <Link href={reqPath} className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-brand px-6 text-[15px] font-bold text-white hover:bg-brand-dark hover:text-white"><ClipboardList aria-hidden className="h-4 w-4" />See the startup budget</Link>
+                    <Link href={reqPath} className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-bold text-white hover:bg-brand-dark hover:text-white"><ClipboardList aria-hidden className="h-4 w-4" />See the startup budget</Link>
                   ) : null}
                   <div className="flex flex-wrap gap-2">
                     {gated && scenarios.some((sc) => sc.lines.length) ? (
@@ -269,7 +269,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { slu
           </ol>
         </StickyBar>
 
-        <div className="container-site pad-body flex flex-col gap-5 sm:gap-6">
+        <div className="container-site pad-body flex flex-col gap-5 sm:gap-5">
           {/* The steps sit on a line down the left from md; each step's number is a circle on it (StepHead) */}
           <div className="relative flex flex-col gap-4 md:pl-[4.5rem]">
           <span aria-hidden className="absolute bottom-8 left-[23px] top-8 hidden w-0.5 bg-line-strong md:block" />

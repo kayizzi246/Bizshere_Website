@@ -55,7 +55,7 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
   const pick = (i: number) => setActive(tabs[(i + tabs.length) % tabs.length].id);
 
   return (
-    <div className="flex w-full min-w-0 flex-col items-center gap-6 sm:gap-8">
+    <div className="flex w-full min-w-0 flex-col items-center gap-5 sm:gap-6">
       <div role="tablist" aria-label="Parts of BizSphere-Ug" className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:w-full sm:flex-wrap sm:justify-center sm:px-0">
         {tabs.map((x, i) => {
           const on = x.id === t.id;
@@ -66,7 +66,7 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
               style={vars(x.id)}
               /* The picked tab wears its own colour; the rest stay the quiet stone, so one tab is
                  clearly chosen and the panel below opens in the colour the pill just showed. */
-              className={`shrink-0 whitespace-nowrap rounded-full border-2 px-5 py-2 font-display text-[14px] font-bold sm:px-6 sm:py-2.5 sm:text-[15px] transition-colors duration-200 ${on ? "border-[var(--tab-ink)] bg-[var(--tab-soft)] text-[var(--tab-ink)]" : "border-transparent bg-line text-heading hover:bg-[#D8D6CD]"}`}>
+              className={`shrink-0 whitespace-nowrap rounded-full border-2 px-5 py-2 font-display text-[14px] font-bold sm:px-5 sm:py-2.5 sm:text-[15px] transition-colors duration-200 ${on ? "border-[var(--tab-ink)] bg-[var(--tab-soft)] text-[var(--tab-ink)]" : "border-transparent bg-line text-heading hover:bg-[#D8D6CD]"}`}>
               {x.label}
             </button>
           );
@@ -75,7 +75,7 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
 
       <div key={t.id} role="tabpanel" id="help-panel" aria-labelledby={`help-tab-${t.id}`} style={vars(t.id)} className="help-fade help-panel grid w-full max-w-[1240px] overflow-hidden rounded-lg md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* The preview */}
-        <div className="help-preview relative flex min-h-[340px] items-end md:min-h-[440px] overflow-hidden px-5 pt-[112px] sm:px-8 lg:pt-10">
+        <div className="help-preview relative flex min-h-[340px] items-end md:min-h-[440px] overflow-hidden px-5 pt-[112px] sm:px-6 lg:pt-8">
           {t.stat ? (
             <div className="absolute left-4 top-4 z-10 flex flex-col gap-1 rounded-md bg-white p-3 sm:left-6 sm:top-6">
               <span className="text-[11px] font-semibold text-ink-muted">{t.stat.label}</span>
@@ -94,11 +94,11 @@ export function HelpTabs({ tabs }: { tabs: HelpTab[] }) {
 
         {/* The words */}
         {/* Bigger (client, 30 Nov 2026: "make this bigger"): wider panel, taller preview, larger words and tabs. */}
-        <div className="relative z-[2] flex flex-col justify-center gap-5 p-6 sm:p-10 lg:p-12">
+        <div className="relative z-[2] flex flex-col justify-center gap-5 p-5 sm:p-8 lg:p-9">
           <h3 className="help-title font-display font-extrabold leading-tight text-heading">{t.title}</h3>
           <p data-size="" className="text-[15px] leading-relaxed text-ink-soft sm:text-[17px]">{t.text}</p>
           {/* Like the hero buttons: solid, bold, small corners (client, 12 Nov 2026) */}
-          <Link href={t.href} className="inline-flex h-14 w-fit items-center justify-center rounded-md bg-accent px-8 font-display text-[15px] font-extrabold text-ink transition-colors hover:bg-[#FFA54A] hover:text-ink">{t.action}</Link>
+          <Link href={t.href} className="inline-flex h-14 w-fit items-center justify-center rounded-md bg-accent px-6 font-display text-[15px] font-extrabold text-ink transition-colors hover:bg-[#FFA54A] hover:text-ink">{t.action}</Link>
           <span aria-hidden className="help-rule my-2 h-px w-full" />
           {t.stat ? <p className="font-display text-[15px] font-bold text-[var(--tab-ink)]">{t.stat.value} {t.stat.label.toLowerCase()} on BizSphere-Ug</p> : null}
           <ul className="flex flex-col gap-2.5">

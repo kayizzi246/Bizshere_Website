@@ -29,7 +29,7 @@ export default async function ExpertWorkPage({ searchParams }: { searchParams: {
       </div>
       {searchParams.done ? <Flash>Work {searchParams.done}.</Flash> : null}
       {waiting.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-10 text-center text-sm text-ink-muted">Nothing waiting.</p>
+        <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-8 text-center text-sm text-ink-muted">Nothing waiting.</p>
       ) : (
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {waiting.map((w) => (

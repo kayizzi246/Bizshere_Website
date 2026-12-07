@@ -40,7 +40,7 @@ export function PhoneAuthCard({ title, googleEnabled, redirectTo, allowEmail = f
   }
 
   return (
-    <div className={plain ? "flex w-full flex-col gap-5" : "card mx-auto flex w-full max-w-md flex-col gap-5 p-8"}>
+    <div className={plain ? "flex w-full flex-col gap-5" : "card mx-auto flex w-full max-w-md flex-col gap-5 p-6"}>
       {plain ? null : <h1 className="text-xl font-extrabold">{title}</h1>}
       {email ? (
         <form onSubmit={emailSignIn} className="flex flex-col gap-4" noValidate>

@@ -17,7 +17,7 @@ export function DashHero({ kind, name, sub, photo, Fallback, viewHref, signOut, 
   stats: { label: string; value: number; Icon: LucideIcon; tone: DotTone }[];
 }) {
   return (
-    <header className="container-site flex flex-col gap-6 pt-6 sm:pt-8">
+    <header className="container-site flex flex-col gap-5 pt-6 sm:pt-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface sm:h-[72px] sm:w-[72px]">
@@ -70,7 +70,7 @@ export function DashSteps({ steps }: { steps: [string, string][] }) {
 /** One job per card: a warm rounded card with its round icon, a title and one line that says what it is for. */
 export function DashCard({ id, Icon, title, note, strong = false, children }: { id?: string; Icon: LucideIcon; title: string; note?: string; strong?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} className={`flex scroll-mt-24 flex-col gap-4 rounded-[20px] bg-panel p-5 sm:p-6 ${strong ? "ring-2 ring-brand/25" : ""}`}>
+    <section id={id} className={`flex scroll-mt-24 flex-col gap-4 rounded-[20px] bg-panel p-5 sm:p-5 ${strong ? "ring-2 ring-brand/25" : ""}`}>
       <div className="flex items-center gap-3">
         <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${strong ? "bg-brand text-white" : "bg-surface text-brand"}`}><Icon aria-hidden className="h-5 w-5" /></span>
         <span className="flex min-w-0 flex-col">

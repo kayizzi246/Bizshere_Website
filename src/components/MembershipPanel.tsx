@@ -36,7 +36,7 @@ export function MembershipPanel({ isMember, isStaff, sub, payments }: {
 
   return (
     <section id="membership" className="scroll-mt-28 overflow-hidden rounded-[20px] border border-line bg-surface">
-      <div className={`flex flex-wrap items-center justify-between gap-5 p-6 sm:p-7 ${isMember ? "bg-[linear-gradient(120deg,#0550ae,#0969da)] text-white" : ""}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-5 p-5 sm:p-5 ${isMember ? "bg-[linear-gradient(120deg,#0550ae,#0969da)] text-white" : ""}`}>
         <div className="flex min-w-0 items-center gap-4">
           <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${isMember ? "bg-white/15 text-white" : "bg-brand-tint text-brand"}`}>
             {isMember ? <Crown aria-hidden className="h-6 w-6" /> : <Sparkles aria-hidden className="h-6 w-6" />}
@@ -66,7 +66,7 @@ export function MembershipPanel({ isMember, isStaff, sub, payments }: {
       </div>
 
       {active && end && daysLeft !== null ? (
-        <div className="grid gap-5 border-t border-line p-6 sm:grid-cols-[1.4fr_1fr] sm:p-7">
+        <div className="grid gap-5 border-t border-line p-5 sm:grid-cols-[1.4fr_1fr] sm:p-5">
           <div className="flex flex-col gap-2.5">
             <span className="flex items-baseline justify-between gap-3">
               <span className="flex items-center gap-2 text-[13px] font-semibold text-heading"><CalendarClock aria-hidden className="h-4 w-4 text-brand" />{daysLeft === 0 ? "Ends today" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`}</span>
@@ -88,7 +88,7 @@ export function MembershipPanel({ isMember, isStaff, sub, payments }: {
       ) : null}
 
       {history.length ? (
-        <div className="border-t border-line p-6 sm:p-7">
+        <div className="border-t border-line p-5 sm:p-5">
           <h3 className="mb-3 text-[14px] font-bold text-heading">Payments</h3>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-[12.5px]">

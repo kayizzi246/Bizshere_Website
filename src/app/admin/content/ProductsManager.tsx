@@ -156,7 +156,7 @@ export function ProductsManager({ contentItemId, supplierName, initial }: { cont
   const box = "input min-h-[40px] w-full min-w-0 px-2.5 text-[12.5px]";
 
   return (
-    <section id="products" className="flex scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+    <section id="products" className="flex scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <h2 className="text-base font-extrabold text-heading">Products</h2>
@@ -173,10 +173,10 @@ export function ProductsManager({ contentItemId, supplierName, initial }: { cont
       ) : null}
 
       {open ? (
-        <div className="fixed inset-0 z-[90] flex items-stretch justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="presentation">
+        <div className="fixed inset-0 z-[90] flex items-stretch justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-5" role="presentation">
           <div role="dialog" aria-modal="true" aria-labelledby="products-title" className="flex h-full w-full max-w-6xl flex-col overflow-hidden bg-surface shadow-2xl sm:h-[90vh] sm:rounded-2xl">
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-5 sm:py-4">
               <div className="flex min-w-0 flex-col">
                 <h2 id="products-title" className="truncate font-display text-[17px] font-extrabold text-heading">Products: {supplierName}</h2>
                 <p className="text-[12.5px] text-ink-muted">{rows.length - removed.length} product{rows.length - removed.length === 1 ? "" : "s"}. Changes are saved when you press Save.</p>
@@ -185,7 +185,7 @@ export function ProductsManager({ contentItemId, supplierName, initial }: { cont
             </div>
 
             {/* Tools */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-line bg-page/60 px-4 py-3 sm:px-6">
+            <div className="flex flex-wrap items-center gap-2 border-b border-line bg-page/60 px-4 py-3 sm:px-5">
               <button type="button" onClick={add} className="btn-primary min-h-[42px] px-4 text-[13px]"><Plus aria-hidden className="h-4 w-4" />Add product</button>
               <button type="button" onClick={() => fileInput.current?.click()} className="btn-outline min-h-[42px] px-4 text-[13px]"><FileSpreadsheet aria-hidden className="h-4 w-4" />Import Excel or CSV</button>
               <button type="button" onClick={template} className="min-h-[42px] px-2 text-[12.5px] font-semibold text-brand hover:text-brand-dark"><Download aria-hidden className="mr-1 inline h-4 w-4" />Download template</button>
@@ -203,8 +203,8 @@ export function ProductsManager({ contentItemId, supplierName, initial }: { cont
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a product" className="min-h-[40px] w-full bg-transparent text-[13px] outline-none" />
               </label>
             </div>
-            {notice ? <p role="status" className="border-b border-line bg-brand-tint px-4 py-2.5 text-[12.5px] font-semibold text-brand-dark sm:px-6">{notice}</p> : null}
-            {message ? <p role="alert" className={`border-b border-line px-4 py-2.5 text-[12.5px] font-semibold sm:px-6 ${message.tone === "ok" ? "bg-brand-tint text-brand-dark" : "bg-bad-bg text-bad-fg"}`}>{message.text}</p> : null}
+            {notice ? <p role="status" className="border-b border-line bg-brand-tint px-4 py-2.5 text-[12.5px] font-semibold text-brand-dark sm:px-5">{notice}</p> : null}
+            {message ? <p role="alert" className={`border-b border-line px-4 py-2.5 text-[12.5px] font-semibold sm:px-5 ${message.tone === "ok" ? "bg-brand-tint text-brand-dark" : "bg-bad-bg text-bad-fg"}`}>{message.text}</p> : null}
 
             {/* The products */}
             <div className="flex-1 overflow-auto">
@@ -275,7 +275,7 @@ export function ProductsManager({ contentItemId, supplierName, initial }: { cont
                   </tbody>
                 </table>
               ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-3 p-10 text-center">
+                <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
                   <Package aria-hidden className="h-10 w-10 text-ink-muted" />
                   <p className="font-semibold text-heading">{q ? "No product matches." : "No products yet."}</p>
                   {!q ? <p className="max-w-sm text-[12.5px] text-ink-muted">Press Add product, or import a whole list from Excel or CSV. Download the template to see the columns.</p> : null}
@@ -284,11 +284,11 @@ export function ProductsManager({ contentItemId, supplierName, initial }: { cont
             </div>
 
             {/* Footer: the only way out besides Close */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
               <span className="text-[12.5px] text-ink-muted">{dirty ? "You have changes that are not saved yet." : "No changes yet."}</span>
               <span className="flex gap-2">
                 <button type="button" onClick={close} disabled={busy} className="btn-outline min-h-[46px] px-5">Close</button>
-                <button type="button" onClick={save} disabled={busy} className="btn-primary min-h-[46px] px-8 disabled:opacity-60">{busy ? <><Loader2 aria-hidden className="h-4 w-4 animate-spin" />Saving…</> : "Save"}</button>
+                <button type="button" onClick={save} disabled={busy} className="btn-primary min-h-[46px] px-6 disabled:opacity-60">{busy ? <><Loader2 aria-hidden className="h-4 w-4 animate-spin" />Saving…</> : "Save"}</button>
               </span>
             </div>
           </div>

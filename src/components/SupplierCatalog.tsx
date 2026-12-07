@@ -18,7 +18,7 @@ export function SupplierCatalog({ items, gated, back, title = "Products", wide =
         <span className="text-[12.5px] text-ink-muted">{items.length} {items.length === 1 ? "product" : "products"}</span>
       </div>
       {items.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line-strong bg-white px-5 py-8 text-center text-sm text-ink-muted">This supplier hasn&apos;t added products yet.</p>
+        <p className="rounded-2xl border border-dashed border-line-strong bg-white px-5 py-6 text-center text-sm text-ink-muted">This supplier hasn&apos;t added products yet.</p>
       ) : (
         <ul className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 ${wide ? "lg:grid-cols-4 xl:grid-cols-5" : "xl:grid-cols-4"}`}>
           {items.map((p) => (

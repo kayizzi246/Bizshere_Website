@@ -115,7 +115,7 @@ export function ServiceSearch({ path, label, q, filters, values, count, adv, adv
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 lg:justify-end">
               <Link href={path} className="text-[12.5px] font-semibold">Reset</Link>
-              <button className="btn-primary min-h-[40px] px-6">Apply</button>
+              <button className="btn-primary min-h-[40px] px-5">Apply</button>
             </div>
           </div>
         </div>

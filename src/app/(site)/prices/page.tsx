@@ -200,7 +200,7 @@ export default async function PricesPage({ searchParams }: { searchParams: { q?:
             <GlassSelect dark name="sort" label="Sort by" defaultValue={sort} className={select} icon={<ArrowUpDown className="h-4 w-4 text-accent" />} panelClassName="right-0 left-auto"
               options={SORTS.map(([k, l]) => ({ value: k, label: l }))} />
           </div>
-          <button className="col-span-2 h-11 rounded-xl bg-accent px-6 text-[14px] font-bold text-ink hover:bg-white lg:ml-1">Search</button>
+          <button className="col-span-2 h-11 rounded-xl bg-accent px-5 text-[14px] font-bold text-ink hover:bg-white lg:ml-1">Search</button>
         </form>
         {q || marketLabel || categoryLabel ? (
           <p className="-mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-white/60">
@@ -243,7 +243,7 @@ export default async function PricesPage({ searchParams }: { searchParams: { q?:
           {boardRows.length ? (
             <PriceBoard rows={boardRows} details={details} watched={[...watching]} />
           ) : (
-            <p className="px-3 py-10 text-center text-sm text-white/60">{q || category ? "No products match this search." : market ? "No prices from this market yet." : "No prices yet."}</p>
+            <p className="px-3 py-8 text-center text-sm text-white/60">{q || category ? "No products match this search." : market ? "No prices from this market yet." : "No prices yet."}</p>
           )}
         </section>
         <p className="text-[11px] text-white/40">{market ? "Latest price at this market." : "Average of the latest price in each market."} Price is wholesale where there is one, otherwise retail, then farm-gate; the change is since the previous price.{viewer.isMember ? " Tap a bell to be texted when a price moves or a new supplier lists the product." : " Members see every market."}</p>

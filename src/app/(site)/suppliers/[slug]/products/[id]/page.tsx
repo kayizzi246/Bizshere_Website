@@ -88,7 +88,7 @@ export default async function SupplierProductPage({ params }: { params: { slug: 
             <span className="truncate text-ink-soft">{name}</span>
           </nav>
 
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,440px)_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[minmax(0,580px)_minmax(0,520px)] lg:gap-12">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,440px)_minmax(0,1fr)] md:items-start md:gap-6 lg:grid-cols-[minmax(0,580px)_minmax(0,520px)] lg:gap-8">
             {/* The photos */}
             <div className="mx-auto w-full min-w-0 max-w-[460px] md:max-w-none">
               <ProductGallery shop images={photos.map((src, n) => ({ src, alt: n ? `${name}, photo ${n + 1}` : name }))} icon="supplier" />
@@ -161,7 +161,7 @@ export default async function SupplierProductPage({ params }: { params: { slug: 
       {!gated ? <StickyContact phone={s.phone} whatsapp={s.whatsapp || (s.phone ? (phoneNumbers(s.phone)[0] ?? s.phone) : null)} message={ask} /> : null}
 
       <div className="bg-page">
-        <div className="container-site pb-24 pt-7 sm:pb-10 sm:pt-9 lg:pb-12 lg:pt-10">
+        <div className="container-site pb-24 pt-7 sm:pb-8 sm:pt-7 lg:pb-9 lg:pt-8">
           {more.length ? (
             <SupplierCatalog items={more} gated={gated} back={back} title={`More from ${supplierName}`} />
           ) : (

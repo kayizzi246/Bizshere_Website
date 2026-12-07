@@ -22,7 +22,7 @@ export default async function NewsPage({ params }: { params: { slug: string } })
   const media = await loadChildSections("NEWS", { record: n!.id, item: item.id, org: null });
 
   return (
-    <div className="container-site flex flex-col gap-8 pad-body">
+    <div className="container-site flex flex-col gap-6 pad-body">
       <Crumbs trail={[["/news", "Business News"]]} title={item.title} />
       <article className="flex flex-col gap-3">
         <span className="eyebrow">{n.articleType.toLowerCase()} · {item.primaryCategory?.name ?? "Business"}</span>
@@ -40,7 +40,7 @@ export default async function NewsPage({ params }: { params: { slug: string } })
       <TwoColumn
         main={<>
           {n.whatChanged || n.whoAffected || n.nextAction ? (
-            <section className="card flex flex-col gap-1 border-brand bg-brand-tint p-6">
+            <section className="card flex flex-col gap-1 border-brand bg-brand-tint p-5">
               <h2 className="text-lg font-extrabold text-heading">What this means for your business</h2>
               <Rows rows={[
                 ["What changed", n.whatChanged],
@@ -56,7 +56,7 @@ export default async function NewsPage({ params }: { params: { slug: string } })
           {n.updateNotes ? <Card title="Updates"><Prose text={n.updateNotes} /></Card> : null}
         </>}
         aside={<>
-          <Card title="Sources" className="p-6 text-sm">
+          <Card title="Sources" className="p-5 text-sm">
             {n.originalUrl ? <a href={n.originalUrl} target="_blank" rel="noreferrer">Original article ↗</a> : null}
             {n.sourceLinks.map((s) => <a key={s} href={s} target="_blank" rel="noreferrer" className="break-all">{s}</a>)}
             {n.imageCredit ? <span className="text-ink-muted">Image: {n.imageCredit}</span> : null}

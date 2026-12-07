@@ -63,7 +63,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pay
         <Stat label="Failed this month" value={String(failed)} sub="To follow up" icon="flag" href="?status=FAILED" warn={failed > 0} />
       </section>
 
-      <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+      <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <form className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-[10px] border border-line bg-page px-4 focus-within:border-brand">
             <Icon name="search" className="h-4 w-4 shrink-0 text-ink-muted" />
@@ -88,7 +88,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pay
         </ScrollStrip>
 
         {rows.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-line-strong px-6 py-10 text-center">
+          <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-line-strong px-5 py-8 text-center">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-tint text-brand"><Icon name="wallet" className="h-5 w-5" /></span>
             <p className="text-sm font-semibold text-heading">{filtered ? "No payments match these filters." : "No payments yet."}</p>
             <p className="text-[12.5px] text-ink-muted">{filtered ? <Link href="/admin/payments">Clear filters</Link> : "Payments appear here as soon as members pay on the site."}</p>
@@ -155,6 +155,6 @@ function Stat({ label, value, sub, icon, href, warn = false }: { label: string; 
       <span className={`text-xs ${warn ? "font-semibold text-warn-fg" : "text-ink-muted"}`}>{sub}</span>
     </>
   );
-  const cls = "flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-6";
+  const cls = "flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5";
   return href ? <Link href={href} className={`${cls} text-ink transition-colors hover:border-brand hover:text-ink`}>{body}</Link> : <div className={cls}>{body}</div>;
 }

@@ -33,7 +33,7 @@ export default async function AdminUpdatesPage({ searchParams }: { searchParams:
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
       {notice ? <Flash>{notice}</Flash> : null}
 
-      <section className="card flex flex-col gap-3 overflow-hidden p-6">
+      <section className="card flex flex-col gap-3 overflow-hidden p-5">
         <h2 className="text-lg font-extrabold">Preview</h2>
         {live.length ? (
           <div className="-mx-6 -my-3 bg-page"><UpdatesMarquee updates={live} /></div>
@@ -42,7 +42,7 @@ export default async function AdminUpdatesPage({ searchParams }: { searchParams:
         )}
       </section>
 
-      <form action={createUpdate} className="card flex flex-col gap-4 p-6">
+      <form action={createUpdate} className="card flex flex-col gap-4 p-5">
         <h2 className="text-lg font-extrabold">Add an update</h2>
         <label className="label">Message<input name="message" required maxLength={200} placeholder="e.g. New equipment loan round opens 1 November" className="input" /></label>
         <div className="flex flex-wrap gap-3.5">

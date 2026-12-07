@@ -97,14 +97,14 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
           { label: "Services you offer", value: expert.services.length, Icon: Briefcase, tone: "blue" },
         ]} />
 
-      <div className="container-site flex flex-col gap-6 pad-body sm:gap-7">
+      <div className="container-site flex flex-col gap-5 pad-body sm:gap-5">
         <DashNotice ok={searchParams.saved ? NOTICE[searchParams.saved] : undefined} bad={searchParams.error ? ERROR[searchParams.error] : undefined} />
         {expert.contentItem.publicationStatus !== "PUBLISHED" ? <p role="status" className="rounded-[20px] bg-accent-tint px-5 py-4 text-[14px] font-semibold text-accent-dark">Your page is not on the website yet: our team is checking your details. You can add your services and jobs now, and use &quot;See my page&quot; to see how it will look.</p> : null}
         <DashSteps steps={[["Say what you offer", "List your services and what each costs."], ["Show a job you did", "A photo and a few words. We check it first."], ["Clients find you", "They read your page and call or WhatsApp you."]]} />
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-5">
           {/* ── The main jobs: services and work done ── */}
-          <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+          <div className="flex min-w-0 flex-col gap-5 lg:gap-5">
             <DashCard Icon={Briefcase} strong title={`My services (${expert.services.length})`} note="What you do for clients. These show on your page straight away.">
               {expert.services.length ? (
                 <ul className="flex flex-col gap-2">
@@ -125,7 +125,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
                   <UploadButton target="imageUrl" kind="image" />
                   <input name="imageUrl" placeholder="Filled in after you upload" aria-label="Picture address" className={`${input} text-[12.5px] text-ink-muted`} />
                 </div>
-                <button className="btn-primary min-h-[48px] px-6 text-[14px] sm:col-span-2 sm:w-fit"><Plus aria-hidden className="h-4 w-4" />Add this service</button>
+                <button className="btn-primary min-h-[48px] px-5 text-[14px] sm:col-span-2 sm:w-fit"><Plus aria-hidden className="h-4 w-4" />Add this service</button>
               </form>
             </DashCard>
 
@@ -134,7 +134,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
             </DashCard>
 
             <DashCard Icon={FileText} title={`Jobs done (${expert.projects.length})`} note={expert.projects.length ? "Tap Change to edit one. A changed job is checked again." : undefined}>
-              {expert.projects.length === 0 ? <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-6 text-center text-[13px] text-ink-muted">No jobs yet. Add your first one above.</p> : (
+              {expert.projects.length === 0 ? <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-5 text-center text-[13px] text-ink-muted">No jobs yet. Add your first one above.</p> : (
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {expert.projects.map((w) => {
                     const st = statusOf(w.status);
@@ -170,7 +170,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
           </div>
 
           {/* ── About me: rarely changed, so it sits to the side ── */}
-          <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+          <div className="flex min-w-0 flex-col gap-5 lg:gap-5">
             <DashCard Icon={UserRound} title="My details" note="Shown at the top of your page. Phone and email are for members only.">
               <form action={saveExpertProfile} className="grid gap-3">
                 <div className="flex flex-col gap-2">
@@ -257,7 +257,7 @@ function WorkForm({ work, input, label }: {
         </div>
       </details>
       <div className="flex flex-col gap-1.5">
-        <button className="btn-primary min-h-[52px] w-full px-6 text-[15px] sm:w-fit">{work ? "Save changes" : "Add this job"}</button>
+        <button className="btn-primary min-h-[52px] w-full px-5 text-[15px] sm:w-fit">{work ? "Save changes" : "Add this job"}</button>
         <span className="text-[12px] text-ink-muted">Our team checks it, then it shows on your page.</span>
       </div>
     </form>

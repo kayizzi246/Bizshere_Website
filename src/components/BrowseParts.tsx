@@ -88,7 +88,7 @@ export function BrowseHero<T extends string>({ title, intro, tabs, active, q, on
             <GlassSelect label="Sort by" value={sort} onChange={(v) => onSort(v as T)} className={select} icon={<ArrowUpDown className="h-4 w-4 text-brand" />} options={[...sorts]} />
           </div>
           </>}
-          <button className="btn-primary col-span-2 h-11 shrink-0 rounded-xl px-6 text-[14px] font-semibold sm:ml-1">Search</button>
+          <button className="btn-primary col-span-2 h-11 shrink-0 rounded-xl px-5 text-[14px] font-semibold sm:ml-1">Search</button>
         </form>
         {popular.length && !compact ? (
           // Phones: one row to swipe sideways (long names stacked one per line and pushed the results down,

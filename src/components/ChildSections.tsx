@@ -60,7 +60,7 @@ function Card({ table, row, gated, back, compact = false }: { table: ChildTable;
   const currency = typeof row.currency === "string" ? row.currency : "UGX";
 
   return (
-    <div className={`flex flex-col rounded-2xl border border-line bg-white ${compact ? "gap-2 border-0 bg-page p-3" : "gap-3 p-6"}`}>
+    <div className={`flex flex-col rounded-2xl border border-line bg-white ${compact ? "gap-2 border-0 bg-page p-3" : "gap-3 p-5"}`}>
       {title ? (
         link?.href ? <Link href={link.href} className="font-display text-[14px] font-bold leading-tight text-heading hover:text-brand">{title}</Link>
           : <span className={`font-display text-[14px] font-bold leading-tight ${table.key === "reviews" ? "text-accent" : "text-heading"}`}>{title}</span>

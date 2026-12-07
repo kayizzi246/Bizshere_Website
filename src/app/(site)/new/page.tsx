@@ -34,14 +34,14 @@ export default async function WhatsNewPage() {
   return (
     <>
       <ListingHeader title="What's new" intro={`Everything added to BizSphere-Ug in the last ${DAYS} days, newest first.`} />
-      <div className="container-site flex flex-col gap-6 pad-body">
+      <div className="container-site flex flex-col gap-5 pad-body">
         {groups.length === 0 ? (
-          <div className="card flex flex-col items-center gap-2 p-10 text-center">
+          <div className="card flex flex-col items-center gap-2 p-8 text-center">
             <p className="font-bold text-heading">Nothing new in the last {DAYS} days.</p>
             <Link href="/" className="font-semibold">Back to the homepage</Link>
           </div>
         ) : groups.map((g) => (
-          <section key={g.type} className="card flex flex-col gap-1 p-5 sm:p-6">
+          <section key={g.type} className="card flex flex-col gap-1 p-5 sm:p-5">
             <h2 className="font-display text-[18px] font-extrabold text-heading">{HEADING[g.type]} <span className="font-normal text-ink-muted">({g.rows.length})</span></h2>
             <ul className="flex flex-col divide-y divide-line">
               {g.rows.map((r) => (

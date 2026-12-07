@@ -30,7 +30,7 @@ export default async function AdminVideoPage({ searchParams }: { searchParams: {
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
       {searchParams.saved ? <Flash>Saved. The homepage is updated.</Flash> : null}
 
-      <form action={saveVideoSettings} className="card flex flex-col gap-4 p-6">
+      <form action={saveVideoSettings} className="card flex flex-col gap-4 p-5">
         <h2 className="text-lg font-extrabold">YouTube</h2>
         <label className="label">
           YouTube channel
@@ -45,7 +45,7 @@ export default async function AdminVideoPage({ searchParams }: { searchParams: {
         <div className="flex justify-end"><button className="btn-primary">Save</button></div>
       </form>
 
-      <section className="card flex flex-col gap-3 p-6">
+      <section className="card flex flex-col gap-3 p-5">
         <h2 className="text-lg font-extrabold">Showing now</h2>
         <p className="text-sm text-ink-soft">{showing}</p>
         {yt.video ? (

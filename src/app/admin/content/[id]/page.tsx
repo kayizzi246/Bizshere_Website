@@ -30,7 +30,7 @@ export default async function EditContentPage({ params, searchParams }: { params
 
   const record = (
     <>
-      <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-6">
+      <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
         <h2 className="text-lg font-extrabold">Verification checks</h2>
         <p className="text-sm text-ink-muted">Each check is recorded separately with its scope, date and evidence. Pages show only passed checks.</p>
         {checks.map((c) => (
@@ -53,7 +53,7 @@ export default async function EditContentPage({ params, searchParams }: { params
         </form>
       </section>
 
-      <section className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-6">
+      <section className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-5">
         <h2 className="text-lg font-extrabold">Revision history</h2>
         {item.revisions.length === 0 ? <p className="text-sm text-ink-muted">No revisions yet.</p> : item.revisions.map((r) => (
           <div key={r.id} className="flex justify-between gap-2 border-t border-line pt-2 text-sm">
@@ -90,11 +90,11 @@ export default async function EditContentPage({ params, searchParams }: { params
 
       {item.contentType === "SUPPLIER" ? (
         <details open={Boolean(searchParams.in && searchParams.in !== "listings")} className="group/more rounded-2xl border border-line bg-surface [&>summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:px-6 sm:py-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:px-5 sm:py-5">
             <span className="flex flex-col gap-0.5"><span className="text-base font-extrabold text-heading">More options</span><span className="text-[12.5px] text-ink-muted">Catalogue download, branches, extra contacts, checks and history. You can usually leave these alone.</span></span>
             <span aria-hidden className="text-lg text-ink-muted transition group-open/more:rotate-90">›</span>
           </summary>
-          <div className="flex flex-col gap-5 border-t border-line p-4 sm:p-6">
+          <div className="flex flex-col gap-5 border-t border-line p-4 sm:p-5">
             <ChildTableEditor contentItemId={item.id} type={item.contentType} except={["listings"]} notice={searchParams} />
             <ChildEditors contentItemId={item.id} />
             {record}
@@ -108,7 +108,7 @@ export default async function EditContentPage({ params, searchParams }: { params
         </>
       )}
       {user.superAdmin ? (
-        <section id="delete" className="flex flex-col gap-4 rounded-2xl border border-bad-fg/25 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <section id="delete" className="flex flex-col gap-4 rounded-2xl border border-bad-fg/25 bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="flex flex-col gap-1">
             <h2 className="text-base font-extrabold text-bad-fg">Delete permanently</h2>
             <p className="max-w-xl text-[12.5px] text-ink-muted">Removes this page and everything attached to it from the database: its details, offers, rounds, fees, budgets, versions, media, sources, checks, revisions and saved copies. This cannot be undone. To hide it but keep it, set the status to Archived instead.</p>

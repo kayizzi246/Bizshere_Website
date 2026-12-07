@@ -42,7 +42,7 @@ export default async function AccountPage() {
   const initials = (user.name ?? "M").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
     <div className="bg-canvas">
-    <div className="container-site pad-body flex flex-col gap-6 lg:gap-7">
+    <div className="container-site pad-body flex flex-col gap-5 lg:gap-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand font-display text-[20px] font-semibold text-white">{initials}</span>
@@ -72,7 +72,7 @@ export default async function AccountPage() {
         </Link>
       ) : null}
 
-      <section id="alerts" className="flex scroll-mt-28 flex-col gap-3 rounded-[20px] bg-panel p-6">
+      <section id="alerts" className="flex scroll-mt-28 flex-col gap-3 rounded-[20px] bg-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="dash-h2 font-display text-heading">Alerts {unread ? <span className="badge-warn ml-1">{unread} new</span> : null}</h2>
           {unread ? <form action={markAlertsRead}><button className="btn-outline min-h-[44px] px-3">Mark all read</button></form> : null}
@@ -88,7 +88,7 @@ export default async function AccountPage() {
       {/* Invites (src/lib/referrals.ts): the free days land only after the invited person pays, so
           this is the one place on the site that may promise them. */}
       {invite.code && invite.days ? (
-        <section id="invite" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-col gap-3 p-6">
+        <section id="invite" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-col gap-3 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
               <h2 className="dash-h2 font-display text-heading">Invite a friend, both get {invite.days} free days</h2>
@@ -122,7 +122,7 @@ export default async function AccountPage() {
 
       {/* Prices this member watches (src/lib/watches.ts): the bell on /prices */}
       {viewer.isMember ? (
-        <section id="watching" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-col gap-3 p-6">
+        <section id="watching" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-col gap-3 p-5">
           <h2 className="dash-h2 font-display text-heading">Prices you watch ({watches.length})</h2>
           {watches.length === 0 ? (
             <p className="text-sm text-ink-muted">Tap the bell beside any product on <Link href="/prices" className="font-bold">Markets and Prices</Link> and we text you when its price moves or a new supplier starts selling it.</p>
@@ -151,7 +151,7 @@ export default async function AccountPage() {
       ) : null}
 
       {/* The weekly "what's new" text (src/lib/jobs.ts weeklyDigest): only for those who turn it on */}
-      <section id="weekly" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-wrap items-center justify-between gap-4 p-6">
+      <section id="weekly" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
           <h2 className="dash-h2 font-display text-heading">Weekly SMS: what&apos;s new</h2>
           <p className="text-sm text-ink-muted">
@@ -168,8 +168,8 @@ export default async function AccountPage() {
         ) : null}
       </section>
 
-      <div className="flex flex-wrap items-start gap-6">
-        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[2_1_520px] flex-col gap-3 p-6">
+      <div className="flex flex-wrap items-start gap-5">
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[2_1_520px] flex-col gap-3 p-5">
           <h2 id="wishlist" className="dash-h2 scroll-mt-28 font-display text-heading">Wishlist ({saved.length})</h2>
           {saved.length === 0 ? <p className="text-sm text-ink-muted">Tap the ♡ on any business, machine, supplier or other listing to keep it here.</p> : saved.map((s) => (
             <div key={s.contentItemId} className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
@@ -191,7 +191,7 @@ export default async function AccountPage() {
           ))}
         </section>
 
-        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_340px] flex-col gap-3 p-6">
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_340px] flex-col gap-3 p-5">
           <h2 className="dash-h2 font-display text-heading">Collections</h2>
           <p className="text-sm text-ink-muted">Group what you need for one plan, e.g. &ldquo;Bakery in Mukono&rdquo;.</p>
           <form action={createCollection} className="flex gap-2">
@@ -215,8 +215,8 @@ export default async function AccountPage() {
         </section>
       </div>
 
-      <div className="flex flex-wrap items-start gap-6">
-        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-6">
+      <div className="flex flex-wrap items-start gap-5">
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-5">
           <h2 id="searches" className="dash-h2 scroll-mt-28 font-display text-heading">Saved searches</h2>
           <p className="text-sm text-ink-muted">With alerts on, we tell you here{user.phone ? ", and by SMS," : ""} when something new matches (at most one text a day).</p>
           {searches.length === 0 ? <p className="text-sm text-ink-muted">Run a search and choose &ldquo;Save this search&rdquo;.</p> : searches.map((s) => (
@@ -230,7 +230,7 @@ export default async function AccountPage() {
             </div>
           ))}
         </section>
-        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-6">
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-5">
           <h2 className="dash-h2 font-display text-heading">Saved calculations</h2>
           {calculations.length === 0 ? <p className="text-sm text-ink-muted">Results you save from calculators appear here, tied to the rule version used.</p> : calculations.map((c) => (
             <div key={c.id} className="flex justify-between gap-3 border-t border-line pt-3 text-sm">

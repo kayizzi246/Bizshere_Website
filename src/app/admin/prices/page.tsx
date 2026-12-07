@@ -62,7 +62,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
       <PriceForm o={editing} fresh={searchParams.added ?? ""} opts={opts} supplierOf={editing ? productSupplier.get(editing.productId) ?? "" : ""} />
 
       <div className="flex flex-wrap gap-5">
-        <form action={addMarket} className="card flex flex-[1_1_380px] flex-col gap-3 p-6">
+        <form action={addMarket} className="card flex flex-[1_1_380px] flex-col gap-3 p-5">
           <h2 className="text-lg font-extrabold">Add a market</h2>
           <input name="name" required placeholder="Market name" aria-label="Market name" className="input" />
           <input name="marketType" placeholder="Type (wholesale, retail, livestock…)" aria-label="Market type" className="input" />
@@ -70,7 +70,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
           <input name="town" placeholder="Town" aria-label="Town" className="input" />
           <button className="btn-outline self-end">Add market</button>
         </form>
-        <form action={addProduct} className="card flex flex-[1_1_380px] flex-col gap-3 p-6">
+        <form action={addProduct} className="card flex flex-[1_1_380px] flex-col gap-3 p-5">
           <h2 className="text-lg font-extrabold">Add a product</h2>
           <input name="name" required placeholder="Product name" aria-label="Product name" className="input" />
           <SearchSelect name="categoryId" label="Product category" placeholder="Product category (Grocery, Produce, Textiles…)" options={opts.categories} clearable emptyText="No such category. Add it under Product categories below." />
@@ -83,7 +83,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
       </div>
 
       {/* Product categories: add one, or delete one nothing uses */}
-      <section id="categories" className="card flex scroll-mt-20 flex-col gap-3 p-6">
+      <section id="categories" className="card flex scroll-mt-20 flex-col gap-3 p-5">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-extrabold">Product categories</h2>
           <p className="text-sm text-ink-muted">Visitors can filter the prices page by these. It is the same list suppliers use, so a category added here also shows for suppliers. To rename one, use <Link href="/admin/categories?kind=PRODUCT_CATEGORY" className="font-semibold text-brand">Categories</Link>.</p>
@@ -113,7 +113,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
       </section>
 
       {/* Markets: edit or delete */}
-      <section id="markets" className="card flex scroll-mt-20 flex-col gap-3 p-6">
+      <section id="markets" className="card flex scroll-mt-20 flex-col gap-3 p-5">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-extrabold">Markets</h2>
           <p className="text-sm text-ink-muted">Deleting a market also deletes every price recorded at it.</p>
@@ -159,7 +159,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
       </section>
 
       {/* Products: edit or delete */}
-      <section id="products" className="card flex scroll-mt-20 flex-col gap-3 p-6">
+      <section id="products" className="card flex scroll-mt-20 flex-col gap-3 p-5">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-extrabold">Products</h2>
           <p className="text-sm text-ink-muted">Deleting a product also deletes its prices and the price alerts members set on it. Supplier listings and recipes that used it stay, without the link.</p>
@@ -207,7 +207,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
         </ul>
       </section>
 
-      <section className="card flex flex-col gap-3 p-6">
+      <section className="card flex flex-col gap-3 p-5">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-extrabold">Suppliers on the prices page</h2>
           <p className="text-sm text-ink-muted">Every product has a Supplier link, for members only. Choose a supplier and it opens that supplier; with none chosen it searches the suppliers for the product.</p>
@@ -275,7 +275,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
 function PriceForm({ o, fresh, opts, supplierOf }: { o: PriceObservation | null; fresh: string; opts: Options; supplierOf: string }) {
   const amount = o ? String(o.priceMax ?? o.priceMin ?? "") : "";
   return (
-    <form key={o?.id ?? `new-${fresh}`} action={o ? updateObservation : addObservation} className={`card flex flex-col gap-4 p-6 ${o ? "ring-2 ring-brand" : ""}`}>
+    <form key={o?.id ?? `new-${fresh}`} action={o ? updateObservation : addObservation} className={`card flex flex-col gap-4 p-5 ${o ? "ring-2 ring-brand" : ""}`}>
       {o ? <input type="hidden" name="id" value={o.id} /> : null}
       <h2 className="text-lg font-extrabold">{o ? "Edit price" : "Add a market price"}</h2>
       <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">

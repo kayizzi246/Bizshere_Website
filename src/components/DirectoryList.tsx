@@ -100,7 +100,7 @@ export function ListingHeader({ title, intro, tabs, active, overlap = false }: {
 }) {
   return (
     <header className="under-header hero-glow bg-navy text-white">
-      <div className={`container-site flex flex-col gap-6 pt-9 sm:pt-10 ${overlap ? "pb-14 sm:pb-16" : "pb-9 sm:pb-10"}`}>
+      <div className={`container-site flex flex-col gap-5 pt-7 sm:pt-8 ${overlap ? "pb-10 sm:pb-12" : "pb-7 sm:pb-8"}`}>
         {tabs ? (
           <nav aria-label="Sections" className="-mx-1 overflow-x-auto px-1 [scrollbar-width:none]">
             <div className="inline-flex gap-0.5 rounded-full bg-white/[0.06] raised p-1">

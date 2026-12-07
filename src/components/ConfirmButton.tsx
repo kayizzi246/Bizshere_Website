@@ -43,7 +43,7 @@ export function ConfirmButton({ action, title = "Delete permanently?", message, 
           className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-ink-muted hover:bg-page hover:text-ink">
           <X aria-hidden className="h-4 w-4" />
         </button>
-        <div className="flex flex-col gap-4 p-6">
+        <div className="flex flex-col gap-4 p-5">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-bad-bg text-bad-fg"><AlertTriangle aria-hidden className="h-6 w-6" /></span>
           <div className="flex flex-col gap-1.5">
             <h2 id="confirm-title" className="font-display text-lg font-extrabold tracking-tight text-heading">{title}</h2>
@@ -55,7 +55,7 @@ export function ConfirmButton({ action, title = "Delete permanently?", message, 
             <li className="font-semibold text-bad-fg">• This cannot be undone</li>
           </ul>}
         </div>
-        <div className="flex flex-col-reverse gap-2 border-t border-line bg-page/60 px-6 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-line bg-page/60 px-5 py-4 sm:flex-row sm:justify-end">
           <button ref={cancel} type="button" onClick={() => setOpen(false)} disabled={pending}
             className="inline-flex h-11 items-center justify-center rounded-[10px] border border-line bg-surface px-5 text-sm font-semibold text-ink hover:border-brand hover:text-brand">
             Cancel

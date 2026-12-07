@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
         initial={{ q: first(searchParams.q), category: first(searchParams.category), sort: first(searchParams.sort), page: Math.max(1, Number.parseInt(first(searchParams.page), 10) || 1) }}
       />
       <div className="bg-page">
-        <div className="container-site flex flex-col gap-8 pb-10 sm:pb-10">
+        <div className="container-site flex flex-col gap-6 pb-8 sm:pb-8">
           {/* When nothing fits */}
           <section className="mx-auto flex max-w-2xl flex-col items-center gap-3 py-6 text-center">
             <h2 className="text-block-title text-heading">Can&apos;t find what you&apos;re looking for?</h2>

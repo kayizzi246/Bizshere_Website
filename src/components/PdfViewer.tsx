@@ -103,7 +103,7 @@ function PdfPages({ file, zoom, fallback }: { file: string; zoom: number; fallba
   if (failed) return <>{fallback}</>;
   if (!info) {
     return (
-      <div role="status" className="flex flex-col items-center gap-3 px-6 py-14 text-center text-sm text-white/80">
+      <div role="status" className="flex flex-col items-center gap-3 px-5 py-10 text-center text-sm text-white/80">
         <span aria-hidden className="h-8 w-8 animate-spin rounded-full border-[3px] border-white/25 border-t-white" />
         Opening the document…
       </div>
@@ -135,7 +135,7 @@ function PdfOverlay({ file, download, title, onClose }: { file: string; download
 
   const bar = "inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg text-[12.5px] font-semibold";
   const failed = (
-    <div className="mx-auto flex max-w-sm flex-col items-center gap-4 px-6 py-12 text-center">
+    <div className="mx-auto flex max-w-sm flex-col items-center gap-4 px-5 py-9 text-center">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white"><FileText aria-hidden className="h-5 w-5" /></span>
       <p className="text-sm text-white/85">This document can&apos;t be shown here on this device. Open it in a new tab, or download it.</p>
       <span className="flex flex-wrap justify-center gap-2">
@@ -207,7 +207,7 @@ export function PdfReader({ file, download, title, what = "document" }: { file: 
   if (native === null) return <div aria-hidden className="h-[70vh] max-h-[760px] min-h-[420px] w-full rounded-xl border border-line bg-page" />;
   const bar = "inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 text-[12.5px] font-semibold";
   const failed = (
-    <div className="mx-auto flex max-w-sm flex-col items-center gap-4 px-6 py-12 text-center">
+    <div className="mx-auto flex max-w-sm flex-col items-center gap-4 px-5 py-9 text-center">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white"><FileText aria-hidden className="h-5 w-5" /></span>
       <p className="text-sm text-white/85">This {what} can&apos;t be shown on this device. Open it in a new tab, or download it.</p>
       <span className="flex flex-wrap justify-center gap-2">

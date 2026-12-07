@@ -21,7 +21,7 @@ export function GuideViewer({ file, title, locked, back }: { file: string; title
         ) : null}
       </div>
       {locked ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line-strong bg-page px-5 py-10 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line-strong bg-page px-5 py-8 text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-tint text-brand"><LockKeyhole aria-hidden className="h-5 w-5" /></span>
           <p className="max-w-sm text-sm text-ink-soft">Members can read this guide here and download it.</p>
           <Link href={back} data-onboard="" className="btn-primary min-h-[44px] px-5 text-sm">Unlock the guide</Link>

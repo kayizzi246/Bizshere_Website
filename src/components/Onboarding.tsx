@@ -207,7 +207,7 @@ function OnboardingModal({ step, setStep, next, renew, initialPeriod, picked, of
 
   return (
     // No onClick on the backdrop: tapping outside never closes the pop-up (a payment may be under way)
-    <div role="dialog" aria-modal="true" aria-labelledby="onboard-title" className="onboard-backdrop fixed inset-0 z-[70] flex items-end justify-center overflow-y-auto bg-ink/60 backdrop-blur-sm sm:items-center sm:px-4 sm:py-8">
+    <div role="dialog" aria-modal="true" aria-labelledby="onboard-title" className="onboard-backdrop fixed inset-0 z-[70] flex items-end justify-center overflow-y-auto bg-ink/60 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
       {/* A sheet from the bottom on phones; a large two-panel card on larger screens: why it's worth it on the left, the form on the right.
           While paying, the Pesapal page takes the whole card. */}
       <div className={`onboard-pop relative grid max-h-[calc(100dvh-0.5rem)] w-full overflow-y-auto overscroll-contain rounded-t-3xl bg-white md:max-h-none md:overflow-hidden md:rounded-3xl ${checkout ? "max-w-[680px]" : "max-w-[1080px] md:min-h-[600px] md:grid-cols-[1fr_1.1fr]"}`}>
@@ -219,9 +219,9 @@ function OnboardingModal({ step, setStep, next, renew, initialPeriod, picked, of
 
         {checkout ? null : <WhyPanel renew={renew} />}
 
-        <div className={`flex flex-col justify-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-9 sm:pb-8 sm:pt-7 ${checkout ? "sm:px-6 md:py-6" : "md:px-12 md:py-10"}`}>
+        <div className={`flex flex-col justify-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-7 sm:pb-6 sm:pt-7 ${checkout ? "sm:px-5 md:py-6" : "md:px-8 md:py-8"}`}>
           {step === "account" ? (
-            <div className="onboard-stagger flex flex-col gap-6">
+            <div className="onboard-stagger flex flex-col gap-5">
               <StepBar n={1} />
               <div className="flex flex-col gap-2.5">
                 <h2 id="onboard-title" className="font-display text-[17px] font-bold leading-[1.15] tracking-[-0.02em] text-heading sm:text-[18px] md:text-[18px]">Enter your phone number</h2>
@@ -235,8 +235,8 @@ function OnboardingModal({ step, setStep, next, renew, initialPeriod, picked, of
         </div>
 
         {confirmLeave ? (
-          <div className="absolute inset-0 z-30 flex items-center justify-center bg-white/90 p-6 backdrop-blur-sm">
-            <div role="alertdialog" aria-labelledby="leave-title" className="flex max-w-sm flex-col gap-3 rounded-2xl border border-line bg-white p-6 text-center shadow-[0_12px_32px_rgba(7,26,51,0.14)]">
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-white/90 p-5 backdrop-blur-sm">
+            <div role="alertdialog" aria-labelledby="leave-title" className="flex max-w-sm flex-col gap-3 rounded-2xl border border-line bg-white p-5 text-center shadow-[0_12px_32px_rgba(7,26,51,0.14)]">
               <p id="leave-title" className="font-display text-[17px] font-bold text-heading">Stop this payment?</p>
               <p className="text-[12.5px] text-ink-muted">If you&apos;ve already approved it on your phone, wait a moment: we&apos;ll open your access as soon as it arrives.</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -263,7 +263,7 @@ const WHY = [
  *  after another, quickly (client, 26 Nov 2026: "premium and fast, advanced"). */
 function WhyPanel({ renew }: { renew: boolean }) {
   return (
-    <div className="onboard-why relative flex flex-col overflow-hidden px-5 pb-4 pt-5 pr-16 text-white sm:px-9 sm:pb-6 sm:pt-8 md:justify-between md:gap-8 md:p-12">
+    <div className="onboard-why relative flex flex-col overflow-hidden px-5 pb-4 pt-5 pr-16 text-white sm:px-7 sm:pb-6 sm:pt-6 md:justify-between md:gap-6 md:p-9">
       <div className="onboard-stagger relative flex flex-col">
         <span className="hidden w-fit items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80 sm:inline-flex">
           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />BizSphere membership

@@ -70,7 +70,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
   const linkSelect = dir.link ? <Select name={dir.link.field} label={dir.link.label} defaultValue={v(dir.link.field)} error={err(dir.link.field)} options={[{ value: "", label: values?.id ? "Keep the current one" : "Create a new one" }, ...options.link]} /> : null;
 
   return (
-    <form action={action} className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-6">
+    <form action={action} className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-5">
       <FormNav nav={nav} />
       <div className="flex min-w-0 flex-col gap-5">
       <input type="hidden" name="contentType" value={type} />
@@ -153,7 +153,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
         const count = fields.length;
         return (
           <Fold n={no("s-more")} id="s-more" title="More details" note={lb.moreNote ?? `Optional — ${count} more field${count === 1 ? "" : "s"}. Shown on the public page when filled.`} open={filled || broken}>
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5">
               {groups.map(([g, fs]) => (
                 <div key={g} className="flex flex-col gap-3">
                   {groups.length > 1 ? <h3 id={slug(g)} className="scroll-mt-20 text-[12.5px] font-bold uppercase tracking-wide text-ink-muted">{g}</h3> : null}
@@ -317,7 +317,7 @@ function FormNav({ nav }: { nav: [string, string][] }) {
         })}
       </nav>
       {/* Phones and tablets: sticky row of chips under the top bar */}
-      <nav aria-label="On this form" className="sticky top-16 z-20 -mx-3.5 bg-canvas/95 px-3.5 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+      <nav aria-label="On this form" className="sticky top-16 z-20 -mx-3 bg-canvas/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4 lg:hidden">
         <div className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {nav.map(([id, label], n) => {
             const lit = id === on;
@@ -353,18 +353,18 @@ function Fold({ id, n, title, note, open, hidden, children }: { id: string; n?: 
   // values, so hiding "Advanced settings" never wipes the slug, dates or categories on save.
   return (
     <details id={id} open={open} hidden={hidden} className="group/fold scroll-mt-[150px] rounded-[20px] bg-panel lg:scroll-mt-[100px] [&>summary::-webkit-details-marker]:hidden">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-6">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-5">
         <SectionHead n={n} title={title} note={note} />
         <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-ink-muted transition group-open/fold:rotate-90 group-hover/fold:text-brand">›</span>
       </summary>
-      <div className="flex flex-col gap-4 px-4 pb-5 sm:px-6 sm:pb-6">{children}</div>
+      <div className="flex flex-col gap-4 px-4 pb-5 sm:px-5 sm:pb-6">{children}</div>
     </details>
   );
 }
 
 function Section({ id, n, title, note, children }: { id: string; n?: number; title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-6 lg:scroll-mt-[100px]">
+    <section id={id} className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-5 lg:scroll-mt-[100px]">
       <SectionHead n={n} title={title} note={note} />
       {children}
     </section>
@@ -419,5 +419,5 @@ function Checks({ name, legend, options, checked }: { name: string; legend: stri
 }
 function Submit() {
   const { pending } = useFormStatus();
-  return <button disabled={pending} className="btn-primary min-h-[46px] w-full px-8 sm:w-auto">{pending ? "Saving…" : "Save"}</button>;
+  return <button disabled={pending} className="btn-primary min-h-[46px] w-full px-6 sm:w-auto">{pending ? "Saving…" : "Save"}</button>;
 }

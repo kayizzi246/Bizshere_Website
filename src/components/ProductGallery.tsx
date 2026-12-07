@@ -102,7 +102,7 @@ export function ProductGallery({ images, videos = [], icon, shop = false, wide =
             <video key={shown.href} src={shown.href} controls autoPlay playsInline className="h-full w-full bg-black object-contain" />
           ) : (
             // A page we can't play here (not YouTube or a video file): say so, with a way to open it.
-            <div className="flex flex-col items-center gap-3 p-6 text-center">
+            <div className="flex flex-col items-center gap-3 p-5 text-center">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white"><Play className="ml-0.5 h-6 w-6 fill-current" /></span>
               <p className="text-sm text-ink-soft">This video is on another website.</p>
               <a href={shown.href} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark hover:text-white">Watch on that site ↗</a>

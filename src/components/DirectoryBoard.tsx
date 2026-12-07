@@ -75,7 +75,7 @@ export function DirectoryBoard<T extends string>({ crumb, heading, count, note, 
 /** "Nothing matches" in the list. */
 export function BoardEmpty({ any, onClear }: { any: boolean; onClear: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white px-6 py-10 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white px-5 py-8 text-center">
       <p data-size="" className="text-[12.5px] font-semibold text-heading">{any ? "Nothing matches this search. Try other words or another category." : "Nothing published here yet."}</p>
       {any ? <button type="button" onClick={onClear} className="text-[12px] font-semibold text-brand hover:text-brand-dark">Clear the search</button> : null}
     </div>
@@ -183,7 +183,7 @@ export function RowFrame({ id, href, title, external, thumb, meta, pills, body, 
           </span>
         </div>
         {pills ? <ul className="flex flex-wrap gap-1.5">{pills}</ul> : null}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-5">
           <div className="flex min-w-0 flex-col gap-1">{body}</div>
           <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">{actions}</div>
         </div>

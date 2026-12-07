@@ -21,7 +21,7 @@ export default async function ImportPage() {
   if (!allowed.length) redirect("/admin?denied=import");
 
   return (
-    <div className="flex flex-col gap-5 p-4 sm:p-6">
+    <div className="flex flex-col gap-5 p-4 sm:p-5">
       <header className="flex flex-col gap-1">
         <h1 className="font-display text-[19px] font-extrabold tracking-tight text-heading">Import from a spreadsheet</h1>
         <p className="text-[13px] text-ink-soft">

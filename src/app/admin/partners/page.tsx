@@ -43,7 +43,7 @@ export default async function PartnersPage({ searchParams }: { searchParams: { s
         <p className="text-sm text-ink-muted">Suppliers and experts who registered and paid for themselves. Check the details, then approve to put the page live. What they pay is set at <Link href="/admin/plans">Subscription prices</Link>.</p>
       </div>
       {searchParams.saved ? <Flash>Approved. The page is live and they have been told.</Flash> : null}
-      {rows.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-8 text-center text-sm text-ink-muted">No registrations yet.</p> : null}
+      {rows.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-6 text-center text-sm text-ink-muted">No registrations yet.</p> : null}
       <ul className="flex flex-col gap-3">
         {rows.map(({ s, listing, paid, state, kind }) => (
           <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4">

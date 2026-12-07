@@ -54,7 +54,7 @@ export default async function UsersPage({ searchParams }: { searchParams: { tab?
       {searchParams.error && !searchParams.create ? <div role="alert" className="rounded-xl bg-bad-bg px-4 py-3 text-sm font-semibold text-bad-fg">{ERRORS[searchParams.error] ?? ERRORS.invalid}</div> : null}
 
       {searchParams.create ? (
-        <form action={createAccount} className="card flex flex-col gap-4 border-2 border-brand p-6">
+        <form action={createAccount} className="card flex flex-col gap-4 border-2 border-brand p-5">
           <div className="flex items-center justify-between"><div><h2 className="text-xl font-extrabold">Create an account</h2><p className="text-sm text-ink-muted">For a business that asked to join by phone or in person, or a member. {me.superAdmin ? <>Staff and sub-admins are added in <Link href="/admin/team" className="font-semibold">Admin team</Link>.</> : null}</p></div><Link href={qs({})} aria-label="Close" className="text-xl text-ink">×</Link></div>
           {searchParams.error ? <p role="alert" className="text-sm font-semibold text-bad-fg">{ERRORS[searchParams.error] ?? ERRORS.invalid}</p> : null}
           <div className="flex flex-wrap gap-3.5">

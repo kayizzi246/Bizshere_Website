@@ -177,7 +177,7 @@ export function BudgetCalculator({ name, plans, initial, gated, unlockHref, hidd
             );
           })}
           </div>
-          {sections.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-white px-5 py-10 text-center text-sm text-ink-muted">No requirements match. Clear the search or change the filter.</p> : null}
+          {sections.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-white px-5 py-8 text-center text-sm text-ink-muted">No requirements match. Clear the search or change the filter.</p> : null}
           {hidden[plan.level] ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white px-5 py-4">
               <span className="text-sm text-ink-muted">{hidden[plan.level]} more {hidden[plan.level] === 1 ? "requirement" : "requirements"}, with prices and the totals</span>

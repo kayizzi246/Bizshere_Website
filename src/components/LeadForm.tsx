@@ -24,7 +24,7 @@ export function LeadForm({ defaults, interest = "membership", whatsapp, compact 
 
   if (state.ok) {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-white p-6">
+      <div role="status" className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-white p-5">
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E6F4EC] text-[#1F7A4D]"><CheckCircle2 aria-hidden className="h-6 w-6" /></span>
         <p className="font-display text-[17px] font-extrabold text-heading">Thank you. We&apos;ll call you shortly.</p>
         <p className="text-[13px] text-ink-soft">Usually within the hour during working hours. If it&apos;s urgent, WhatsApp us now.</p>
@@ -34,7 +34,7 @@ export function LeadForm({ defaults, interest = "membership", whatsapp, compact 
   }
 
   return (
-    <form action={action} className={`flex flex-col gap-3 rounded-2xl border border-line bg-white ${compact ? "p-4 sm:p-5" : "p-5 sm:p-6"}`}>
+    <form action={action} className={`flex flex-col gap-3 rounded-2xl border border-line bg-white ${compact ? "p-4 sm:p-5" : "p-5 sm:p-5"}`}>
       {!compact ? <p className="font-display text-[17px] font-extrabold text-heading">Leave your number and we&apos;ll call you</p> : null}
       {state.error ? <p role="alert" className="rounded-lg bg-bad-bg px-3 py-2 text-[12.5px] font-semibold text-bad-fg">{state.error}</p> : null}
       <input type="hidden" name="page" value={path ?? ""} />

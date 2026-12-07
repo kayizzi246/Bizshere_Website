@@ -77,9 +77,9 @@ export function ImportClient({ allowed }: { allowed: ImportKind[] }) {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {/* 1. What is being imported */}
-      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <h2 className="font-display text-[14px] font-bold text-heading">1. What are you importing?</h2>
         <div className="flex flex-wrap gap-2">
           {allowed.map((k) => (
@@ -142,7 +142,7 @@ export function ImportClient({ allowed }: { allowed: ImportKind[] }) {
 
       {/* 2. Check */}
       {drafts.length ? (
-        <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+        <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-[14px] font-bold text-heading">2. Check what was read</h2>
             <p className="text-[12.5px] text-ink-soft">

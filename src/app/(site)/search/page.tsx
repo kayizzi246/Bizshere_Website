@@ -147,11 +147,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             </div>
 
             <div data-manual="" className="mt-4 hidden rounded-2xl border border-line bg-white group-has-[#adv-toggle:checked]/adv:block">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-4 sm:px-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-4 sm:px-5">
                 <h2 className="text-base font-extrabold text-heading">Advanced search</h2>
                 <p className="text-[12.5px] text-ink-muted">Combine words, directories and filters</p>
               </div>
-              <div className="flex flex-col gap-4 p-5 sm:p-6">
+              <div className="flex flex-col gap-4 p-5 sm:p-5">
                 <div className="grid gap-4 md:grid-cols-3">
                   <Field label="All of these words"><input name="all" defaultValue={p.all} placeholder="e.g. maize flour" className="input w-full" /></Field>
                   <Field label="This exact phrase"><input name="phrase" defaultValue={p.phrase} placeholder="e.g. hammer mill" className="input w-full" /></Field>
@@ -189,7 +189,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                   <Check name="install" checked={p.install}>Local installation support</Check>
                 </div>
               </div>
-              <div className="flex flex-col-reverse gap-2.5 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+              <div className="flex flex-col-reverse gap-2.5 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-5">
                 <Link prefetch={false} href="/search?adv=1" className="btn min-h-[44px] text-ink-soft hover:text-brand sm:mr-auto">Clear all</Link>
                 <button formAction={saveSearch} className="btn-outline"><Icon name="bell" className="h-4 w-4" />Save this search</button>
                 <button className="btn-primary px-7">Apply filters</button>
@@ -200,7 +200,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       </section>
 
       <OnboardingGate signedIn={Boolean(viewer.userId)} isMember={viewer.isMember} googleEnabled={googleEnabled} plan={plan}>
-      <div className="container-site flex flex-col gap-6 pad-body">
+      <div className="container-site flex flex-col gap-5 pad-body">
         {/* ── Nothing typed yet: every section as a tile ── */}
         {starting ? (
           <section className="flex flex-col gap-3">
@@ -272,7 +272,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           ) : null}
 
           {count === 0 ? (
-            <div className="card flex flex-col items-center gap-3 px-6 py-10 text-center">
+            <div className="card flex flex-col items-center gap-3 px-5 py-8 text-center">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand"><Icon name="search" className="h-6 w-6" /></span>
               <p className="mt-1 font-display text-lg font-bold text-heading">We couldn&apos;t find that yet</p>
               <p className="max-w-md text-sm text-ink-muted">Try a shorter search, check the spelling, or remove a filter. You can also try one of these:</p>

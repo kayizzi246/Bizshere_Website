@@ -72,12 +72,12 @@ export function FieldSections({ type, record, gated, skip, back, bare = false, t
           const short = fields.filter((f) => f.kind !== "textarea" && f.kind !== "json");
           const long = fields.filter((f) => f.kind === "textarea" || f.kind === "json");
           return (
-            <div key={group} className={`flex flex-col gap-3 rounded-2xl ${bare ? "bg-page p-4 sm:p-5" : "border border-line bg-white p-6"} ${long.length ? "md:col-span-2" : ""}`}>
+            <div key={group} className={`flex flex-col gap-3 rounded-2xl ${bare ? "bg-page p-4 sm:p-5" : "border border-line bg-white p-5"} ${long.length ? "md:col-span-2" : ""}`}>
               <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-ink-muted">{group}</h3>
               {short.length ? (
                 <dl className={`grid divide-y divide-line ${long.length ? "sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0" : ""}`}>
                   {short.map((f) => (
-                    <div key={f.name} className={`flex items-start justify-between gap-6 py-2.5 ${long.length ? "sm:border-b sm:border-line" : ""}`}>
+                    <div key={f.name} className={`flex items-start justify-between gap-5 py-2.5 ${long.length ? "sm:border-b sm:border-line" : ""}`}>
                       <dt className="shrink-0 text-[12.5px] text-ink-muted">{f.label}</dt>
                       <dd className="min-w-0 text-right text-[12.5px] font-semibold text-ink">
                         {gated && isMemberOnly(type, f) ? <Locked back={back} /> : <Value f={f} v={record[f.name]} currency={currency} />}

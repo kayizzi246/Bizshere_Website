@@ -32,7 +32,7 @@ export function ProfileCard({ label, photo, name, sub, rows, big = false }: { la
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-6">
+      <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-5">
         <dl className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-5 sm:grid-cols-2">
           {details.map((r) => (
             <div key={r.label} className="flex min-w-0 items-start gap-3">

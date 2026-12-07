@@ -44,7 +44,7 @@ export async function SiteFooter() {
   return (
     <footer className="hero-glow mt-auto overflow-hidden text-white">
       <div className="container-site">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:py-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 sm:py-8 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] lg:gap-6">
           <div className="col-span-2 flex flex-col gap-4 lg:col-span-1 lg:pr-8">
             {/* The logo turned all white for the navy: brightness-0 makes it black, invert makes that white */}
             <Link href="/" aria-label="BizSphere-Ug home" className="w-fit">

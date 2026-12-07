@@ -31,7 +31,7 @@ export function ExpertRows({ initial, numbers = [0, 0] }: { initial: ExpertRowsV
       {initial.services.map((s) => <input key={s.id} type="hidden" name="ex_loaded_service" value={s.id} />)}
       {initial.jobs.map((j) => <input key={j.id} type="hidden" name="ex_loaded_job" value={j.id} />)}
 
-      <section id="s-services" className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-6 lg:scroll-mt-[100px]">
+      <section id="s-services" className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-5 lg:scroll-mt-[100px]">
         <Head n={numbers[0]} title="Services" note="Only the name is needed. Prices are shown to members only. Leave a row empty to skip it." />
         <ol className="flex flex-col gap-3">
           {services.map(({ key: k, row }, n) => (
@@ -57,7 +57,7 @@ export function ExpertRows({ initial, numbers = [0, 0] }: { initial: ExpertRowsV
         <button type="button" onClick={() => setServices((all) => [...all, { key: key(), row: null }])} className="btn-outline w-fit gap-1.5 text-sm"><Plus aria-hidden className="h-4 w-4" />Add another service</button>
       </section>
 
-      <section id="s-jobs" className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-6 lg:scroll-mt-[100px]">
+      <section id="s-jobs" className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-5 lg:scroll-mt-[100px]">
         <Head n={numbers[1]} title="Jobs done" note="The job and the client it was done for. Choose No to keep one off the page. Jobs the expert sends in are approved in Expert work." />
         <ol className="flex flex-col gap-3">
           {jobs.map(({ key: k, row }, n) => (
