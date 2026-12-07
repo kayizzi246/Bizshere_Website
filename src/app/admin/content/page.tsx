@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollStrip } from "@/components/ScrollStrip";
 import { Flash } from "@/components/Flash";
 import type { ContentType, Prisma, PublicationStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -61,13 +62,13 @@ export default async function ContentPage({ searchParams }: { searchParams: { ty
       {searchParams.deleted ? <Flash>Deleted {searchParams.deleted}.</Flash> : null}
 
       {/* Which service */}
-      <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"><div role="tablist" className="inline-flex gap-0.5 rounded-full border border-line bg-surface p-1">
+      <ScrollStrip className="-mx-4 px-4 sm:mx-0 sm:px-0"><div role="tablist" className="inline-flex gap-0.5 rounded-full border border-line bg-surface p-1">
         {mine.map(([t, l]) => (
           <Link key={t} role="tab" aria-selected={type === t} href={href({ type: t })} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] ${type === t ? "bg-brand-deep font-semibold text-white hover:text-white" : "font-medium text-ink-soft hover:bg-page hover:text-heading"}`}>
             {t ? <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: SERVICE_STYLE[t].colour }} /> : null}{l}
           </Link>
         ))}
-      </div></div>
+      </div></ScrollStrip>
 
       {/* Live or not, and a search */}
       <div className="flex flex-wrap items-center gap-2">

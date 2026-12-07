@@ -111,7 +111,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </Link>
           </div>
         ) : <span className="mb-2" />}
-        <div className="flex-1 overflow-y-auto px-4 pb-4">
+        <div className="nav-scroll flex-1 overflow-y-auto px-4 pb-4 pt-1">
           <Suspense fallback={null}><SideNav items={items} dark /></Suspense>
         </div>
         <div className="flex flex-col gap-1 border-t border-white/10 p-4">

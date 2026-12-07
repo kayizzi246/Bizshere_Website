@@ -1,4 +1,5 @@
 import { requireArea } from "@/lib/access";
+import { ScrollStrip } from "@/components/ScrollStrip";
 import Link from "next/link";
 import { PERIOD_INFO } from "@/lib/billing";
 import { prisma } from "@/lib/prisma";
@@ -77,14 +78,14 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pay
           <button className="btn-primary min-h-[44px] rounded-[10px] px-5">Filter</button>
         </form>
 
-        <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+        <ScrollStrip className="-mx-4 px-4 sm:mx-0 sm:px-0">
           <div className="inline-flex gap-0.5 rounded-full border border-line bg-page p-1">
             {[["", "All"], ...PAYMENT_STATUSES.map((s) => [s, STATUS_LABEL[s]])].map(([s, l]) => {
               const on = (searchParams.status ?? "") === s;
-              return <Link key={s} href={qs({ status: s || undefined })} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] ${on ? "bg-surface font-semibold text-heading ring-1 ring-line" : "font-medium text-ink-soft hover:text-heading"}`}>{l}</Link>;
+              return <Link key={s} href={qs({ status: s || undefined })} aria-current={on ? "page" : undefined} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] ${on ? "bg-surface font-semibold text-heading ring-1 ring-line" : "font-medium text-ink-soft hover:text-heading"}`}>{l}</Link>;
             })}
           </div>
-        </div>
+        </ScrollStrip>
 
         {rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-line-strong px-6 py-10 text-center">
