@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { loginUrl, personalUrl } from "@/lib/pin-accounts";
@@ -44,7 +45,7 @@ export default async function ExpertLoginsPage({ searchParams }: { searchParams:
         <h1 className="text-2xl font-extrabold text-heading">Expert logins</h1>
         <p className="text-sm text-ink-muted">Add an expert&apos;s phone number. We text them a 4-digit PIN and their personal sign-in link; they choose their own PIN on first sign-in, then keep their profile and links up to date and add their work (approve it in <Link href="/admin/expert-work" className="font-semibold">Expert work</Link>). They can also sign in at <strong>{loginUrl("expert").replace(/^https?:\/\//, "")}</strong>. Add the expert itself first under Content → Business Experts.</p>
       </div>
-      {searchParams.saved ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{SAVED[searchParams.saved] ?? "Saved."}</p> : null}
+      {searchParams.saved ? <Flash>{SAVED[searchParams.saved] ?? "Saved."}</Flash> : null}
       {searchParams.error ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">{ERROR[searchParams.error] ?? ERROR.phone}</p> : null}
       <form className="flex gap-2"><input name="q" defaultValue={q} placeholder="Find an expert" className="input min-h-[42px] w-full max-w-xs text-sm" /><button className="btn-outline min-h-[42px] px-4 text-sm">Search</button></form>
 

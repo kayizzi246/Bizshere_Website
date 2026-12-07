@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { Check, X } from "lucide-react";
 import type { Prisma } from "@prisma/client";
 import { requireArea } from "@/lib/access";
@@ -62,7 +63,7 @@ export default async function SellerProductsPage({ searchParams }: { searchParam
         <h1 className="text-2xl font-extrabold text-heading">Supplier products{supplier ? `: ${supplier.contentItem.title.replace(/^Sample:\s*/i, "")}` : ""}</h1>
         <p className="text-sm text-ink-muted">Every product from every supplier. Approve a product to show it on the supplier&apos;s page, or hide it to take it off the website.</p>
       </div>
-      {searchParams.done ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">Product {searchParams.done}.</p> : null}
+      {searchParams.done ? <Flash>Product {searchParams.done}.</Flash> : null}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="Filter products" className="flex flex-wrap gap-2">

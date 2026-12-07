@@ -1,4 +1,5 @@
 import { staffAccess } from "@/lib/access";
+import { Flash } from "@/components/Flash";
 import { prisma } from "@/lib/prisma";
 import { changeMyPassword, saveMyEmail, saveMyName } from "@/app/actions/staff-account";
 import { PhoneChange, SignOutNow } from "@/components/StaffAccount";
@@ -32,7 +33,7 @@ export default async function MyAccountPage({ searchParams }: { searchParams: { 
         <p className="text-sm text-ink-muted">{staff.superAdmin ? "Super admin" : "Sub-admin"}. Your details for logging in to the admin.</p>
       </div>
       {searchParams.saved === "password" ? <SignOutNow /> : null}
-      {searchParams.saved && SAVED[searchParams.saved] ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{SAVED[searchParams.saved]}</p> : null}
+      {searchParams.saved && SAVED[searchParams.saved] ? <Flash>{SAVED[searchParams.saved]}</Flash> : null}
       {searchParams.error && ERROR[searchParams.error] ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">{ERROR[searchParams.error]}</p> : null}
 
       <section className={card}>

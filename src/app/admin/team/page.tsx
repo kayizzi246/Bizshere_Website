@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { ShieldCheck, UserCog } from "lucide-react";
 import { requireAdmin } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
@@ -64,7 +65,7 @@ export default async function TeamPage({ searchParams }: { searchParams: { why?:
           <p className="max-w-3xl text-sm text-ink-muted">Add people to help run the site. Type their name and phone number, choose what they may do, and they get a text to sign in at <strong>{signIn.replace(/^https?:\/\//, "")}</strong>.</p>
         </div>
       </div>
-      {searchParams.saved ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{SAVED[searchParams.saved] ?? "Saved."}</p> : null}
+      {searchParams.saved ? <Flash>{SAVED[searchParams.saved] ?? "Saved."}</Flash> : null}
       {searchParams.error && !searchParams.add ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">{ERROR[searchParams.error] ?? ERROR.invalid}</p> : null}
 
       {/* Always on the page (client, 11 Nov 2026: adding an admin as easy as possible): who, then what they may do */}

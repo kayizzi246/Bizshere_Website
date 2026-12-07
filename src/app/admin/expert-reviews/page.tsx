@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { Check, X } from "lucide-react";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
@@ -26,7 +27,7 @@ export default async function ExpertReviewsPage({ searchParams }: { searchParams
         <h1 className="text-2xl font-extrabold text-heading">Expert reviews</h1>
         <p className="text-sm text-ink-muted">Reviews users wrote. Approve to show them on the expert&apos;s page.</p>
       </div>
-      {searchParams.done ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">Review {searchParams.done}.</p> : null}
+      {searchParams.done ? <Flash>Review {searchParams.done}.</Flash> : null}
       {waiting.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-10 text-center text-sm text-ink-muted">No reviews waiting.</p>
       ) : (

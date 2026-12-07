@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { loginUrl, personalUrl } from "@/lib/pin-accounts";
@@ -44,7 +45,7 @@ export default async function SupplierLoginsPage({ searchParams }: { searchParam
         <h1 className="text-2xl font-extrabold text-heading">Supplier logins</h1>
         <p className="text-sm text-ink-muted">Add a seller&apos;s phone number. We text them a 4-digit PIN and their personal sign-in link; they choose their own PIN on first sign-in, then add products and a photo. They can also sign in at <strong>{loginUrl("supplier").replace(/^https?:\/\//, "")}</strong>. Add the supplier itself first under Directories → Supplier.</p>
       </div>
-      {searchParams.saved ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{SAVED[searchParams.saved] ?? "Saved."}</p> : null}
+      {searchParams.saved ? <Flash>{SAVED[searchParams.saved] ?? "Saved."}</Flash> : null}
       {searchParams.error ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">{ERROR[searchParams.error] ?? ERROR.phone}</p> : null}
       <form className="flex gap-2"><input name="q" defaultValue={q} placeholder="Find a supplier" className="input min-h-[42px] w-full max-w-xs text-sm" /><button className="btn-outline min-h-[42px] px-4 text-sm">Search</button></form>
 

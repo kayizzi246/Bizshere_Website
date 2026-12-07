@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { MobileNav, SideNav, type NavItem } from "@/components/SideNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NavProgress } from "@/components/NavProgress";
+import { AdminToaster } from "@/components/FlashToast";
 import { SignOutButton } from "@/components/SignOutButton";
 import { staffAccess } from "@/lib/access";
 import { contentArea } from "@/lib/admin-areas";
@@ -93,6 +94,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div id="admin-shell" className={`min-h-screen bg-canvas text-ink lg:flex ${theme === "dark" ? "theme-dark" : ""}`}>
       <Suspense fallback={null}><NavProgress /></Suspense>
+      <AdminToaster />
       <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[264px] lg:shrink-0 lg:flex-col lg:bg-navy">
         <div className="flex h-[76px] items-center gap-2 px-6">
           <Logo href="/admin" light sub="Admin" />

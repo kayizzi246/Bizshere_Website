@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { CATEGORY_KINDS, isCategoryKind, kindLabel } from "@/lib/categories";
@@ -43,7 +44,7 @@ export default async function CategoriesPage({ searchParams }: { searchParams: {
         <h1 className="text-2xl font-extrabold text-heading">Categories</h1>
         <p className="text-sm text-ink-muted">Categories group pages on the website and appear in its filters. Add a new one here, or change a name. A new name shows on the website straight away.</p>
       </div>
-      {searchParams.saved ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{searchParams.saved === "moved" ? `Moved ${Number(searchParams.n) || 0} into ${searchParams.to}. The emptied categories can now be deleted.` : searchParams.saved === "bulk" ? `${Number(searchParams.n) || 0} deleted.${Number(searchParams.kept) ? ` ${Number(searchParams.kept)} in use, so kept.` : ""}` : SAVED[searchParams.saved] ?? "Saved."}</p> : null}
+      {searchParams.saved ? <Flash>{searchParams.saved === "moved" ? `Moved ${Number(searchParams.n) || 0} into ${searchParams.to}. The emptied categories can now be deleted.` : searchParams.saved === "bulk" ? `${Number(searchParams.n) || 0} deleted.${Number(searchParams.kept) ? ` ${Number(searchParams.kept)} in use, so kept.` : ""}` : SAVED[searchParams.saved] ?? "Saved."}</Flash> : null}
       {searchParams.error ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">{ERROR[searchParams.error] ?? ERROR.name}</p> : null}
 
       <form action={addCategory} className="flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5">

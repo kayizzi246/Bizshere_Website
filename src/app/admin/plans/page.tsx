@@ -1,4 +1,5 @@
 import type { MembershipPlan } from "@prisma/client";
+import { Flash } from "@/components/Flash";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { PARTNER_PERIODS, PERIOD_INFO, PLAN_PERIODS, PRICE_FIELD } from "@/lib/billing";
@@ -27,7 +28,7 @@ export default async function PlansPage({ searchParams }: { searchParams: { save
         <h1 className="text-2xl font-extrabold text-heading">Subscription prices</h1>
         <p className="text-sm text-ink-muted">Type a price and press Save. New prices show on the website straight away. To stop offering a length, empty its box. People who have already paid keep the time they paid for.</p>
       </div>
-      {searchParams.saved ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">Prices saved.</p> : null}
+      {searchParams.saved ? <Flash>Prices saved.</Flash> : null}
       {searchParams.error ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">Prices must be numbers, e.g. 500000.</p> : null}
       {plans.map(({ plan, title, note, lengths }) => (plan ? (
         <section key={plan.id} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5">

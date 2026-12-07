@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { Check, FileText, Link2, X } from "lucide-react";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
@@ -26,7 +27,7 @@ export default async function ExpertWorkPage({ searchParams }: { searchParams: {
         <h1 className="text-2xl font-extrabold text-heading">Expert work</h1>
         <p className="text-sm text-ink-muted">Projects, reports and case studies experts added. Check the photo, file and link, then approve to show it on their page.</p>
       </div>
-      {searchParams.done ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">Work {searchParams.done}.</p> : null}
+      {searchParams.done ? <Flash>Work {searchParams.done}.</Flash> : null}
       {waiting.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-10 text-center text-sm text-ink-muted">Nothing waiting.</p>
       ) : (

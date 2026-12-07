@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import type { PriceObservation } from "@prisma/client";
 import { requireArea } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
@@ -56,7 +57,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
     <>
       <div><h1 className="font-display text-[19px] font-extrabold tracking-tight text-heading">Market prices</h1><p className="text-sm text-ink-muted">Record what a product cost at a market on a given day. Each day is a new price, so the history stays; use Edit only to correct a mistake. This is separate from what suppliers and experts pay: that is under Subscription prices.</p></div>
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
-      {notice ? <p role="status" className="rounded-xl bg-brand-tint p-4 text-sm font-bold text-brand-dark">{notice}</p> : null}
+      {notice ? <Flash>{notice}</Flash> : null}
 
       <PriceForm o={editing} fresh={searchParams.added ?? ""} opts={opts} supplierOf={editing ? productSupplier.get(editing.productId) ?? "" : ""} />
 
@@ -211,7 +212,7 @@ export default async function AdminPricesPage({ searchParams }: { searchParams: 
           <h2 className="text-lg font-extrabold">Suppliers on the prices page</h2>
           <p className="text-sm text-ink-muted">Every product has a Supplier link, for members only. Choose a supplier and it opens that supplier; with none chosen it searches the suppliers for the product.</p>
         </div>
-        {searchParams.mapped ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">Supplier saved.</p> : null}
+        {searchParams.mapped ? <Flash>Supplier saved.</Flash> : null}
         <ul className="flex flex-col gap-2">
           {products.map((p) => (
             <li key={p.id}>

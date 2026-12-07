@@ -1,4 +1,5 @@
 import { requireArea } from "@/lib/access";
+import { Flash } from "@/components/Flash";
 import { prisma } from "@/lib/prisma";
 import { homeVideo, SETTING } from "@/lib/youtube";
 import { YouTubePlayer } from "@/components/YouTubePlayer";
@@ -27,7 +28,7 @@ export default async function AdminVideoPage({ searchParams }: { searchParams: {
         <p className="text-sm text-ink-muted">The video in the homepage banner. When you go live on YouTube, your live stream replaces it automatically (checked every minute) and a LIVE item leads the updates bar.</p>
       </div>
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
-      {searchParams.saved ? <p role="status" className="rounded-xl bg-brand-tint p-4 text-sm font-bold text-brand-dark">Saved. The homepage is updated.</p> : null}
+      {searchParams.saved ? <Flash>Saved. The homepage is updated.</Flash> : null}
 
       <form action={saveVideoSettings} className="card flex flex-col gap-4 p-6">
         <h2 className="text-lg font-extrabold">YouTube</h2>

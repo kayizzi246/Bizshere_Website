@@ -1,4 +1,5 @@
 import { requireArea } from "@/lib/access";
+import { Flash } from "@/components/Flash";
 import { prisma } from "@/lib/prisma";
 import { date } from "@/lib/format";
 import { liveSiteUpdates, updateState, type UpdateState } from "@/lib/site-updates";
@@ -30,7 +31,7 @@ export default async function AdminUpdatesPage({ searchParams }: { searchParams:
     <>
       <div><h1 className="font-display text-[19px] font-extrabold tracking-tight text-heading">Homepage updates</h1><p className="text-sm text-ink-muted">Short messages that scroll across the homepage under the main banner. Changes show on the site straight away.</p></div>
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
-      {notice ? <p role="status" className="rounded-xl bg-brand-tint p-4 text-sm font-bold text-brand-dark">{notice}</p> : null}
+      {notice ? <Flash>{notice}</Flash> : null}
 
       <section className="card flex flex-col gap-3 overflow-hidden p-6">
         <h2 className="text-lg font-extrabold">Preview</h2>

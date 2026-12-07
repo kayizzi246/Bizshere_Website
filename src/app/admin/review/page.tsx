@@ -1,4 +1,5 @@
 import { requireArea } from "@/lib/access";
+import { Flash } from "@/components/Flash";
 import Link from "next/link";
 import type { SubmissionType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -29,7 +30,7 @@ export default async function ReviewQueue({ searchParams }: { searchParams: { ty
           ))}
         </div>
       </div>
-      {searchParams.done ? <div role="status" className="rounded-xl bg-brand-tint px-4 py-3 font-bold text-brand-dark">Decision saved: {searchParams.done.replace("_", " ").toLowerCase()}.</div> : null}
+      {searchParams.done ? <Flash>Decision saved: {searchParams.done.replace("_", " ").toLowerCase()}.</Flash> : null}
       <section className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="table-base min-w-[720px]">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import type { ContentType, Prisma, PublicationStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { date, itemHref } from "@/lib/format";
@@ -57,7 +58,7 @@ export default async function ContentPage({ searchParams }: { searchParams: { ty
         <Link href={`/admin/content/new${type ? `?type=${type}` : ""}`} className="btn-primary">+ Add {addLabel}</Link>
       </div>
 
-      {searchParams.deleted ? <p role="status" className="rounded-xl bg-brand-tint p-4 text-sm font-semibold text-brand-dark">Deleted {searchParams.deleted}.</p> : null}
+      {searchParams.deleted ? <Flash>Deleted {searchParams.deleted}.</Flash> : null}
 
       {/* Which service */}
       <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"><div role="tablist" className="inline-flex gap-0.5 rounded-full border border-line bg-surface p-1">

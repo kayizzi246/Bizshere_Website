@@ -9,7 +9,8 @@ import { DIRECTORIES as SITE_DIRECTORIES } from "@/config/directories";
 import { customerOf, listPayments, METHOD_LABEL, STATUS_LABEL } from "@/lib/admin-payments";
 import { Icon } from "@/components/Icon";
 import { waitingPartners } from "@/lib/partners";
-import { AreaChart, type Point } from "@/components/AreaChart";
+import type { Point } from "@/components/AreaChart";
+import { MoneyChart } from "@/components/MoneyChart";
 import { DashPanel, DotColumns, Gauge, Pill, ProgressRing, StatCard, StatusPill, type PillTone } from "@/components/Dash";
 import { DashTabs } from "@/components/DashTabs";
 import { BarChart3, Inbox, RefreshCw, Users } from "lucide-react";
@@ -369,7 +370,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
         <DashPanel title="Money received" note="The last 30 days, day by day. Only payments that went through."
           action={<span className="nums font-display text-[20px] font-semibold tracking-tight text-heading">{money(chartTotal)}</span>}>
           {chartTotal > 0 ? (
-            <div className="rounded-2xl bg-surface p-3"><AreaChart points={chart} format={(n) => money(Math.round(n))} /></div>
+            <div className="rounded-2xl bg-surface p-3 pt-4"><MoneyChart points={chart} /></div>
           ) : (
             <p className="rounded-2xl bg-surface p-6 text-center text-[13px] text-ink-muted">No payments in the last 30 days yet. The chart fills in as members pay.</p>
           )}

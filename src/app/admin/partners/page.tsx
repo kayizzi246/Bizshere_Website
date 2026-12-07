@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { staffAccess } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { date } from "@/lib/format";
@@ -41,7 +42,7 @@ export default async function PartnersPage({ searchParams }: { searchParams: { s
         <h1 className="text-2xl font-extrabold text-heading">New suppliers and experts</h1>
         <p className="text-sm text-ink-muted">Suppliers and experts who registered and paid for themselves. Check the details, then approve to put the page live. What they pay is set at <Link href="/admin/plans">Subscription prices</Link>.</p>
       </div>
-      {searchParams.saved ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">Approved. The page is live and they have been told.</p> : null}
+      {searchParams.saved ? <Flash>Approved. The page is live and they have been told.</Flash> : null}
       {rows.length === 0 ? <p className="rounded-2xl border border-dashed border-line-strong bg-surface px-5 py-8 text-center text-sm text-ink-muted">No registrations yet.</p> : null}
       <ul className="flex flex-col gap-3">
         {rows.map(({ s, listing, paid, state, kind }) => (

@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { Flash } from "@/components/Flash";
 import { requireArea } from "@/lib/access";
 import { getContact, whatsappHref } from "@/lib/site-contact";
 import { saveContactSettings } from "./actions";
@@ -27,7 +28,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
         <p className="text-sm text-ink-muted">How people reach you. These show in the footer, on the Contact page and in the payment pop-up. The WhatsApp number becomes the green chat button on every page of the site.</p>
       </div>
       {searchParams.error ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
-      {searchParams.saved ? <p role="status" className="rounded-xl bg-brand-tint p-4 text-sm font-bold text-brand-dark">Saved. The site is updated.</p> : null}
+      {searchParams.saved ? <Flash>Saved. The site is updated.</Flash> : null}
 
       <form action={saveContactSettings} className="card flex flex-col gap-4 p-6">
         <div className="grid gap-4 sm:grid-cols-2">

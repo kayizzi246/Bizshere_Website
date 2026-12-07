@@ -1,4 +1,5 @@
 import { requireArea } from "@/lib/access";
+import { Flash } from "@/components/Flash";
 import { prisma } from "@/lib/prisma";
 import { date, money } from "@/lib/format";
 import { PERIOD_INFO, PLAN_PERIODS } from "@/lib/billing";
@@ -43,7 +44,7 @@ export default async function AdminPromosPage({ searchParams }: { searchParams: 
         <h1 className="text-2xl font-extrabold text-heading">Offers and codes</h1>
         <p className="text-sm text-ink-muted">A code lowers the price of one payment. It never changes what a membership opens or how long it lasts, and it is only used up when the payment goes through.</p>
       </div>
-      {notice ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{notice}</p> : null}
+      {notice ? <Flash>{notice}</Flash> : null}
       {searchParams.error ? <p role="alert" className="rounded-lg bg-bad-bg px-4 py-2.5 text-sm font-semibold text-bad-fg">{searchParams.error}</p> : null}
 
       {/* What the free pass and invites have done so far */}

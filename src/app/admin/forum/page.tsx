@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flash } from "@/components/Flash";
 import { prisma } from "@/lib/prisma";
 import { requireArea } from "@/lib/access";
 import { ago } from "@/lib/forum";
@@ -35,7 +36,7 @@ export default async function AdminForumPage({ searchParams }: { searchParams: {
         <h1 className="font-display text-[19px] font-extrabold tracking-tight text-heading">Forum and remarks</h1>
         <p className="text-sm text-ink-muted">Everything members write shows at once. Hide anything that shouldn&apos;t be there; it can be shown again.</p>
       </div>
-      {searchParams.done ? <p role="status" className="rounded-lg bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-dark">{searchParams.done}.</p> : null}
+      {searchParams.done ? <Flash>{searchParams.done}.</Flash> : null}
       <nav className="flex flex-wrap gap-2">
         {TABS.map(([k, label]) => <Link key={k} href={`/admin/forum?show=${k}`} aria-current={k === tab ? "page" : undefined} className={`rounded-full px-4 py-2 text-sm font-semibold ${k === tab ? "bg-brand text-white hover:text-white" : "border border-line bg-surface text-ink-soft hover:text-brand"}`}>{label}</Link>)}
         <Link href="/forum" target="_blank" className="ml-auto self-center text-sm font-semibold">Open the forum ↗</Link>
