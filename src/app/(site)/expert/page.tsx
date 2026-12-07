@@ -88,18 +88,18 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
   const statusOf = (s: string) => STATUS[(s in STATUS ? s : "IN_REVIEW") as keyof typeof STATUS];
 
   return (
-    <div className="bg-[#F1F4F8]">
+    <div className="bg-canvas pb-4">
       <DashHero kind="Expert dashboard" name={expert.fullName} sub={expert.professionalTitle} photo={expert.photoUrl} Fallback={UserRound} viewHref={`/experts/${expert.contentItem.slug}`}
-        signOut={<span className="w-32"><SignOutButton to="/expert" className="bg-white/10 raised text-white hover:bg-white/20" /></span>}
+        signOut={<span className="w-32"><SignOutButton to="/expert" className="rounded-full bg-surface text-ink-soft hover:text-brand" /></span>}
         stats={[
-          { label: "Jobs on your page", value: count("PUBLISHED"), Icon: CheckCircle2, tone: "bg-[#1F7A4D] text-white" },
-          { label: "Waiting for our check", value: count("IN_REVIEW"), Icon: Clock, tone: "bg-accent text-ink" },
-          { label: "Services you offer", value: expert.services.length, Icon: Briefcase, tone: "bg-white/15 text-white" },
+          { label: "Jobs on your page", value: count("PUBLISHED"), Icon: CheckCircle2, tone: "green" },
+          { label: "Waiting for our check", value: count("IN_REVIEW"), Icon: Clock, tone: "orange" },
+          { label: "Services you offer", value: expert.services.length, Icon: Briefcase, tone: "blue" },
         ]} />
 
       <div className="container-site flex flex-col gap-6 pad-body sm:gap-7">
         <DashNotice ok={searchParams.saved ? NOTICE[searchParams.saved] : undefined} bad={searchParams.error ? ERROR[searchParams.error] : undefined} />
-        {expert.contentItem.publicationStatus !== "PUBLISHED" ? <p role="status" className="rounded-2xl bg-accent-tint px-5 py-4 text-[14px] font-semibold text-accent-dark">Your page is not on the website yet: our team is checking your details. You can add your services and jobs now, and use &quot;See my page&quot; to see how it will look.</p> : null}
+        {expert.contentItem.publicationStatus !== "PUBLISHED" ? <p role="status" className="rounded-[20px] bg-accent-tint px-5 py-4 text-[14px] font-semibold text-accent-dark">Your page is not on the website yet: our team is checking your details. You can add your services and jobs now, and use &quot;See my page&quot; to see how it will look.</p> : null}
         <DashSteps steps={[["Say what you offer", "List your services and what each costs."], ["Show a job you did", "A photo and a few words. We check it first."], ["Clients find you", "They read your page and call or WhatsApp you."]]} />
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
@@ -109,7 +109,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
               {expert.services.length ? (
                 <ul className="flex flex-col gap-2">
                   {expert.services.map((s) => (
-                    <li key={s.id} className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-[13px]">
+                    <li key={s.id} className="flex items-center gap-3 rounded-2xl bg-surface/80 px-4 py-3 text-[13px]">
                       <span className="flex min-w-0 flex-1 flex-col"><span className="font-display font-bold text-heading">{s.name}</span><span className="text-[12.5px] text-ink-soft">{[s.description ?? s.remark, s.duration, s.price].filter(Boolean).join(" · ") || "No details given"}</span></span>
                       <form action={deleteService}><input type="hidden" name="id" value={s.id} /><button aria-label={`Remove ${s.name}`} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-muted hover:bg-bad-bg hover:text-bad-fg"><Trash2 aria-hidden className="h-4 w-4" /></button></form>
                     </li>
@@ -139,7 +139,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
                   {expert.projects.map((w) => {
                     const st = statusOf(w.status);
                     return (
-                      <li key={w.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+                      <li key={w.id} className="flex flex-col overflow-hidden rounded-2xl bg-surface/80">
                         <div className="relative flex aspect-[16/10] items-center justify-center bg-page">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           {w.imageUrl ? <img src={w.imageUrl} alt="" className="h-full w-full object-cover" /> : <Briefcase aria-hidden className="h-8 w-8 text-brand/40" />}
@@ -202,7 +202,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
               </form>
             </DashCard>
 
-            <details className="rounded-3xl border border-line bg-white p-5 [&>summary::-webkit-details-marker]:hidden">
+            <details className="rounded-[20px] bg-panel p-5 [&>summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer list-none items-center gap-3 font-display text-[15px] font-bold text-heading"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-page text-ink-soft"><KeyRound aria-hidden className="h-5 w-5" /></span>Change my PIN</summary>
               <form action={changeMyPin} className="mt-4 flex flex-col gap-3">
                 <input type="hidden" name="back" value="/expert" />

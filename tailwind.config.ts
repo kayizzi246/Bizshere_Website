@@ -49,6 +49,8 @@ const config: Config = {
         heading: v("heading"), // headings (near-black in light mode)
         ink: { DEFAULT: v("ink"), soft: v("ink-soft"), muted: v("ink-muted") },
         line: { DEFAULT: v("line"), strong: v("line-strong") },
+        canvas: v("canvas"), // warm page behind the dashboards (7 Dec 2026)
+        panel: v("panel"), // warm cards on the dashboards
         page: v("page"), // light panels and hovers; the body itself is white (globals.css)
         warn: { bg: v("warn-bg"), fg: v("warn-fg") },
         bad: { bg: v("bad-bg"), fg: v("bad-fg") },

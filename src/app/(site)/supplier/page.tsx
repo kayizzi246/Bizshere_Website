@@ -88,7 +88,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
   }
 
   return (
-    <div className="bg-[#F1F4F8]">
+    <div className="bg-canvas pb-4">
       {suppliers.map((s) => {
         const name = s.contentItem.title.replace(/^Sample:\s*/i, "");
         const count = (st: string) => s.listings.filter((l) => l.status === st).length;
@@ -96,16 +96,16 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
         return (
           <div key={s.id}>
             <DashHero kind="Supplier dashboard" name={name} sub={s.country} photo={s.pictureUrl} Fallback={Package} viewHref={`/suppliers/${s.contentItem.slug}`}
-              signOut={<span className="w-32"><SignOutButton to="/supplier" className="bg-white/10 raised text-white hover:bg-white/20" /></span>}
+              signOut={<span className="w-32"><SignOutButton to="/supplier" className="rounded-full bg-surface text-ink-soft hover:text-brand" /></span>}
               stats={[
-                { label: "Products on your page", value: count("PUBLISHED"), Icon: CheckCircle2, tone: "bg-[#1F7A4D] text-white" },
-                { label: "Waiting for our check", value: count("IN_REVIEW"), Icon: Clock, tone: "bg-accent text-ink" },
-                { label: "Not approved", value: count("ARCHIVED"), Icon: XCircle, tone: "bg-white/15 text-white" },
+                { label: "Products on your page", value: count("PUBLISHED"), Icon: CheckCircle2, tone: "green" },
+                { label: "Waiting for our check", value: count("IN_REVIEW"), Icon: Clock, tone: "orange" },
+                { label: "Not approved", value: count("ARCHIVED"), Icon: XCircle, tone: "violet" },
               ]} />
 
             <div className="container-site flex flex-col gap-6 pad-body sm:gap-7">
               <DashNotice ok={searchParams.saved ? NOTICE[searchParams.saved] : undefined} bad={searchParams.error ? ERROR[searchParams.error] : undefined} />
-              {s.contentItem.publicationStatus !== "PUBLISHED" ? <p role="status" className="rounded-2xl bg-accent-tint px-5 py-4 text-[14px] font-semibold text-accent-dark">Your page is not on the website yet: our team is checking your details. You can add your products now, and use &quot;See my page&quot; to see how it will look.</p> : null}
+              {s.contentItem.publicationStatus !== "PUBLISHED" ? <p role="status" className="rounded-[20px] bg-accent-tint px-5 py-4 text-[14px] font-semibold text-accent-dark">Your page is not on the website yet: our team is checking your details. You can add your products now, and use &quot;See my page&quot; to see how it will look.</p> : null}
               <DashSteps steps={[["Add a product", "Its name, a few photos and the price."], ["We check it", "Our team looks at it, usually the same day."], ["Buyers see it", "It shows on your page and they call you."]]} />
 
               <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
@@ -131,7 +131,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
                           const st = STATUS[(p.status in STATUS ? p.status : "IN_REVIEW") as keyof typeof STATUS];
                           const hasPrice = p.priceMin !== null || p.priceMax !== null;
                           return (
-                            <li key={p.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line p-3">
+                            <li key={p.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-surface/80 p-3">
                               <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-white">
                                 {/* eslint-disable-next-line @next/next/no-img-element -- uploaded or seller-entered address */}
                                 {p.imageUrl ? <img src={p.imageUrl} alt="" loading="lazy" className="h-full w-full object-contain" /> : <Package aria-hidden className="h-6 w-6 text-brand/40" />}
@@ -183,7 +183,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
                     </form>
                   </DashCard>
 
-                  <details className="rounded-3xl border border-line bg-white p-5 [&>summary::-webkit-details-marker]:hidden">
+                  <details className="rounded-[20px] bg-panel p-5 [&>summary::-webkit-details-marker]:hidden">
                     <summary className="flex cursor-pointer list-none items-center gap-3 font-display text-[15px] font-bold text-heading"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-page text-ink-soft"><KeyRound aria-hidden className="h-5 w-5" /></span>Change my PIN</summary>
                     <form action={changeMyPin} className="mt-4 flex flex-col gap-3">
                       <input type="hidden" name="back" value="/supplier" />

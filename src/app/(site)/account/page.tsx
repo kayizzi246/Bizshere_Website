@@ -7,6 +7,8 @@ import { MembershipPanel } from "@/components/MembershipPanel";
 import { GlassSelect } from "@/components/GlassSelect";
 import { CopyLink } from "@/components/CopyLink";
 import { inviteSummary } from "@/lib/referrals";
+import { StatCard } from "@/components/Dash";
+import { Bell, Heart, Search, TrendingUp } from "lucide-react";
 import { watchList } from "@/lib/watches";
 import { addToCollection, createCollection, deleteCollection, deleteSavedSearch, markAlertsRead, removeFromCollection, setDigest, setSearchAlert, stopWatchingProduct, toggleSave } from "@/app/actions/member";
 
@@ -35,27 +37,44 @@ export default async function AccountPage() {
   const sub = user.subscriptions[0] ?? null;
   const unread = alerts.filter((a) => !a.readAt).length;
 
+  // Redesigned 7 Dec 2026 like the other dashboards (client reference "Promage"): a warm canvas, a large
+  // title, an "Overview" of figure cards with round coloured icons, and warm rounded cards below.
+  const initials = (user.name ?? "M").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
-    <div className="container-site pad-body flex flex-col gap-7">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-page-title">My account</h1>
-          <p className="text-ink-muted">{user.name} · {user.email ?? user.phone}</p>
+    <div className="bg-canvas">
+    <div className="container-site pad-body flex flex-col gap-6 lg:gap-7">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand font-display text-[20px] font-semibold text-white">{initials}</span>
+          <span className="flex min-w-0 flex-col gap-1">
+            <h1 className="dash-title font-display text-heading">My account</h1>
+            <span className="truncate text-[13.5px] text-ink-muted">{user.name} · {user.email ?? user.phone}</span>
+          </span>
         </div>
       </div>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="dash-h2-lg font-display text-heading">Overview</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+          <StatCard href="#alerts" Icon={Bell} tone="violet" label="Alerts" value={alerts.length} foot={unread ? `${unread} new` : "All read"} warn={unread > 0} />
+          <StatCard href="#wishlist" Icon={Heart} tone="orange" label="Wishlist" value={saved.length} foot={`${collections.length} collection${collections.length === 1 ? "" : "s"}`} />
+          <StatCard href="#searches" Icon={Search} tone="blue" label="Saved searches" value={searches.length} foot={`${searches.filter((s) => s.alert).length} with alerts on`} />
+          <StatCard href={viewer.isMember ? "#watching" : "/membership"} Icon={TrendingUp} tone="amber" label="Prices you watch" value={watches.length} foot={viewer.isMember ? "Texts when they move" : "For members"} />
+        </div>
+      </section>
 
       <MembershipPanel isMember={viewer.isMember} isStaff={viewer.isStaff} sub={sub} payments={payments} />
 
       {supplierOf ? (
-        <Link href="/supplier" className="card flex flex-wrap items-center justify-between gap-3 border-brand/40 px-5 py-4 text-ink hover:border-brand hover:text-ink">
+        <Link href="/supplier" className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-panel px-5 py-4 ring-2 ring-brand/25 hover:ring-brand text-ink hover:border-brand hover:text-ink">
           <span className="flex flex-col"><span className="font-bold">Supplier portal</span><span className="text-sm text-ink-muted">Add products and a photo to {supplierOf.contentItem.title}</span></span>
           <span className="font-semibold text-brand">Open →</span>
         </Link>
       ) : null}
 
-      <section className="card flex flex-col gap-3 p-6">
+      <section id="alerts" className="flex scroll-mt-28 flex-col gap-3 rounded-[20px] bg-panel p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-extrabold">Alerts {unread ? <span className="badge-warn ml-1">{unread} new</span> : null}</h2>
+          <h2 className="dash-h2 font-display text-heading">Alerts {unread ? <span className="badge-warn ml-1">{unread} new</span> : null}</h2>
           {unread ? <form action={markAlertsRead}><button className="btn-outline min-h-[44px] px-3">Mark all read</button></form> : null}
         </div>
         {alerts.length === 0 ? <p className="text-sm text-ink-muted">No alerts yet. Save a search, or a funding programme to your wishlist, and we&apos;ll tell you what&apos;s new.</p> : alerts.map((a) => (
@@ -69,10 +88,10 @@ export default async function AccountPage() {
       {/* Invites (src/lib/referrals.ts): the free days land only after the invited person pays, so
           this is the one place on the site that may promise them. */}
       {invite.code && invite.days ? (
-        <section id="invite" className="card flex scroll-mt-28 flex-col gap-3 p-6">
+        <section id="invite" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-col gap-3 p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
-              <h2 className="text-lg font-extrabold">Invite a friend, both get {invite.days} free days</h2>
+              <h2 className="dash-h2 font-display text-heading">Invite a friend, both get {invite.days} free days</h2>
               <p className="text-sm text-ink-muted">
                 Send your link. When someone who joins through it pays for their first membership, {invite.days} days are added to your membership and {invite.days} to theirs. There is no limit.
               </p>
@@ -103,8 +122,8 @@ export default async function AccountPage() {
 
       {/* Prices this member watches (src/lib/watches.ts): the bell on /prices */}
       {viewer.isMember ? (
-        <section id="watching" className="card flex scroll-mt-28 flex-col gap-3 p-6">
-          <h2 className="text-lg font-extrabold">Prices you watch ({watches.length})</h2>
+        <section id="watching" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-col gap-3 p-6">
+          <h2 className="dash-h2 font-display text-heading">Prices you watch ({watches.length})</h2>
           {watches.length === 0 ? (
             <p className="text-sm text-ink-muted">Tap the bell beside any product on <Link href="/prices" className="font-bold">Markets and Prices</Link> and we text you when its price moves or a new supplier starts selling it.</p>
           ) : (
@@ -132,9 +151,9 @@ export default async function AccountPage() {
       ) : null}
 
       {/* The weekly "what's new" text (src/lib/jobs.ts weeklyDigest): only for those who turn it on */}
-      <section id="weekly" className="card flex scroll-mt-28 flex-wrap items-center justify-between gap-4 p-6">
+      <section id="weekly" className="rounded-[20px] bg-panel flex scroll-mt-28 flex-wrap items-center justify-between gap-4 p-6">
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
-          <h2 className="text-lg font-extrabold">Weekly SMS: what&apos;s new</h2>
+          <h2 className="dash-h2 font-display text-heading">Weekly SMS: what&apos;s new</h2>
           <p className="text-sm text-ink-muted">
             {user.phone
               ? user.digestSms ? `On. Every Monday we text ${user.phone} what was added that week: new funding, suppliers, business ideas and tips. Nothing is sent in a week with nothing new.` : "One short text a week, on Monday: new funding, suppliers, business ideas and tips. Free, and you can turn it off any time."
@@ -150,8 +169,8 @@ export default async function AccountPage() {
       </section>
 
       <div className="flex flex-wrap items-start gap-6">
-        <section className="card flex min-w-0 flex-[2_1_520px] flex-col gap-3 p-6">
-          <h2 id="wishlist" className="scroll-mt-28 text-lg font-extrabold">Wishlist ({saved.length})</h2>
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[2_1_520px] flex-col gap-3 p-6">
+          <h2 id="wishlist" className="dash-h2 scroll-mt-28 font-display text-heading">Wishlist ({saved.length})</h2>
           {saved.length === 0 ? <p className="text-sm text-ink-muted">Tap the ♡ on any business, machine, supplier or other listing to keep it here.</p> : saved.map((s) => (
             <div key={s.contentItemId} className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
               <span className="flex flex-col">
@@ -172,15 +191,15 @@ export default async function AccountPage() {
           ))}
         </section>
 
-        <section className="card flex min-w-0 flex-[1_1_340px] flex-col gap-3 p-6">
-          <h2 className="text-lg font-extrabold">Collections</h2>
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_340px] flex-col gap-3 p-6">
+          <h2 className="dash-h2 font-display text-heading">Collections</h2>
           <p className="text-sm text-ink-muted">Group what you need for one plan, e.g. &ldquo;Bakery in Mukono&rdquo;.</p>
           <form action={createCollection} className="flex gap-2">
             <input name="name" required maxLength={80} placeholder="New collection name" aria-label="New collection name" className="input min-h-[44px] flex-1" />
             <button className="btn-primary min-h-[44px]">Create</button>
           </form>
           {collections.map((c) => (
-            <details key={c.id} className="rounded-xl border border-line p-3">
+            <details key={c.id} className="rounded-2xl bg-surface/80 p-3">
               <summary className="cursor-pointer font-bold">{c.name} <span className="font-normal text-ink-muted">({c.items.length})</span></summary>
               <ul className="mt-2 flex flex-col gap-1.5 text-sm">
                 {c.items.map((i) => (
@@ -197,8 +216,8 @@ export default async function AccountPage() {
       </div>
 
       <div className="flex flex-wrap items-start gap-6">
-        <section className="card flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-6">
-          <h2 id="searches" className="scroll-mt-28 text-lg font-extrabold">Saved searches</h2>
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-6">
+          <h2 id="searches" className="dash-h2 scroll-mt-28 font-display text-heading">Saved searches</h2>
           <p className="text-sm text-ink-muted">With alerts on, we tell you here{user.phone ? ", and by SMS," : ""} when something new matches (at most one text a day).</p>
           {searches.length === 0 ? <p className="text-sm text-ink-muted">Run a search and choose &ldquo;Save this search&rdquo;.</p> : searches.map((s) => (
             <div key={s.id} className="flex items-center justify-between gap-3 border-t border-line pt-3">
@@ -211,8 +230,8 @@ export default async function AccountPage() {
             </div>
           ))}
         </section>
-        <section className="card flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-6">
-          <h2 className="text-lg font-extrabold">Saved calculations</h2>
+        <section className="rounded-[20px] bg-panel flex min-w-0 flex-[1_1_420px] flex-col gap-3 p-6">
+          <h2 className="dash-h2 font-display text-heading">Saved calculations</h2>
           {calculations.length === 0 ? <p className="text-sm text-ink-muted">Results you save from calculators appear here, tied to the rule version used.</p> : calculations.map((c) => (
             <div key={c.id} className="flex justify-between gap-3 border-t border-line pt-3 text-sm">
               <Link href={itemHref(c.toolVersion.tool.contentItem)} className="font-bold">{c.label ?? c.toolVersion.tool.contentItem.title}</Link>
@@ -221,6 +240,7 @@ export default async function AccountPage() {
           ))}
         </section>
       </div>
+    </div>
     </div>
   );
 }

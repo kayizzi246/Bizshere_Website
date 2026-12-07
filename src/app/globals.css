@@ -20,6 +20,9 @@
   --warn-bg: 255 248 197; --warn-fg: 154 103 0;
   --bad-bg: 255 235 233; --bad-fg: 207 34 46;
   --info-bg: 246 248 250; --info-fg: 71 78 86;
+  /* Dashboards (7 Dec 2026, from the client's "Promage" reference): a warm canvas behind them and a slightly
+     lighter warm fill for their cards. Buttons, links and highlights stay the brand blue. */
+  --canvas: 237 230 224; --panel: 245 241 237;
   /* One font on the whole site (client, 27 Nov 2026: "fonts match"): headings, navigation and titles use Inter
      too, so Manrope is no longer downloaded. Everything that asks for --font-heading gets Inter. */
   --font-heading: var(--font-inter);
@@ -37,6 +40,7 @@
   --warn-bg: 66 50 14; --warn-fg: 252 211 120;
   --bad-bg: 74 28 24; --bad-fg: 252 170 156;
   --info-bg: 39 39 42; --info-fg: 212 212 216;
+  --canvas: 12 12 14; --panel: 24 24 27;
 }
 
 @layer tailwind-base {
@@ -1003,3 +1007,10 @@ main :is(h1, h2, h3).head-mixed:not([data-soft]) {
 main .help-panel h3.help-title { font-size: 22px !important; line-height: 1.15 !important; }
 @media (min-width: 640px) { main .help-panel h3.help-title { font-size: 28px !important; } }
 @media (min-width: 1024px) { main .help-panel h3.help-title { font-size: 32px !important; } }
+
+/* ── Dashboards (7 Dec 2026, client reference "Promage"): a large page title and bigger card titles than the
+   admin's compact headings. Used on /admin, /supplier, /expert and /account. ── */
+:is(#admin-shell, main) h1.dash-title { font-size: 26px !important; line-height: 1.1 !important; letter-spacing: -0.02em !important; }
+@media (min-width: 1024px) { :is(#admin-shell, main) h1.dash-title { font-size: 32px !important; } }
+:is(#admin-shell, main) h2.dash-h2 { font-size: 17px !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
+:is(#admin-shell, main) h2.dash-h2-lg { font-size: 21px !important; line-height: 1.2 !important; letter-spacing: -0.015em !important; }

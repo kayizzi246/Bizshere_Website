@@ -76,65 +76,75 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   // Drop section titles left with nothing under them.
   const items: NavItem[] = visible.filter((it, n) => !("section" in it) || (visible[n + 1] && !("section" in visible[n + 1]))).map(({ area: _area, ...it }: Gated) => it as NavItem);
   const initials = (user.name ?? "A").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const role = user.superAdmin ? "Super admin" : "Sub-admin";
   const userCard = (
     <div className="flex items-center gap-3 px-1">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-ink">{initials}</span>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[12px] font-bold text-white">{initials}</span>
       <span className="flex min-w-0 flex-col leading-tight">
-        <span className="truncate text-[12.5px] font-semibold text-white">{user.name}</span>
-        <span className="text-[11px] text-white/50">{user.superAdmin ? "Super admin" : "Sub-admin"}</span>
+        <span className="truncate text-[13px] font-semibold text-white">{user.name}</span>
+        <span className="text-[11.5px] text-white/55">{role}</span>
       </span>
     </div>
   );
 
+  // Redesigned 7 Dec 2026 from the client's "Promage" reference: a near-black sidebar with the page you
+  // are on as a white pill, a white "Add content" pill, and round search, theme and profile pills on a
+  // warm canvas. The brand blue stays the main colour.
   return (
-    <div id="admin-shell" className={`min-h-screen bg-page text-ink lg:flex ${theme === "dark" ? "theme-dark" : ""}`}>
+    <div id="admin-shell" className={`min-h-screen bg-canvas text-ink lg:flex ${theme === "dark" ? "theme-dark" : ""}`}>
       <Suspense fallback={null}><NavProgress /></Suspense>
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[236px] lg:shrink-0 lg:flex-col lg:bg-brand-deep">
-        <div className="flex h-14 items-center gap-2 px-4">
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[264px] lg:shrink-0 lg:flex-col lg:bg-navy">
+        <div className="flex h-[76px] items-center gap-2 px-6">
           <Logo href="/admin" light sub="Admin" />
         </div>
         {canContent ? (
-          <div className="mx-3 mb-2 flex flex-col gap-1.5">
-            <Link href="/admin/content/new" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-accent text-[12.5px] font-semibold text-[#1F2328] hover:bg-white hover:text-[#1F2328]">
-              <Icon name="plus" className="h-4 w-4" />Add content
+          <div className="mx-4 mb-3 mt-2 flex flex-col gap-2">
+            <Link href="/admin/content/new" className="inline-flex h-[52px] items-center gap-3 rounded-full bg-white pl-1.5 pr-5 text-[14px] font-medium text-[#1F2328] hover:bg-white/90 hover:text-[#1F2328]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white"><Icon name="plus" className="h-5 w-5" /></span>Add content
             </Link>
             {/* Many at once, from a spreadsheet (17 Nov 2026). Quiet beside Add content: it is the
                 second thing you reach for, not the first. */}
-            <Link href="/admin/import" className="inline-flex h-8 items-center justify-center gap-2 rounded-lg text-[12px] font-semibold text-white/70 ring-1 ring-white/20 hover:bg-white/10 hover:text-white">
+            <Link href="/admin/import" className="inline-flex h-9 items-center justify-center gap-2 rounded-full text-[12.5px] font-medium text-white/70 ring-1 ring-white/20 hover:bg-white/10 hover:text-white">
               <Icon name="files" className="h-4 w-4" />Import a spreadsheet
             </Link>
           </div>
         ) : <span className="mb-2" />}
-        <div className="flex-1 overflow-y-auto px-2.5 pb-4">
+        <div className="flex-1 overflow-y-auto px-4 pb-4">
           <Suspense fallback={null}><SideNav items={items} dark /></Suspense>
         </div>
-        <div className="flex flex-col gap-1 border-t border-white/10 p-3">
-          <Link href="/" target="_blank" className="flex h-10 items-center gap-3 rounded-lg px-3 text-[12.5px] font-medium text-white/70 hover:bg-white/[0.06] hover:text-white">
+        <div className="flex flex-col gap-1 border-t border-white/10 p-4">
+          <Link href="/" target="_blank" className="flex h-10 items-center gap-3 rounded-full px-3.5 text-[13px] font-medium text-white/75 hover:bg-white/[0.07] hover:text-white">
             <Icon name="external" className="h-4 w-4" />View website
           </Link>
-          <div className="mt-1 rounded-lg bg-white/[0.06] p-2">{userCard}</div>
-          <SignOutButton className="text-white/70 hover:bg-white/[0.06] hover:text-white" />
+          <SignOutButton className="rounded-full text-white/75 hover:bg-white/[0.07] hover:text-white" />
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Solid, not frosted: a backdrop filter would trap the phone menu panel inside this bar */}
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 sm:px-6 lg:h-14 lg:px-6">
-          <Suspense fallback={null}><MobileNav items={items} footer={<>{userCard}<SignOutButton className="mt-3 text-white/70 hover:bg-white/[0.06] hover:text-white" /></>} /></Suspense>
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2.5 border-b border-heading/10 bg-canvas px-4 sm:px-6 lg:h-[76px] lg:gap-3 lg:px-8">
+          <Suspense fallback={null}><MobileNav items={items} footer={<>{userCard}<SignOutButton className="mt-3 rounded-full text-white/70 hover:bg-white/[0.07] hover:text-white" /></>} /></Suspense>
           <span className="lg:hidden"><Logo full href="/admin" /></span>
-          <form action="/admin/content" role="search" className={`ml-auto hidden h-9 w-full max-w-sm items-center gap-2 rounded-lg border border-line bg-page px-3 focus-within:border-brand focus-within:bg-surface lg:ml-0 ${canContent ? "sm:flex" : ""}`}>
+          <form action="/admin/content" role="search" className={`ml-auto hidden h-11 w-full max-w-md items-center gap-2.5 rounded-full bg-surface px-5 ring-brand focus-within:ring-2 ${canContent ? "sm:flex" : ""}`}>
             <Icon name="search" className="h-4 w-4 shrink-0 text-ink-muted" />
-            <input name="q" type="search" placeholder="Search content…" aria-label="Search content" className="w-full bg-transparent text-ink outline-none placeholder:text-ink-muted" />
+            <input name="q" type="search" placeholder="Search for anything…" aria-label="Search content" className="w-full bg-transparent text-ink outline-none placeholder:text-ink-muted" />
           </form>
-          <div className="ml-auto flex items-center gap-2">
+          <div className={`flex items-center gap-2 lg:gap-3 ${canContent ? "ml-auto sm:ml-0" : "ml-auto"}`}>
             <ThemeToggle initial={theme} />
-            {canContent ? <Link href="/admin/content/new" aria-label="Add content" className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-deep hover:text-white lg:hidden">
+            {canContent ? <Link href="/admin/content/new" aria-label="Add content" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-deep hover:text-white lg:hidden">
               <Icon name="plus" className="h-4 w-4" />
             </Link> : null}
+            <Link href="/admin/account" className="hidden h-11 items-center gap-3 rounded-full bg-surface py-1 pl-1 pr-5 text-ink hover:text-ink hover:ring-2 hover:ring-brand/30 md:flex">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[12px] font-bold text-white">{initials}</span>
+              <span className="flex min-w-0 flex-col leading-tight">
+                <span className="max-w-[140px] truncate text-[13px] font-semibold text-heading">{user.name}</span>
+                <span className="text-[11.5px] text-ink-muted">{role}</span>
+              </span>
+            </Link>
           </div>
         </header>
         {/* Left-aligned to the sidebar (no centring), so wide screens don't open a gap beside it */}
-        <main className="flex w-full min-w-0 max-w-[1600px] flex-col gap-3.5 px-3.5 pb-12 pt-4 sm:px-5 lg:gap-4 lg:px-6 lg:pt-5">{children}</main>
+        <main className="flex w-full min-w-0 max-w-[1600px] flex-col gap-4 px-3.5 pb-12 pt-5 sm:px-6 lg:gap-6 lg:px-8 lg:pt-7">{children}</main>
       </div>
     </div>
   );
