@@ -1114,3 +1114,5 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .partner-forms textarea.input { border-radius: 16px; padding-left: 14px; padding-right: 14px; }
 .partner-forms button[aria-haspopup="listbox"]:not([class*="rounded-full"]) { border-radius: 9999px; padding-left: 16px; padding-right: 10px; }
 .partner-forms :is(input[type="checkbox"], input[type="radio"]) { accent-color: #0969da; }
+/* The partner join card (SplitShell card): the phone step's field and buttons as pills too. Radius only, so the phone icon's padding stays. */
+.join-card :is(input.input, .btn-primary, .btn-outline) { border-radius: 9999px; }
