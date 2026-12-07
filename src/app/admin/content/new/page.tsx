@@ -62,8 +62,8 @@ export default async function NewContentPage({ searchParams }: { searchParams: {
     <>
       <div>
         <Link href="/admin/content/new" className="text-sm">← Add something else</Link>
-        <h1 className="flex items-center gap-2.5 font-display text-[19px] font-extrabold tracking-tight text-heading">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: SERVICE_STYLE[dir.type].soft, color: SERVICE_STYLE[dir.type].colour }}><Icon name={iconOf(dir.type)} className="h-5 w-5" /></span>
+        <h1 className="mt-2 flex items-center gap-3 font-display text-heading">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ background: SERVICE_STYLE[dir.type].soft, color: SERVICE_STYLE[dir.type].colour }}><Icon name={iconOf(dir.type)} className="h-5 w-5" /></span>
           New {SERVICE_STYLE[dir.type].name.toLowerCase()}
         </h1>
         <p className="text-sm text-ink-muted">Fill in what you know. Only fields with * are needed.</p>

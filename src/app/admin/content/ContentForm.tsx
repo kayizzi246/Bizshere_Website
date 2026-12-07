@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import type { ContentType } from "@prisma/client";
 import { directoryFor, FREE_TYPES, FUNDER, FUNDER_KIND, isMemberOnly, MAIN, PROVIDER, RELATIONSHIP_TYPES, type Field } from "@/lib/content-fields";
@@ -64,20 +65,19 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
     ["s-publish", "Who can see it"],
     ["s-advanced", "Advanced settings"],
   ];
+  /** A section's place on the form, for its number (the same as in "On this form"). */
+  const no = (id: string) => nav.findIndex(([i]) => i === id) + 1;
   const linkSelect = dir.link ? <Select name={dir.link.field} label={dir.link.label} defaultValue={v(dir.link.field)} error={err(dir.link.field)} options={[{ value: "", label: values?.id ? "Keep the current one" : "Create a new one" }, ...options.link]} /> : null;
 
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start">
-      <nav aria-label="Form sections" className="hidden flex-col gap-0.5 lg:sticky lg:top-6 lg:flex">
-        <span className="mb-1 px-2 text-[11px] font-bold uppercase tracking-widest text-ink-muted">On this form</span>
-        {nav.map(([id, label]) => <a key={id} href={`#${id}`} className="rounded-md px-2 py-1.5 text-[12.5px] text-ink-soft hover:bg-surface hover:text-brand">{label}</a>)}
-      </nav>
+    <form action={action} className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <FormNav nav={nav} />
       <div className="flex min-w-0 flex-col gap-5">
       <input type="hidden" name="contentType" value={type} />
       {values.id ? <input type="hidden" name="id" value={values.id} /> : null}
       {state?.errors ? <p role="alert" className="rounded-xl bg-bad-bg p-4 text-sm font-semibold text-bad-fg">{err("form") ?? "Please fix the highlighted fields."}</p> : null}
 
-      <Section id="s-name" title="Basics">
+      <Section n={no("s-name")} id="s-name" title="Basics">
         <Row><Input name="title" label={`${lb.title ?? "Title"} *`} defaultValue={v("title")} error={err("title")} required /></Row>
         {type === "BUSINESS_TIP" || dir.hideShortSummary ? null : <TextArea name="shortSummary" label={lb.shortSummary ?? "Short summary"} help="One or two lines, shown on its card in the list." defaultValue={v("shortSummary")} rows={2} />}
         <TextArea name="overview" label={lb.overview ?? "Overview"} defaultValue={v("overview")} rows={type === "BUSINESS_TIP" ? 8 : 4} error={err("overview")} />
@@ -89,7 +89,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
       </Section>
 
       {dir.link && !linkAdvanced ? (
-        <Section id="s-link" title={dir.link.label}>
+        <Section n={no("s-link")} id="s-link" title={dir.link.label}>
           <Row>
             {linkSelect}
             {values?.id ? null : <Input name="linkNew" label={`New ${dir.link.label.toLowerCase()} name`} defaultValue="" help={`Leave empty to use the ${(lb.title ?? "title").toLowerCase()}.`} />}
@@ -106,19 +106,19 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
       ) : null}
 
       {mainFields.length ? (
-        <Section id={slug(MAIN)} title={mainTitle} note={lb.mainNote ?? "Key facts at the top of the public page."}>
+        <Section n={no(slug(MAIN))} id={slug(MAIN)} title={mainTitle} note={lb.mainNote ?? "Key facts at the top of the public page."}>
           <div className="flex flex-wrap gap-3.5">{mainFields.map(field)}</div>
         </Section>
       ) : null}
 
       {providerFields.length ? (
-        <Section id={slug(PROVIDER)} title={PROVIDER} note="Shown to members under Where to buy. Link a supplier who is already on the site, or type the provider's details. Anything typed here is shown instead of the supplier's own.">
+        <Section n={no(slug(PROVIDER))} id={slug(PROVIDER)} title={PROVIDER} note="Shown to members under Where to buy. Link a supplier who is already on the site, or type the provider's details. Anything typed here is shown instead of the supplier's own.">
           <div className="flex flex-wrap gap-3.5">{providerFields.map(field)}</div>
         </Section>
       ) : null}
 
       {newSupplier ? (
-        <Section id="s-products" title="Products they sell" note="Optional. Add their products now: a name is enough, the price, pack and photo can come later.">
+        <Section n={no("s-products")} id="s-products" title="Products they sell" note="Optional. Add their products now: a name is enough, the price, pack and photo can come later.">
           {err("products") ? <p role="alert" className="text-sm font-semibold text-bad-fg">{err("products")}</p> : null}
           <NewSupplierProducts />
         </Section>
@@ -132,7 +132,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
       ) : null}
 
       {dir.children?.map((c) => (
-        <Section key={c.key} id={slug(c.label)} title={c.label}>
+        <Section key={c.key} n={no(slug(c.label))} id={slug(c.label)} title={c.label}>
           <TextArea name={`c_${c.key}`} label={c.label} help={c.help} defaultValue={v(`c_${c.key}`)} rows={8} error={err(c.key)} mono />
         </Section>
       ))}
@@ -152,7 +152,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
         const broken = fields.some((f) => err(f.name));
         const count = fields.length;
         return (
-          <Fold id="s-more" title="More details" note={lb.moreNote ?? `Optional — ${count} more field${count === 1 ? "" : "s"}. Shown on the public page when filled.`} open={filled || broken}>
+          <Fold n={no("s-more")} id="s-more" title="More details" note={lb.moreNote ?? `Optional — ${count} more field${count === 1 ? "" : "s"}. Shown on the public page when filled.`} open={filled || broken}>
             <div className="flex flex-col gap-6">
               {groups.map(([g, fs]) => (
                 <div key={g} className="flex flex-col gap-3">
@@ -167,7 +167,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
 
       {/* Free directories (news, useful websites, business tips) are always public: no access choice shown. */}
       {FREE_TYPES.has(type) ? null : (
-        <Section id="s-publish" title="Who can see it" note="Live or draft is chosen next to Save, at the bottom of the screen.">
+        <Section n={no("s-publish")} id="s-publish" title="Who can see it" note="Live or draft is chosen next to Save, at the bottom of the screen.">
           <Row>
             <Select name="accessLevel" label="Who sees the full details?" defaultValue={v("accessLevel") || "PREVIEW"} error={err("accessLevel")} options={[
               { value: "PREVIEW", label: "Members only; everyone sees a preview" }, { value: "PUBLIC", label: "Everyone, free" }, { value: "MEMBERS", label: "Members only, with no preview" },
@@ -176,7 +176,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
         </Section>
       )}
 
-      <Fold id="s-advanced" title="Advanced settings" note="You can usually leave these alone." open={advancedOpen} hidden={dir.simpleForm}>
+      <Fold n={no("s-advanced")} id="s-advanced" title="Advanced settings" note="You can usually leave these alone." open={advancedOpen} hidden={dir.simpleForm}>
         <Row><Input name="slug" label="Web address (slug)" defaultValue={v("slug")} error={err("slug")} help="Leave empty to build it from the name." /></Row>
         {linkAdvanced ? <div className="flex flex-col gap-1"><Row>{linkSelect}</Row><span className="text-xs text-ink-muted">{linkAdvanced}</span></div> : null}
         <Row>
@@ -196,11 +196,11 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
       </Fold>
 
       {/* Always in view at the bottom of the screen: where the page goes, and Save */}
-      <div className="sticky bottom-0 z-20 -mx-1 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface/95 p-3 shadow-[0_-8px_24px_rgb(7_26_51/0.08)] backdrop-blur sm:mx-0">
-        <label className="flex min-w-0 flex-1 items-center gap-2.5 text-sm font-bold text-heading">
+      <div className="sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-2.5 rounded-[26px] bg-surface p-2 pl-4 shadow-[0_12px_40px_-8px_rgb(0_0_0/0.25)] ring-1 ring-line sm:rounded-full sm:p-2 sm:pl-5">
+        <label className="flex min-w-0 flex-1 items-center gap-2.5 text-[13px] font-semibold text-heading">
           <span className="shrink-0">Show it:</span>
           <select name="publicationStatus" defaultValue={v("publicationStatus") || "PUBLISHED"} aria-invalid={Boolean(err("publicationStatus"))}
-            className="input min-h-[46px] min-w-0 max-w-[280px] flex-1 font-semibold">
+            className="input min-h-[44px] min-w-0 max-w-[280px] flex-1 font-semibold">
             <option value="PUBLISHED">Live on the website</option>
             <option value="DRAFT">Draft: not on the website</option>
             <option value="IN_REVIEW">Waiting for a check</option>
@@ -263,24 +263,109 @@ function FieldInput({ f: raw, value, error, member, options }: { f: Field; value
 const titleWord = (o: string) => { if (/[a-z]/.test(o)) return o; const w = o.replace(/_/g, " ").toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1); };
 
 /** A section that stays closed until it is wanted. Its fields are sent with the form either way. */
-function Fold({ id, title, note, open, hidden, children }: { id: string; title: string; note?: string; open?: boolean; hidden?: boolean; children: React.ReactNode }) {
+/**
+ * "On this form" (7 Dec 2026, client: "make the content directory sticky"): on a computer, a numbered list
+ * beside the form that stays in view below the top bar while the form scrolls; on phones and tablets, a row
+ * of chips that sticks under the top bar. Either way the section on screen is lit, and a tap jumps to it.
+ */
+function FormNav({ nav }: { nav: [string, string][] }) {
+  const [on, setOn] = useState(nav[0]?.[0]);
+  useEffect(() => {
+    // The lit section is the last one whose top has passed a line a third of the way down the screen.
+    const pick = () => {
+      const line = window.innerHeight / 3;
+      let current = nav[0]?.[0];
+      for (const [id] of nav) {
+        const el = document.getElementById(id);
+        if (el && !el.hidden && el.getBoundingClientRect().top <= line) current = id;
+      }
+      // At the very bottom, the last section is the one being read
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = nav.filter(([id]) => !document.getElementById(id)?.hidden).at(-1)?.[0] ?? current;
+      setOn(current);
+    };
+    pick();
+    window.addEventListener("scroll", pick, { passive: true });
+    window.addEventListener("resize", pick);
+    return () => { window.removeEventListener("scroll", pick); window.removeEventListener("resize", pick); };
+  }, [nav]);
+  // Keep the lit chip in view on phones
+  useEffect(() => { document.getElementById(`chip-${on}`)?.scrollIntoView({ block: "nearest", inline: "center" }); }, [on]);
+
+  const go = (e: React.MouseEvent, id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    if (el instanceof HTMLDetailsElement) el.open = true;
+    el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
+  };
+
+  return (
+    <>
+      {/* Computer: sticky numbered list */}
+      <nav aria-label="On this form" className="hidden rounded-[20px] bg-panel p-3 lg:sticky lg:top-[100px] lg:flex lg:flex-col lg:gap-0.5">
+        <span className="px-2.5 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">On this form</span>
+        {nav.map(([id, label], n) => {
+          const lit = id === on;
+          return (
+            <a key={id} href={`#${id}`} onClick={(e) => go(e, id)} aria-current={lit ? "true" : undefined}
+              className={`group flex items-center gap-2.5 rounded-full px-2 py-1.5 text-[13px] transition-colors ${lit ? "bg-surface font-semibold text-brand hover:text-brand" : "text-ink-soft hover:bg-surface/70 hover:text-heading"}`}>
+              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors ${lit ? "bg-brand text-white" : "bg-surface text-ink-muted group-hover:text-heading"}`}>{n + 1}</span>
+              <span className="min-w-0 truncate">{label}</span>
+            </a>
+          );
+        })}
+      </nav>
+      {/* Phones and tablets: sticky row of chips under the top bar */}
+      <nav aria-label="On this form" className="sticky top-16 z-20 -mx-3.5 bg-canvas/95 px-3.5 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+        <div className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {nav.map(([id, label], n) => {
+            const lit = id === on;
+            return (
+              <a key={id} id={`chip-${id}`} href={`#${id}`} onClick={(e) => go(e, id)} aria-current={lit ? "true" : undefined}
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3.5 text-[12.5px] font-medium ${lit ? "bg-brand text-white hover:text-white" : "bg-surface text-ink-soft hover:text-heading"}`}>
+                <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10.5px] font-semibold ${lit ? "bg-white/20" : "bg-page"}`}>{n + 1}</span>{label}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+    </>
+  );
+}
+
+/** The numbered circle and title at the top of a section, matching its place in "On this form". */
+function SectionHead({ n, title, note }: { n?: number; title: string; note?: string }) {
+  return (
+    <span className="flex items-start gap-3">
+      {n ? <span className="mt-px flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand font-display text-[13px] font-semibold text-white">{n}</span> : null}
+      <span className="flex min-w-0 flex-col gap-0.5 pt-1">
+        <h2 className="dash-h2 font-display text-heading">{title}</h2>
+        {note ? <span className="text-[12.5px] text-ink-muted">{note}</span> : null}
+      </span>
+    </span>
+  );
+}
+
+/** A section that stays closed until it is wanted. Its fields are sent with the form either way. */
+function Fold({ id, n, title, note, open, hidden, children }: { id: string; n?: number; title: string; note?: string; open?: boolean; hidden?: boolean; children: React.ReactNode }) {
   // `hidden`: the section is taken off the form visually, but its inputs still submit their current
   // values, so hiding "Advanced settings" never wipes the slug, dates or categories on save.
   return (
-    <details id={id} open={open} hidden={hidden} className="group/fold scroll-mt-20 rounded-2xl border border-line bg-surface [&>summary::-webkit-details-marker]:hidden">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:px-6 sm:py-5">
-        <span className="flex flex-col gap-0.5"><span className="text-base font-extrabold text-heading">{title}</span>{note ? <span className="text-[12.5px] text-ink-muted">{note}</span> : null}</span>
-        <span aria-hidden className="text-lg text-ink-muted transition group-open/fold:rotate-90">›</span>
+    <details id={id} open={open} hidden={hidden} className="group/fold scroll-mt-[150px] rounded-[20px] bg-panel lg:scroll-mt-[100px] [&>summary::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-6">
+        <SectionHead n={n} title={title} note={note} />
+        <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-ink-muted transition group-open/fold:rotate-90 group-hover/fold:text-brand">›</span>
       </summary>
-      <div className="flex flex-col gap-4 border-t border-line p-4 sm:p-6">{children}</div>
+      <div className="flex flex-col gap-4 px-4 pb-5 sm:px-6 sm:pb-6">{children}</div>
     </details>
   );
 }
 
-function Section({ id, title, note, children }: { id: string; title: string; note?: string; children: React.ReactNode }) {
+function Section({ id, n, title, note, children }: { id: string; n?: number; title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="flex scroll-mt-20 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
-      <div className="flex flex-col gap-0.5"><h2 className="text-base font-extrabold text-heading">{title}</h2>{note ? <p className="text-[12.5px] text-ink-muted">{note}</p> : null}</div>
+    <section id={id} className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-6 lg:scroll-mt-[100px]">
+      <SectionHead n={n} title={title} note={note} />
       {children}
     </section>
   );
@@ -320,10 +405,13 @@ function Checks({ name, legend, options, checked }: { name: string; legend: stri
   if (!options.length) return null;
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-sm font-bold text-ink-soft">{legend}</legend>
-      <div className="flex max-h-48 flex-wrap gap-x-5 gap-y-2 overflow-y-auto">
+      <legend className="mb-1.5 text-[12.5px] font-semibold text-heading">{legend}</legend>
+      {/* Tappable pills that turn blue when ticked (7 Dec 2026) */}
+      <div className="flex max-h-52 flex-wrap gap-1.5 overflow-y-auto">
         {options.map((o) => (
-          <label key={o.value} className="flex items-center gap-2 text-sm capitalize"><input type="checkbox" name={name} value={o.value} defaultChecked={checked.includes(o.value)} className="h-4 w-4 accent-brand" />{o.label}</label>
+          <label key={o.value} className="flex cursor-pointer items-center gap-2 rounded-full bg-surface py-1.5 pl-2.5 pr-3.5 text-[12.5px] capitalize text-ink-soft ring-1 ring-line transition-colors hover:ring-brand/50 has-[:checked]:bg-brand-tint has-[:checked]:font-medium has-[:checked]:text-brand-dark has-[:checked]:ring-brand/40 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand">
+            <input type="checkbox" name={name} value={o.value} defaultChecked={checked.includes(o.value)} className="h-4 w-4 rounded accent-brand" />{o.label}
+          </label>
         ))}
       </div>
     </fieldset>
@@ -331,5 +419,5 @@ function Checks({ name, legend, options, checked }: { name: string; legend: stri
 }
 function Submit() {
   const { pending } = useFormStatus();
-  return <button disabled={pending} className="btn-primary min-h-[50px] px-7">{pending ? "Saving…" : "Save"}</button>;
+  return <button disabled={pending} className="btn-primary min-h-[46px] w-full px-8 sm:w-auto">{pending ? "Saving…" : "Save"}</button>;
 }
