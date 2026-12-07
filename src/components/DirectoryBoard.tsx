@@ -372,7 +372,7 @@ function FundRow({ i, n }: { i: BrowseListing; n: number }) {
             <WishlistHeart id={i.id} className="!h-7 !w-7 border border-line" />
           </span>
         </div>
-        <Link href={i.href} className={`w-fit text-[15px] font-[900] leading-snug tracking-[-0.015em] hover:underline sm:text-[16px] ${t.name}`}>{title}</Link>
+        <Link href={i.href} className={`w-fit text-[15px] font-semibold leading-snug tracking-[-0.015em] hover:underline sm:text-[16px] ${t.name}`}>{title}</Link>
         {/* One line under the name: the funder, or what the fund is for when they share a name */}
         {funder ?? purpose ?? i.summary ? <p data-size="" className="line-clamp-1 text-[12.5px] font-semibold text-heading">{funder ?? purpose ?? i.summary}</p> : null}
       </div>

@@ -276,7 +276,34 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
         <div className={`grid grid-cols-1 gap-4 lg:gap-6 ${canContent ? "xl:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" : ""}`}>
           <DashPanel title="Your website" note="Each row is one part of the website: add to it, manage it, or see it as visitors do."
             action={canContent ? <Pill href="/admin/content">All content <span aria-hidden>→</span></Pill> : undefined}>
-            <div className="-mx-1 overflow-x-auto px-1">
+            {/* Phones: one card per part of the website, with everything the table row has */}
+            <ul className="flex flex-col gap-2 sm:hidden">
+              {rows.map((r) => (
+                <li key={r.type} className="flex flex-col gap-3 rounded-2xl bg-surface p-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-panel text-brand"><Icon name={iconOf(r.type)} className="h-4 w-4" /></span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-[14px] font-medium text-heading">{r.title}</span>
+                      <span className="nums text-[12px] text-ink-muted">{r.live} on the website{r.drafts ? ` · ${r.drafts} draft${r.drafts === 1 ? "" : "s"}` : ""}</span>
+                    </span>
+                    <ProgressRing value={r.pct} size={40} />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {r.live + r.drafts === 0 ? <StatusPill tone="grey">Empty</StatusPill> : r.drafts ? <StatusPill tone="amber">Has drafts</StatusPill> : <StatusPill tone="green">Up to date</StatusPill>}
+                    <Link href={`/admin/content/new?type=${r.type}`} aria-label={`Add to ${r.title}`} className="ml-auto inline-flex h-9 items-center gap-1 rounded-full bg-brand px-3.5 text-[12.5px] font-semibold text-white hover:text-white"><Icon name="plus" className="h-3.5 w-3.5" />Add</Link>
+                    <Link href={`/admin/content?type=${r.type}`} className="inline-flex h-9 items-center rounded-full bg-panel px-3.5 text-[12.5px] font-semibold text-ink">Manage</Link>
+                  </div>
+                </li>
+              ))}
+              {can("prices") ? (
+                <li className="flex items-center gap-3 rounded-2xl bg-surface p-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-panel text-brand"><Icon name="prices" className="h-4 w-4" /></span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1"><span className="text-[14px] font-medium text-heading">Market prices</span>{stalePrices ? <StatusPill tone="red">{stalePrices} out of date</StatusPill> : <StatusPill tone="green">Up to date</StatusPill>}</span>
+                  <Link href="/admin/prices" className="inline-flex h-9 items-center rounded-full bg-brand px-3.5 text-[12.5px] font-semibold text-white hover:text-white">Update</Link>
+                </li>
+              ) : null}
+            </ul>
+            <div className="-mx-1 hidden overflow-x-auto px-1 sm:block">
               <table className="w-full min-w-[640px] text-left text-[13.5px]">
                 <thead>
                   <tr className="border-b border-heading/10 text-[13.5px] text-heading">
