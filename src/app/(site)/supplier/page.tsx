@@ -68,7 +68,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
   });
 
   const input = "input min-h-[44px] w-full text-[13px]";
-  const label = "flex flex-col gap-1 text-[12.5px] font-semibold text-ink-soft";
+  const label = "flex flex-col gap-1.5 text-[12.5px] font-semibold text-heading";
   const signOut = <span className="w-32"><SignOutButton to="/supplier" className="border border-line bg-white text-ink-soft hover:border-brand" /></span>;
 
   if (suppliers.length === 0) {
@@ -88,7 +88,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
   }
 
   return (
-    <div className="bg-canvas pb-4">
+    <div className="partner-forms bg-canvas pb-4">
       {suppliers.map((s) => {
         const name = s.contentItem.title.replace(/^Sample:\s*/i, "");
         const count = (st: string) => s.listings.filter((l) => l.status === st).length;
@@ -124,7 +124,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
 
                   <DashCard Icon={Package} title={`My products (${s.listings.length})`} note={s.listings.length ? "Tap Change to edit one, or Remove to take it off your page." : undefined}>
                     {s.listings.length === 0 ? (
-                      <p className="rounded-2xl bg-page p-6 text-center text-[13px] text-ink-muted">You have no products yet. Add your first one above: it takes a minute.</p>
+                      <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-6 text-center text-[13px] text-ink-muted">You have no products yet. Add your first one above: it takes a minute.</p>
                     ) : (
                       <ul className="flex flex-col gap-2.5">
                         {s.listings.map((p) => {
@@ -184,7 +184,7 @@ export default async function SupplierPortal({ searchParams }: { searchParams: {
                   </DashCard>
 
                   <details className="rounded-[20px] bg-panel p-5 [&>summary::-webkit-details-marker]:hidden">
-                    <summary className="flex cursor-pointer list-none items-center gap-3 font-display text-[15px] font-bold text-heading"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-page text-ink-soft"><KeyRound aria-hidden className="h-5 w-5" /></span>Change my PIN</summary>
+                    <summary className="flex cursor-pointer list-none items-center gap-3 font-display text-[15px] font-bold text-heading"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brand"><KeyRound aria-hidden className="h-5 w-5" /></span>Change my PIN</summary>
                     <form action={changeMyPin} className="mt-4 flex flex-col gap-3">
                       <input type="hidden" name="back" value="/supplier" />
                       <label className={label}>New 4-digit PIN<input name="password" type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required autoComplete="new-password" className={`${input} tracking-[0.5em]`} /></label>
@@ -235,7 +235,7 @@ function ProductForm({ supplierId, product, input, label }: {
         <input name="priceMin" inputMode="numeric" defaultValue={num(product?.priceMin)} placeholder="e.g. 150,000" className={big} />
       </label>
 
-      <details open={more} className="rounded-xl bg-page p-3 [&>summary::-webkit-details-marker]:hidden">
+      <details open={more} className="rounded-[20px] bg-surface p-4 [&>summary::-webkit-details-marker]:hidden">
         <summary className="cursor-pointer list-none text-[13px] font-semibold text-brand">+ More details (optional): pack size, minimum order, description</summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className={label}>Pack or unit<input name="unit" placeholder="e.g. piece, 50 kg bag" defaultValue={product?.unit ?? ""} className={input} /></label>

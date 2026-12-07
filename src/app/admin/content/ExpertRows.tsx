@@ -9,8 +9,8 @@ export type JobRow = { id: string; title: string; client: string; show: boolean 
 export type ExpertRowsValue = { services: ServiceRow[]; jobs: JobRow[] };
 
 const box = "input min-h-[44px] w-full min-w-0";
-const label = "flex min-w-0 flex-col gap-1 text-[12px] font-semibold text-ink-soft";
-const remove = "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-bad-bg hover:text-bad-fg";
+const label = "flex min-w-0 flex-col gap-1.5 text-[12.5px] font-semibold text-heading";
+const remove = "mt-5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-bad-bg hover:text-bad-fg";
 
 /**
  * The Services and Jobs done tables on the expert form (client's template, 24 Nov 2026), typed and saved with the page.
@@ -18,7 +18,7 @@ const remove = "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg t
  * (saveExpertRows in actions.ts). `ex_loaded` lists the rows that were here when the form opened: of those, only the
  * ones taken off are deleted, so a service the expert adds meanwhile is never lost. Rows without a name are skipped.
  */
-export function ExpertRows({ initial }: { initial: ExpertRowsValue }) {
+export function ExpertRows({ initial, numbers = [0, 0] }: { initial: ExpertRowsValue; /** Their places in "On this form" (ContentForm) */ numbers?: [number, number] }) {
   const next = useRef(1000);
   const key = () => `n${next.current++}`;
   const [services, setServices] = useState(() => [...initial.services.map((s, n) => ({ key: `s${n}`, row: s })), ...(initial.services.length ? [] : [0, 1].map((n) => ({ key: `s${n}`, row: null as ServiceRow | null })))]);
@@ -31,12 +31,12 @@ export function ExpertRows({ initial }: { initial: ExpertRowsValue }) {
       {initial.services.map((s) => <input key={s.id} type="hidden" name="ex_loaded_service" value={s.id} />)}
       {initial.jobs.map((j) => <input key={j.id} type="hidden" name="ex_loaded_job" value={j.id} />)}
 
-      <section id="s-services" className="flex scroll-mt-20 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
-        <div className="flex flex-col gap-0.5"><h2 className="text-base font-extrabold text-heading">Services</h2><p className="text-[12.5px] text-ink-muted">Only the name is needed. Prices are shown to members only. Leave a row empty to skip it.</p></div>
+      <section id="s-services" className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-6 lg:scroll-mt-[100px]">
+        <Head n={numbers[0]} title="Services" note="Only the name is needed. Prices are shown to members only. Leave a row empty to skip it." />
         <ol className="flex flex-col gap-3">
           {services.map(({ key: k, row }, n) => (
-            <li key={k} className="flex items-start gap-3 rounded-xl border border-line p-3">
-              <span className="pt-3 text-sm font-bold text-ink-muted">{n + 1}</span>
+            <li key={k} className="flex items-start gap-3 rounded-2xl bg-surface p-3 sm:p-4">
+              <span className="mt-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-panel text-[12px] font-semibold text-ink-soft">{n + 1}</span>
               <div className="grid min-w-0 flex-1 gap-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
                 <input type="hidden" name="ex_service" value={k} />
                 <input type="hidden" name={`${k}_id`} value={row?.id ?? ""} />
@@ -57,12 +57,12 @@ export function ExpertRows({ initial }: { initial: ExpertRowsValue }) {
         <button type="button" onClick={() => setServices((all) => [...all, { key: key(), row: null }])} className="btn-outline w-fit gap-1.5 text-sm"><Plus aria-hidden className="h-4 w-4" />Add another service</button>
       </section>
 
-      <section id="s-jobs" className="flex scroll-mt-20 flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
-        <div className="flex flex-col gap-0.5"><h2 className="text-base font-extrabold text-heading">Jobs done</h2><p className="text-[12.5px] text-ink-muted">The job and the client it was done for. Choose No to keep one off the page. Jobs the expert sends in are approved in Expert work.</p></div>
+      <section id="s-jobs" className="flex scroll-mt-[150px] flex-col gap-5 rounded-[20px] bg-panel p-4 sm:p-6 lg:scroll-mt-[100px]">
+        <Head n={numbers[1]} title="Jobs done" note="The job and the client it was done for. Choose No to keep one off the page. Jobs the expert sends in are approved in Expert work." />
         <ol className="flex flex-col gap-3">
           {jobs.map(({ key: k, row }, n) => (
-            <li key={k} className="flex items-start gap-3 rounded-xl border border-line p-3">
-              <span className="pt-3 text-sm font-bold text-ink-muted">{n + 1}</span>
+            <li key={k} className="flex items-start gap-3 rounded-2xl bg-surface p-3 sm:p-4">
+              <span className="mt-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-panel text-[12px] font-semibold text-ink-soft">{n + 1}</span>
               <div className="grid min-w-0 flex-1 gap-2.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)]">
                 <input type="hidden" name="ex_job" value={k} />
                 <input type="hidden" name={`${k}_id`} value={row?.id ?? ""} />
@@ -77,5 +77,18 @@ export function ExpertRows({ initial }: { initial: ExpertRowsValue }) {
         <button type="button" onClick={() => setJobs((all) => [...all, { key: key(), row: null }])} className="btn-outline w-fit gap-1.5 text-sm"><Plus aria-hidden className="h-4 w-4" />Add another job</button>
       </section>
     </>
+  );
+}
+
+/** A section's numbered circle and title, the same as the other sections of the content form. */
+function Head({ n, title, note }: { n: number; title: string; note: string }) {
+  return (
+    <span className="flex items-start gap-3">
+      {n ? <span className="mt-px flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand font-display text-[13px] font-semibold text-white">{n}</span> : null}
+      <span className="flex min-w-0 flex-col gap-0.5 pt-1">
+        <h2 className="dash-h2 font-display text-heading">{title}</h2>
+        <span className="text-[12.5px] text-ink-muted">{note}</span>
+      </span>
+    </span>
   );
 }

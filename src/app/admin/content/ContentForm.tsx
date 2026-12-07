@@ -127,7 +127,7 @@ export function ContentForm({ type, options, values = {}, multi, expert }: Props
       {type === "CONSULTANT" ? (
         <>
           {err("expertRows") ? <p role="alert" className="text-sm font-semibold text-bad-fg">{err("expertRows")}</p> : null}
-          <ExpertRows initial={expert ?? { services: [], jobs: [] }} />
+          <ExpertRows initial={expert ?? { services: [], jobs: [] }} numbers={[no("s-services"), no("s-jobs")]} />
         </>
       ) : null}
 

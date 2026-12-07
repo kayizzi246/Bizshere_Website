@@ -111,7 +111,7 @@ export async function PartnerJoin({ kind, error }: { kind: PartnerKind; error?: 
       {step === 2 ? (
         <form action={registerPartner} className="flex flex-col gap-4">
           <input type="hidden" name="kind" value={kind} />
-          {error ? <p role="alert" className="rounded-lg bg-bad-bg px-3 py-2 text-[13px] font-semibold text-bad-fg">{ERRORS[error] ?? ERRORS.details}</p> : null}
+          {error ? <p role="alert" className="rounded-2xl bg-bad-bg px-4 py-2 text-[13px] font-semibold text-bad-fg">{ERRORS[error] ?? ERRORS.details}</p> : null}
           <JoinField name="name" label={w.name} icon={kind === "expert" ? "expert" : "store"} required minLength={2} maxLength={120} autoComplete={kind === "expert" ? "name" : "organization"} />
           {kind === "expert" ? (
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-3">
@@ -125,7 +125,7 @@ export async function PartnerJoin({ kind, error }: { kind: PartnerKind; error?: 
           </div>
           <JoinTags name="what" label={w.what} hint={w.whatHint} suggestions={w.suggest} />
           {!user?.passwordHash ? <JoinPin /> : null}
-          <button className="btn-primary min-h-[48px] w-full rounded-xl text-[14px] font-bold">Continue to payment</button>
+          <button className="btn-primary min-h-[48px] w-full rounded-full text-[14px] font-bold">Continue to payment</button>
           <p className="text-center text-xs text-ink-muted">By continuing you agree to our <Link href="/terms">terms</Link> and <Link href="/privacy">privacy policy</Link>.</p>
         </form>
       ) : null}

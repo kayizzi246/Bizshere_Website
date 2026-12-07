@@ -1105,3 +1105,12 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
    screen-reader-only label; otherwise that label escapes the box and widens the whole page (7 Dec 2026: the admin
    dashboard was 674px wide on a 390px phone). */
 #admin-shell main :is(.overflow-x-auto, .overflow-auto) { position: relative; }
+
+/* Supplier and expert dashboards (7 Dec 2026, "redesign the supplier and expert forms too"): the same pill fields,
+   dropdowns and buttons as the admin forms. */
+.partner-forms :is(.btn, .btn-primary, .btn-outline, .btn-danger) { border-radius: 9999px; padding-left: 18px; padding-right: 18px; }
+.partner-forms input.input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]) { border-radius: 9999px; padding-left: 16px; padding-right: 16px; }
+.partner-forms select.input { border-radius: 9999px; padding-left: 16px; padding-right: 40px; }
+.partner-forms textarea.input { border-radius: 16px; padding-left: 14px; padding-right: 14px; }
+.partner-forms button[aria-haspopup="listbox"]:not([class*="rounded-full"]) { border-radius: 9999px; padding-left: 16px; padding-right: 10px; }
+.partner-forms :is(input[type="checkbox"], input[type="radio"]) { accent-color: #0969da; }

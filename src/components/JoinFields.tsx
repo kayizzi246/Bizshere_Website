@@ -9,9 +9,10 @@ import { Icon } from "./Icon";
  * an icon in front, a soft fill that turns white with a blue glow while it is being filled in, and a green
  * tick once what is typed is enough. They submit under the same names as plain inputs.
  */
-const box = "group relative flex items-center rounded-xl border border-line bg-page transition-[border-color,background-color,box-shadow] duration-200 hover:border-brand/50 focus-within:border-brand focus-within:bg-surface focus-within:shadow-[0_0_0_4px_rgba(9,105,218,0.12)]";
-const field = "peer h-12 w-full min-w-0 rounded-xl bg-transparent text-[14px] font-medium text-heading outline-none placeholder:font-normal placeholder:text-ink-muted";
-const glyph = "pointer-events-none flex h-12 w-11 shrink-0 items-center justify-center text-ink-muted transition-colors group-focus-within:text-brand";
+const shell = "group relative flex items-center border border-line bg-page transition-[border-color,background-color,box-shadow] duration-200 hover:border-brand/50 focus-within:border-brand focus-within:bg-surface focus-within:shadow-[0_0_0_4px_rgba(9,105,218,0.12)]";
+const box = `${shell} rounded-full`;
+const field = "peer h-12 w-full min-w-0 rounded-full bg-transparent text-[14px] font-medium text-heading outline-none placeholder:font-normal placeholder:text-ink-muted";
+const glyph = "pointer-events-none flex h-12 w-12 shrink-0 items-center justify-center pl-1 text-ink-muted transition-colors group-focus-within:text-brand";
 
 function Label({ id, text, optional }: { id: string; text: string; optional?: boolean }) {
   return (
@@ -29,8 +30,8 @@ export function JoinField({ name, label, icon, ...rest }: { name: string; label:
       <div className={box}>
         <span className={glyph}><Icon name={icon} className="h-[18px] w-[18px]" /></span>
         {/* placeholder=" ": the tick needs to know when the field is empty */}
-        <input id={id} name={name} {...rest} placeholder={rest.placeholder ?? " "} className={`${field} pr-9`} />
-        <Check aria-hidden strokeWidth={3} className="pointer-events-none absolute right-3 h-4 w-4 scale-50 text-[#12805C] opacity-0 transition peer-[:valid:not(:placeholder-shown)]:scale-100 peer-[:valid:not(:placeholder-shown)]:opacity-100" />
+        <input id={id} name={name} {...rest} placeholder={rest.placeholder ?? " "} className={`${field} pr-10`} />
+        <Check aria-hidden strokeWidth={3} className="pointer-events-none absolute right-4 h-4 w-4 scale-50 text-[#12805C] opacity-0 transition peer-[:valid:not(:placeholder-shown)]:scale-100 peer-[:valid:not(:placeholder-shown)]:opacity-100" />
       </div>
     </div>
   );
@@ -58,11 +59,11 @@ export function JoinTags({ name, label, hint, suggestions }: { name: string; lab
     <div className="flex min-w-0 flex-col gap-1.5">
       <Label id={id} text={label} />
       <input type="hidden" name={name} value={all.join(", ").slice(0, 600)} />
-      <div className={`${box} min-h-[84px] cursor-text flex-wrap content-start gap-1.5 p-2`} onClick={() => input.current?.focus()}>
+      <div className={`${shell} min-h-[84px] cursor-text flex-wrap content-start gap-1.5 rounded-[22px] p-2.5`} onClick={() => input.current?.focus()}>
         {tags.map((t) => (
-          <span key={t} className="inline-flex max-w-full items-center gap-1 rounded-lg bg-brand-tint py-1 pl-2.5 pr-1 text-[12.5px] font-semibold text-brand-dark">
+          <span key={t} className="inline-flex max-w-full items-center gap-1 rounded-full bg-brand-tint py-1 pl-3 pr-1 text-[12.5px] font-semibold text-brand-dark">
             <span className="truncate">{t}</span>
-            <button type="button" aria-label={`Remove ${t}`} onClick={(e) => { e.stopPropagation(); setTags(tags.filter((x) => x !== t)); }} className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md hover:bg-brand hover:text-white"><X aria-hidden className="h-3.5 w-3.5" /></button>
+            <button type="button" aria-label={`Remove ${t}`} onClick={(e) => { e.stopPropagation(); setTags(tags.filter((x) => x !== t)); }} className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full hover:bg-brand hover:text-white"><X aria-hidden className="h-3.5 w-3.5" /></button>
           </span>
         ))}
         <input ref={input} id={id} value={text} required={!tags.length} minLength={tags.length ? undefined : 2} maxLength={600} aria-describedby={`${id}-hint`}
@@ -104,7 +105,7 @@ export function JoinPin() {
         <span className={glyph}><Icon name="shield" className="h-[18px] w-[18px]" /></span>
         <input id={`${id}${key}`} name={name} type={shown ? "text" : "password"} inputMode="numeric" pattern="\d{4}" required autoComplete="new-password"
           title="4 digits" value={value} onChange={(e) => set(digits(e.target.value))} placeholder="4 digits" aria-describedby={`${id}-note`}
-          className={`${field} pr-3 tracking-[0.35em] placeholder:tracking-normal`} />
+          className={`${field} pr-4 tracking-[0.35em] placeholder:tracking-normal`} />
       </div>
     </div>
   );
@@ -118,7 +119,7 @@ export function JoinPin() {
         <span id={`${id}-note`} role="status" className={`text-xs ${match ? "font-semibold text-[#12805C]" : full ? "font-semibold text-bad-fg" : "text-ink-muted"}`}>
           {match ? "The PINs match." : full ? "The two PINs are different." : "You will use this PIN to sign in."}
         </span>
-        <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-brand hover:bg-brand-tint">
+        <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-brand hover:bg-brand-tint">
           {shown ? <EyeOff aria-hidden className="h-4 w-4" /> : <Eye aria-hidden className="h-4 w-4" />}{shown ? "Hide" : "Show"}
         </button>
       </div>

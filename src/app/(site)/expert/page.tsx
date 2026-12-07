@@ -83,12 +83,12 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
   }
 
   const input = "input min-h-[44px] w-full text-[13px]";
-  const label = "flex flex-col gap-1 text-[12.5px] font-semibold text-ink-soft";
+  const label = "flex flex-col gap-1.5 text-[12.5px] font-semibold text-heading";
   const count = (st: string) => expert.projects.filter((p) => p.status === st).length;
   const statusOf = (s: string) => STATUS[(s in STATUS ? s : "IN_REVIEW") as keyof typeof STATUS];
 
   return (
-    <div className="bg-canvas pb-4">
+    <div className="partner-forms bg-canvas pb-4">
       <DashHero kind="Expert dashboard" name={expert.fullName} sub={expert.professionalTitle} photo={expert.photoUrl} Fallback={UserRound} viewHref={`/experts/${expert.contentItem.slug}`}
         signOut={<span className="w-32"><SignOutButton to="/expert" className="rounded-full bg-surface text-ink-soft hover:text-brand" /></span>}
         stats={[
@@ -115,8 +115,8 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
                     </li>
                   ))}
                 </ul>
-              ) : <p className="rounded-2xl bg-page p-5 text-center text-[13px] text-ink-muted">No services yet. Add the first one below.</p>}
-              <form key={expert.services.length} action={addService} className="grid gap-3 rounded-2xl bg-page p-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              ) : <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-5 text-center text-[13px] text-ink-muted">No services yet. Add the first one below.</p>}
+              <form key={expert.services.length} action={addService} className="grid gap-3 rounded-[20px] bg-surface p-4 sm:p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                 <label className={`${label} sm:col-span-2`}>Service name<input name="name" required minLength={2} maxLength={160} placeholder="e.g. Filing tax returns" className={`${input} min-h-[48px]`} /></label>
                 <label className={`${label} sm:col-span-2`}>Description (optional)<textarea name="description" maxLength={1000} rows={2} placeholder="e.g. Hands-on training at your farm" className="input w-full py-2.5 text-[13px]" /></label>
                 <label className={label}>Duration (optional)<input name="duration" maxLength={80} placeholder="e.g. 3 days" className={`${input} min-h-[48px]`} /></label>
@@ -134,7 +134,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
             </DashCard>
 
             <DashCard Icon={FileText} title={`Jobs done (${expert.projects.length})`} note={expert.projects.length ? "Tap Change to edit one. A changed job is checked again." : undefined}>
-              {expert.projects.length === 0 ? <p className="rounded-2xl bg-page p-6 text-center text-[13px] text-ink-muted">No jobs yet. Add your first one above.</p> : (
+              {expert.projects.length === 0 ? <p className="rounded-[20px] border border-dashed border-line bg-surface/60 p-6 text-center text-[13px] text-ink-muted">No jobs yet. Add your first one above.</p> : (
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {expert.projects.map((w) => {
                     const st = statusOf(w.status);
@@ -190,7 +190,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
                   <label className={label}>Country<input name="country" defaultValue={expert.country ?? ""} className={input} /></label>
                 </div>
                 <label className={label}>Website (if you have one)<input name="website" type="url" defaultValue={expert.website ?? ""} placeholder="https://" className={input} /></label>
-                <details className="rounded-xl bg-page p-3 [&>summary::-webkit-details-marker]:hidden" open={Boolean(expert.profileUrl)}>
+                <details className="rounded-[20px] bg-surface p-4 [&>summary::-webkit-details-marker]:hidden" open={Boolean(expert.profileUrl)}>
                   <summary className="cursor-pointer list-none text-[13px] font-semibold text-brand">+ Add my CV or company profile (optional)</summary>
                   <div className="mt-3 flex flex-col gap-2">
                     <UploadButton target="profileUrl" kind="file" />
@@ -203,7 +203,7 @@ export default async function ExpertPortal({ searchParams }: { searchParams: { s
             </DashCard>
 
             <details className="rounded-[20px] bg-panel p-5 [&>summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center gap-3 font-display text-[15px] font-bold text-heading"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-page text-ink-soft"><KeyRound aria-hidden className="h-5 w-5" /></span>Change my PIN</summary>
+              <summary className="flex cursor-pointer list-none items-center gap-3 font-display text-[15px] font-bold text-heading"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brand"><KeyRound aria-hidden className="h-5 w-5" /></span>Change my PIN</summary>
               <form action={changeMyPin} className="mt-4 flex flex-col gap-3">
                 <input type="hidden" name="back" value="/expert" />
                 <label className={label}>New 4-digit PIN<input name="password" type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required autoComplete="new-password" className={`${input} tracking-[0.5em]`} /></label>
@@ -243,7 +243,7 @@ function WorkForm({ work, input, label }: {
         <span className={question}><span className={step}>3</span>What did you do? <span className="font-sans text-[12.5px] font-normal text-ink-muted">(a few words)</span></span>
         <textarea name="summary" rows={3} defaultValue={work?.summary ?? ""} placeholder="e.g. Wrote the plan and the budget, and helped them apply for a loan" className="input w-full py-3 text-[14px]" />
       </label>
-      <details open={more} className="rounded-xl bg-page p-3 [&>summary::-webkit-details-marker]:hidden">
+      <details open={more} className="rounded-[20px] bg-surface p-4 [&>summary::-webkit-details-marker]:hidden">
         <summary className="cursor-pointer list-none text-[13px] font-semibold text-brand">+ More details (optional): client, year, result, a file or a link</summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className={label}>Who was it for?<input name="clientName" defaultValue={work?.clientName ?? ""} className={input} /></label>

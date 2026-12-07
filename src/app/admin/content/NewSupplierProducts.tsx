@@ -23,7 +23,7 @@ export function NewSupplierProducts() {
     <div className="flex flex-col gap-3">
       <ul className="flex flex-col gap-2.5">
         {rows.map((r, n) => (
-          <li key={r.key} className="flex flex-col gap-3 rounded-xl border border-line p-3">
+          <li key={r.key} className="flex flex-col gap-3 rounded-2xl bg-surface p-3 sm:p-4">
             {/* One list per row, in the same order as the names, so the server can pair them up */}
             <input type="hidden" name="np_images" value={JSON.stringify(r.images)} />
 
@@ -34,7 +34,7 @@ export function NewSupplierProducts() {
                 <input name="np_unit" aria-label={`Product ${n + 1}: pack or unit`} placeholder="Pack, e.g. 50 kg bag" maxLength={100} className={box} />
               </div>
               {rows.length > 1 ? (
-                <button type="button" onClick={() => setRows((all) => all.filter((x) => x.key !== r.key))} aria-label={`Remove product ${n + 1}`} className="flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-lg text-ink-muted hover:bg-bad-bg hover:text-bad-fg sm:self-auto"><Trash2 aria-hidden className="h-4 w-4" /></button>
+                <button type="button" onClick={() => setRows((all) => all.filter((x) => x.key !== r.key))} aria-label={`Remove product ${n + 1}`} className="flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-full text-ink-muted hover:bg-bad-bg hover:text-bad-fg sm:self-auto"><Trash2 aria-hidden className="h-4 w-4" /></button>
               ) : null}
             </div>
 
